@@ -55,7 +55,8 @@ Spelideeën voor Ik oefen. De skill `spelideeen` vult aan, de dagelijkse workflo
 - Beloning: een **schat** (eigen SVG: munt, kroon, beker, edelsteen) in de schatkist, die blijvend voller raakt.
 - Bronnen: https://www.onderwijsvanmorgen.nl/wp-content/uploads/2021/04/Pluspunt-3-Camping-Oost-west-Groep-6.pdf · https://maken.wikiwijs.nl/141680/Windrichtingen
 
-## [ ] verdubbelen — De Vlinderkas (groep 4, rekenen)
+## [x] verdubbelen — De Vlinderkas (groep 4, rekenen)
+- Gebouwd: /dev/verdubbelen/
 - Leerdoel: verdubbelen en halveren tot 20 (later tot 100 met tientallen), en even/oneven herkennen.
 - Spel: Een vlinder met op één vleugel een aantal stippen. Bij verdubbelen tikt het kind stippen op de lege vleugel tot beide gelijk zijn (spiegel), en tikt dan het totaal op het schermtoetsenbord. Bij halveren heeft de vlinder alle stippen op één kant en sleept/tikt het kind de helft naar de andere vleugel. Bij even/oneven kiest het kind: kan de vlinder eerlijk verdelen (wel/niet)? Fout: de vlinder vouwt even dicht zodat je de stippen ziet passen, het goede antwoord licht groen op.
 - Niveaus: Dubbel tot 10 (1–5 stippen) → Dubbel tot 20 → Half (2–20, even) → Even of oneven (2–20) → Grote vlinders (dubbel en half met tientallen: 30 → 60, 80 → 40).

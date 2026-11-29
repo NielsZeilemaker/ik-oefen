@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>De Vlinderkas — verdubbelen en halveren oefenen</title>
+<meta name="description" content="Oefen verdubbelen, halveren en even en oneven met De Vlinderkas: maak beide vleugels gelijk. Elke vlinder die je in één keer goed hebt, fladdert in je kas. Gratis, zonder cookies, tracking of reclame.">
+<link rel="canonical" href="https://ik-oefen.nl/verdubbelen/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Ik oefen">
+<meta property="og:title" content="De Vlinderkas — verdubbelen en halveren oefenen">
+<meta property="og:description" content="Oefen verdubbelen, halveren en even en oneven met De Vlinderkas: maak beide vleugels gelijk. Elke vlinder die je in één keer goed hebt, fladdert in je kas. Gratis, zonder cookies, tracking of reclame.">
+<meta property="og:url" content="https://ik-oefen.nl/verdubbelen/">
+<link rel="stylesheet" href="../fonts/fredoka.css">
+<style>
+  :root{
+    --papier:#FBF1F3;
+    --kaart:#FFFDFC;
+    --kaart2:#F6E8EC;
+    --tekst:#3A2230;
+    --zacht:rgba(58,34,48,.64);
+    --lijn:rgba(58,34,48,.15);
+    --vleugel:#FFB347;
+    --vleugel2:#FF9255;
+    --rand:#C8602A;
+    --stip:#3B2A4A;
+    --lijf:#4A2E3E;
+    --blad:#7CC16A;
+    --blad2:#5AA04B;
+    --goed:#2F9E5B;
+    --rood:#D9484F;
+    --geel:#F2B632;
+    --roze:#C2417A;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:linear-gradient(#FDE3EA, var(--papier) 38%, #E7F3DF);
+    background-attachment:fixed;
+    color:var(--tekst);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:16px;line-height:1.5;padding:20px 16px 48px;min-height:100vh;
+  }
+  .wrap{max-width:860px;margin:0 auto}
+  header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+  .kop{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:start}
+  .kop .terug{margin-top:calc(clamp(28px,6vw,40px) * .75 - 20px)}   /* midden op de regel van de titel */
+  @media (max-height:901px) and (min-width:600px){
+    .koptekst{display:flex;flex-wrap:wrap;align-items:center;column-gap:18px}
+    .koptekst .ondertitel{flex:1 1 260px;max-width:440px;margin:0}
+  }
+  .terug{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--tekst);border:1px solid var(--lijn);background:var(--kaart);text-decoration:none;transition:background .15s,border-color .15s}
+  .terug:hover{background:var(--kaart2);border-color:var(--tekst)}
+  h1{font-family:Fredoka,ui-rounded,system-ui,sans-serif;font-weight:600;font-size:clamp(28px,6vw,40px);margin:0}
+  .ondertitel{margin:2px 0 0;font-size:14px;color:var(--zacht)}
+
+  .kaart{background:var(--kaart);border:1px solid var(--lijn);border-radius:16px;padding:16px 16px 18px;box-shadow:0 2px 0 rgba(58,34,48,.06)}
+  /* één rij: niveauknoppen links, vlinders en voortgang rechts */
+  .leskop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px;margin-bottom:6px}
+  .leskop .rechts{display:flex;align-items:center;gap:14px;margin-left:auto;font-size:13px;color:var(--zacht);white-space:nowrap}
+  .teller{display:inline-flex;align-items:center;gap:4px;font-family:Fredoka,ui-rounded,sans-serif;font-size:18px;font-weight:600;color:var(--tekst)}
+  .teller svg{width:22px;height:22px}
+  .teller.bump{animation:pop .45s}
+  .teller .reeks{font-size:15px;color:#D9581E;margin-left:4px}
+  .niveaus{display:contents}
+  .niveaus button{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--lijn);background:var(--kaart2);color:var(--tekst);border-radius:20px;padding:4px 12px}
+  .niveaus button.aan{background:var(--tekst);color:#fff;border-color:var(--tekst)}
+
+  /* de kas: elke vlinder die op tijd en in één keer goed was, fladdert hier blijvend rond. Vaste hoogte. */
+  .kas{position:relative;height:66px;overflow:hidden;margin-top:6px;border-radius:12px;
+    background:
+      linear-gradient(90deg, rgba(255,255,255,.55) 2px, transparent 2px) 0 0/44px 100%,
+      linear-gradient(rgba(255,255,255,.55) 2px, transparent 2px) 0 0/100% 33px,
+      linear-gradient(#DDF1F4,#D3ECD0 70%,#B9DDA6);
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),inset 0 -6px 0 #9CCB7E}
+  .kas .plant{position:absolute;bottom:0;width:30px;height:28px;opacity:.9}
+  .kas .kv{position:absolute;width:24px;height:24px;animation:zweef 6s ease-in-out infinite}
+  .kas .kv .vl{transform-origin:12px 12px;animation:fladder .5s ease-in-out infinite alternate}
+  .kas .kv.nieuw{animation:binnen 1.4s cubic-bezier(.2,.8,.3,1) both, zweef 6s ease-in-out 1.4s infinite}
+  .kas .totaal{position:absolute;right:8px;bottom:8px;font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;font-size:15px;
+    background:rgba(255,253,252,.9);border-radius:10px;padding:0 8px;min-width:36px;text-align:center;z-index:2}
+  .kas .totaal:empty{display:none}
+  @keyframes fladder{0%{transform:scaleX(1)}100%{transform:scaleX(.45)}}
+  @keyframes zweef{0%,100%{transform:translate(0,0) rotate(-6deg)}25%{transform:translate(6px,-5px) rotate(4deg)}50%{transform:translate(12px,1px) rotate(-2deg)}75%{transform:translate(5px,4px) rotate(6deg)}}
+  @keyframes binnen{0%{transform:translate(-60px,40px) scale(.4);opacity:0}100%{transform:none;opacity:1}}
+
+  /* de grote vlinder: zo groot als in de hoogte past, zodat de toetsen eronder in beeld blijven */
+  .speelveld{display:flex;flex-direction:column;align-items:center}
+  .vlinder{display:block;width:clamp(240px, (100svh - 640px) * 1.43, 540px);max-width:100%;height:auto;margin:4px auto 0;overflow:visible;
+    user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .vlinder text{font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;text-anchor:middle;dominant-baseline:central}
+  #vleugelL,#vleugelR{transform-origin:200px 150px;transition:transform .38s cubic-bezier(.4,0,.3,1)}
+  .vlinder.dicht #vleugelL,.vlinder.dicht #vleugelR{transform:scaleX(.06)}
+  .vlinder.flap #vleugelL,.vlinder.flap #vleugelR{animation:flap .36s ease-in-out 2}
+  @keyframes flap{50%{transform:scaleX(.55)}}
+  .tikbaar{cursor:pointer}
+  #vleugelL.wenk .vorm{animation:wenk 1.4s ease-in-out infinite}
+  @keyframes wenk{50%{filter:brightness(1.12) drop-shadow(0 0 6px #FFE07A)}}
+  .vleugel.mis{animation:wiebelv .25s 2}
+  @keyframes wiebelv{25%{transform:translateY(-5px)}75%{transform:translateY(5px)}}
+  .stip{transition:transform .42s cubic-bezier(.3,.7,.3,1)}
+  .stip.pop{animation:stippop .35s ease-out both}
+  @keyframes stippop{0%{transform:scale(.2);opacity:0}100%{transform:none;opacity:1}}
+  .stip circle.s{fill:var(--stip)}
+  .stip.over circle.s{fill:#E8572A}
+  .stip.over{animation:overwip .5s ease-in-out 3}
+  @keyframes overwip{50%{transform:translateY(-6px)}}
+  .stip circle,.stip{transform-box:fill-box;transform-origin:50% 50%}
+  #ringen circle{fill:rgba(47,158,91,.18);stroke:var(--goed);stroke-width:2.5;stroke-dasharray:4 3}
+  .getal{font-size:40px;fill:var(--stip)}
+  .getal.pop{animation:stippop .35s ease-out both;transform-box:fill-box;transform-origin:50% 50%}
+  .ster{font-size:46px;fill:var(--geel);stroke:#B9861A;stroke-width:1.5}
+  .ster.uit{fill:#EFE3E6;stroke:#D8C6CB}
+  .ster{animation:stippop .5s ease-out both;transform-box:fill-box;transform-origin:50% 50%}
+  #voelspriet{transform-origin:200px 80px;animation:spriet 3.2s ease-in-out infinite}
+  @keyframes spriet{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}
+
+  /* de som onder de vlinder: vaste hoogte, zodat niets verspringt */
+  #som{font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;font-size:32px;height:52px;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px;white-space:nowrap}
+  #som .vak{display:inline-flex;align-items:center;justify-content:center;min-width:1.9em;height:44px;padding:0 6px;border-radius:10px;border:2px dashed rgba(58,34,48,.35);background:#fff}
+  #som .vak.vol{border-style:solid;border-color:var(--tekst)}
+  #som .vak.goed{border-color:var(--goed);background:#E3F4E6;color:var(--goed)}
+  #som .vak.fout{border-color:var(--rood);animation:wiebel .25s 2}
+  #som .vak.actief::after{content:"";width:2px;height:28px;background:var(--tekst);margin-left:2px;animation:knipper 1s steps(1) infinite}
+  @keyframes knipper{50%{opacity:0}}
+  #hint{text-align:center;min-height:1.8em;font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;font-size:18px;margin:0}
+  #hint .juist{display:inline-block;color:#fff;background:var(--goed);border-radius:8px;padding:0 12px;font-size:22px}
+
+  /* tijdbalk: op tijd en in één keer goed = een vlinder */
+  #balk{display:flex;align-items:center;gap:10px;width:100%;max-width:340px;margin:6px auto 0;height:30px}
+  #balk svg{width:26px;height:26px;flex:none;transition:filter .3s,opacity .3s}
+  #balk .spoor{flex:1;height:12px;border-radius:6px;background:var(--kaart2);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}
+  #balk .spoor i{display:block;height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,#E85D9B,#FFB347)}
+  #balk.weg svg{filter:grayscale(1);opacity:.4}
+  #balk.klaar{visibility:hidden}
+  #balk.verdiend svg{animation:pop .5s}
+
+  /* bediening: toetsen (dubbel en grote vlinders), twee keuzeknoppen (even of oneven), of niets (half: tik op de vleugels) */
+  #vak{display:flex;justify-content:center;width:100%;margin-top:4px}
+  #toetsen{--toets:clamp(46px, (100svh - 700px) / 3, 60px);display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:min(calc(var(--toets) * 6.6),100%)}
+  #toetsen[hidden],#keuze[hidden],#terugblik[hidden]{display:none}
+  #toetsen button{font-family:Fredoka,ui-rounded,sans-serif;font-size:24px;font-weight:500;height:var(--toets);border-radius:12px;
+    background:#FFF0E0;color:var(--tekst);border:1px solid var(--lijn);border-bottom:4px solid #E0B48A;
+    padding:0;cursor:pointer;touch-action:manipulation}
+  #toetsen button:hover{background:#FFE6CC}
+  #toetsen button:active{transform:translateY(2px);border-bottom-width:2px}
+  #toetsen .wis{grid-column:span 2}
+  #toetsen .ok{background:var(--geel);border-color:transparent;border-bottom-color:#B9861A;grid-column:span 3}
+  #keuze{display:flex;gap:14px;justify-content:center;width:100%}
+  #keuze button{font-family:Fredoka,ui-rounded,sans-serif;font-size:24px;font-weight:600;flex:0 1 170px;height:72px;border-radius:16px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation;
+    background:#FFF0E0;color:var(--tekst);border:1px solid var(--lijn);border-bottom:4px solid #E0B48A;padding:0 10px}
+  #keuze button svg{width:44px;height:34px;flex:none}
+  #keuze button:hover{background:#FFE6CC}
+  #keuze button:disabled{opacity:.35;cursor:default}
+  #keuze button.fout{opacity:.5;border-color:var(--rood);color:var(--rood);background:#FBE9E7;animation:wiebel .25s 2}
+  #keuze button.juist{opacity:1;background:#DDF3DE;border-color:var(--goed);border-bottom-color:#8DC495;box-shadow:0 0 0 4px var(--goed)}
+  #keuze button.goed{background:var(--goed);color:#fff;border-color:var(--goed);opacity:1}
+
+  /* einde ronde: elke vraag als kaartje */
+  #terugblik{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;max-width:420px}
+  #terugblik div{font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;font-size:16px;background:var(--kaart2);border:1px solid var(--lijn);border-radius:8px;
+    padding:4px 8px;display:flex;align-items:center;gap:6px;white-space:nowrap;animation:erin .3s ease-out both}
+  #terugblik svg{width:20px;height:20px;flex:none}
+  #terugblik .zonder{padding-left:34px}
+
+  @media (prefers-reduced-motion:reduce){
+    .kas .kv,.kas .kv .vl,.kas .kv.nieuw,#voelspriet,#vleugelL.wenk .vorm,.vlinder.flap #vleugelL,.vlinder.flap #vleugelR,.stip.over,.vleugel.mis,
+    #keuze button.fout,#som .vak.fout,#terugblik div,#balk.verdiend svg,.teller.bump{animation:none}
+    .stip,#vleugelL,#vleugelR{transition:none}
+  }
+  @keyframes wiebel{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.4) rotate(-10deg)}100%{transform:scale(1)}}
+  @keyframes erin{0%{transform:translateY(16px);opacity:0}100%{transform:none;opacity:1}}
+
+  /* te laag om onder elkaar te passen? dan de vlinder links en de som en de toetsen rechts */
+  @media (max-height:901px) and (min-width:600px){
+    .speelveld{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:24px;align-items:center;
+      grid-template-rows:1fr auto auto auto auto 1fr;
+      grid-template-areas:"vl ." "vl som" "vl hint" "vl vak" "vl balk" "vl ."}
+    .speelveld .vlinder{grid-area:vl;width:clamp(240px, min((100svh - 290px) * 1.43, 100vw - 420px), 500px);margin:4px 0 0}
+    #som{grid-area:som} #hint{grid-area:hint} #vak{grid-area:vak} #balk{grid-area:balk}
+    #toetsen{--toets:clamp(44px, (100svh - 500px) / 3, 60px);width:min(calc(var(--toets) * 6), 100%)}
+    #keuze button{height:64px}
+    #terugblik{max-width:360px}
+  }
+
+  .knoppen[hidden]{display:none}
+  .knoppen{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+  .knoppen button{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--tekst);background:var(--tekst);color:#fff;border-radius:8px;padding:7px 14px}
+  :focus-visible{outline:3px solid #5B8DEF;outline-offset:2px}
+
+  #uitslag{margin-top:16px;border-top:1px solid var(--lijn);padding-top:14px}
+  #uitslag h3{font-family:Fredoka,ui-rounded,sans-serif;font-weight:500;font-size:20px;margin:0 0 8px}
+  #uitslag p{margin:0 0 10px;font-size:15px}
+  #uitslag .sterren{color:var(--geel);font-size:26px;letter-spacing:3px}
+  #uitslag .sterren i{font-style:normal;color:var(--lijn)}
+  #uitslag button{font:inherit;font-size:15px;cursor:pointer;border-radius:8px;padding:7px 14px;margin:4px 8px 0 0;border:1px solid var(--tekst);background:var(--kaart);color:var(--tekst)}
+  #uitslag button.hoofd{background:var(--tekst);color:#fff}
+
+  h2.recordkop{font-family:Fredoka,ui-rounded,sans-serif;font-weight:500;font-size:20px;margin:30px 0 8px}
+  #records{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .record{background:var(--kaart);border:1px solid var(--lijn);border-radius:12px;padding:10px 12px;font-size:14px}
+  .record b{display:block;font-family:Fredoka,ui-rounded,sans-serif;font-size:17px;font-weight:600}
+  .record .sterren{color:var(--geel);font-size:18px;letter-spacing:2px}
+  .record .sterren i{font-style:normal;color:var(--lijn)}
+  .record svg{width:18px;height:18px;vertical-align:-4px}
+
+  footer{margin-top:28px;font-size:13px;color:var(--zacht)}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="kop">
+      <a class="terug" href="../" aria-label="Terug naar Ik oefen" title="Terug naar Ik oefen"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="koptekst">
+        <h1>De Vlinderkas</h1>
+        <p class="ondertitel">Dubbel, de helft, even of oneven? Elke vlinder die je in één keer goed hebt, fladdert in je kas.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="kaart">
+    <div class="leskop">
+      <div class="niveaus" id="niveaus"></div>
+      <div class="rechts">
+        <span class="teller" id="teller" title="vlinders deze ronde"><span id="tellervlinder"></span><b id="vlinders">0</b><span class="reeks" id="reeks"></span></span>
+        <span id="voortgang">vlinder 1 van 12</span>
+      </div>
+    </div>
+
+    <div class="kas" id="kas" aria-label="jouw vlinders"></div>
+
+    <div class="speelveld">
+    <svg class="vlinder" id="vlinder" viewBox="0 10 400 280" role="img" aria-label="vlinder">
+      <!-- bloem en blaadjes onder de vlinder -->
+      <path d="M150 288 C150 262 176 250 200 250 C224 250 250 262 250 288 Z" fill="var(--blad)"/>
+      <path d="M40 290 C40 262 70 252 96 262 C80 270 64 280 60 290 Z M360 290 C360 262 330 252 304 262 C320 270 336 280 340 290 Z" fill="var(--blad2)" opacity=".8"/>
+      <!-- linkervleugel -->
+      <g id="vleugelL" class="vleugel">
+        <g class="vorm">
+          <path d="M194 156 C140 152 70 160 58 196 C48 232 84 262 120 258 C160 254 184 228 196 196 Z" fill="var(--vleugel2)" stroke="var(--rand)" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M192 112 C170 58 108 20 58 28 C24 34 22 78 36 110 C50 140 100 154 194 154 Z" fill="var(--vleugel)" stroke="var(--rand)" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M186 118 C160 76 110 48 72 50 M186 150 C150 146 100 136 60 112 M190 166 C150 170 100 186 80 214" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <g id="stippenL"></g>
+        <text id="getalL" class="getal" x="114" y="102"></text>
+      </g>
+      <!-- rechtervleugel: gespiegeld -->
+      <g id="vleugelR" class="vleugel">
+        <g class="vorm" transform="matrix(-1 0 0 1 400 0)">
+          <path d="M194 156 C140 152 70 160 58 196 C48 232 84 262 120 258 C160 254 184 228 196 196 Z" fill="var(--vleugel2)" stroke="var(--rand)" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M192 112 C170 58 108 20 58 28 C24 34 22 78 36 110 C50 140 100 154 194 154 Z" fill="var(--vleugel)" stroke="var(--rand)" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M186 118 C160 76 110 48 72 50 M186 150 C150 146 100 136 60 112 M190 166 C150 170 100 186 80 214" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <g id="ringen"></g>
+        <g id="stippenR"></g>
+        <text id="getalR" class="getal" x="286" y="102"></text>
+      </g>
+      <!-- lijf en kop -->
+      <g id="voelspriet" fill="none" stroke="var(--lijf)" stroke-width="3" stroke-linecap="round">
+        <path d="M194 74 C188 54 180 40 168 32"/><path d="M206 74 C212 54 220 40 232 32"/>
+        <circle cx="167" cy="31" r="4.5" fill="var(--lijf)" stroke="none"/><circle cx="233" cy="31" r="4.5" fill="var(--lijf)" stroke="none"/>
+      </g>
+      <ellipse cx="200" cy="168" rx="10" ry="74" fill="var(--lijf)"/>
+      <path d="M191 130 h18 M190 152 h20 M190 174 h20 M191 196 h18 M193 218 h14" stroke="#fff" stroke-opacity=".18" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="200" cy="86" r="16" fill="var(--lijf)"/>
+      <circle cx="194" cy="83" r="4" fill="#fff"/><circle cx="206" cy="83" r="4" fill="#fff"/>
+      <circle cx="194.8" cy="83.8" r="2" fill="#1C121A"/><circle cx="206.8" cy="83.8" r="2" fill="#1C121A"/>
+      <path d="M194 92 q6 5 12 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="189" cy="91" r="2.4" fill="#F28FB0" opacity=".8"/><circle cx="211" cy="91" r="2.4" fill="#F28FB0" opacity=".8"/>
+      <!-- de stip die overblijft (oneven) landt op het lijf -->
+      <g id="stippenM"></g>
+      <!-- sterren aan het eind van de ronde -->
+      <g id="sterren"></g>
+      <!-- grijpvlakken: een hele vleugel (Half) -->
+      <path id="tikL" d="M200 40 V280 H20 V20 Z" fill="transparent" style="display:none"/>
+      <path id="tikR" d="M200 40 V280 H380 V20 Z" fill="transparent" style="display:none"/>
+    </svg>
+
+    <div id="som"></div>
+    <p id="hint"></p>
+    <div id="vak">
+      <div id="toetsen"></div>
+      <div id="keuze" hidden></div>
+      <div id="terugblik" hidden></div>
+    </div>
+    <div id="balk"><span id="balkvlinder"></span><div class="spoor" title="Op tijd en in één keer goed = een vlinder"><i id="vulling"></i></div></div>
+    </div>
+
+    <div class="knoppen" id="knoppen"><button id="opnieuw">Begin opnieuw</button></div>
+    <div id="uitslag" hidden></div>
+  </div>
+
+  <h2 class="recordkop">Jouw records</h2>
+  <div id="records"></div>
+
+  <footer>Voortgang wordt op dit apparaat bewaard. Een vlinder heeft twee vleugels die precies gelijk zijn. Dubbel: hoeveel stippen zijn het samen? Half: tik op een vleugel om een stip naar de andere vleugel te laten vliegen, tot ze gelijk zijn. Even of oneven: kunnen de stippen eerlijk over de twee vleugels? Op tijd en in één keer goed? Dan fladdert er een nieuwe vlinder in je kas.</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+var BEWAAR = "vlinderkas-v1";
+var RONDE = 12;
+var NIVEAUS = [
+  {titel:"Dubbel tot 10", tijd:8000},
+  {titel:"Dubbel tot 20", tijd:10000},
+  {titel:"Half", tijd:10000},
+  {titel:"Even of oneven", tijd:8000},
+  {titel:"Grote vlinders", tijd:10000}
+];
+// vlinders in de kas: vleugel, rand/tekening
+var KLEUREN = [["#FFB347","#C8602A"],["#6FB6F0","#24609E"],["#F07AAE","#9A2E62"],["#F6D04D","#9A7612"],
+  ["#8BCF6A","#3B7A2A"],["#B48BEA","#5B3A94"],["#F2806F","#9A3326"],["#5FD0C6","#17716A"]];
+var NS = "http://www.w3.org/2000/svg";
+
+var data = {records:{}, niveau:0, kas:[], vlinders:0};
+function laad(){
+  try{ var s = localStorage.getItem(BEWAAR); if (s) data = JSON.parse(s); }catch(e){}
+  if (!data || typeof data !== "object") data = {};
+  if (!data.records || typeof data.records !== "object") data.records = {};
+  if (!Array.isArray(data.kas)) data.kas = [];
+  if (typeof data.vlinders !== "number") data.vlinders = data.kas.length;
+  if (typeof data.niveau !== "number" || !NIVEAUS[data.niveau]) data.niveau = 0;
+}
+function bewaar(){ try{ localStorage.setItem(BEWAAR, JSON.stringify(data)); }catch(e){} }
+
+function tussen(a, b){ return a + Math.floor(Math.random()*(b-a+1)); }
+function $(id){ return document.getElementById(id); }
+function schud(a){ for (var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+/* ---------- tekeningen ---------- */
+// een kleine vlinder (eigen tekening): kleur en tekening per vlinder
+function vlinderVorm(v){
+  var k = KLEUREN[v[0] % KLEUREN.length], c = k[0], d = k[1], p = v[1] % 4, h = "";
+  function kant(m){
+    var g = '<g' + (m ? ' transform="matrix(-1 0 0 1 24 0)"' : "") + '>'
+      + '<path d="M11.4 10.6C9 6 5.4 3.4 3.2 4.2 1.4 5 1.6 8.6 3.2 10.4 4.8 12 8 12.4 11.4 12Z" fill="' + c + '" stroke="' + d + '" stroke-width=".9"/>'
+      + '<path d="M11.4 12.6C8.6 12.4 5 13.4 4.6 15.8 4.2 18.4 6.8 19.8 8.6 19 10.4 18.2 11.2 15.8 11.6 14Z" fill="' + c + '" stroke="' + d + '" stroke-width=".9"/>';
+    if (p === 0) g += '<circle cx="6" cy="8" r="1.4" fill="' + d + '"/><circle cx="7.6" cy="16" r="1" fill="' + d + '"/>';
+    else if (p === 1) g += '<path d="M4 6.4C6 6.6 8 8 9.6 10M5.4 15.4C7 15 8.6 14.6 10.4 13.6" fill="none" stroke="' + d + '" stroke-width="1" stroke-linecap="round"/>';
+    else if (p === 2) g += '<circle cx="6.4" cy="8.2" r="2.1" fill="#fff"/><circle cx="6.4" cy="8.2" r="1.1" fill="' + d + '"/>';
+    else g += '<path d="M3.2 4.2C1.4 5 1.6 8.6 3.2 10.4" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/><circle cx="7" cy="16.4" r="1.2" fill="#fff"/>';
+    return g + "</g>";
+  }
+  h += '<g class="vl">' + kant(false) + kant(true) + "</g>";
+  h += '<ellipse cx="12" cy="13" rx="1.2" ry="6" fill="#3A2230"/><circle cx="12" cy="6.6" r="1.6" fill="#3A2230"/>'
+    + '<path d="M11.4 5.4Q10.4 3 9 2.2M12.6 5.4Q13.6 3 15 2.2" fill="none" stroke="#3A2230" stroke-width=".8" stroke-linecap="round"/>';
+  return h;
+}
+function vlinderSvg(v, cls, stijl){
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"' + (cls ? ' class="' + cls + '"' : "") + (stijl ? ' style="' + stijl + '"' : "") + ">" + vlinderVorm(v) + "</svg>";
+}
+var ICOON = [0, 0];
+function plantSvg(){
+  return '<svg class="plant" viewBox="0 0 30 28" aria-hidden="true"><path d="M15 28V12" stroke="#4E8F3E" stroke-width="2"/>'
+    + '<path d="M15 18C9 18 4 14 3 8 9 8 14 12 15 18ZM15 14C21 14 26 10 27 4 21 4 16 8 15 14Z" fill="#5AA04B"/></svg>';
+}
+
+/* ---------- stippen op de vleugels ---------- */
+// 20 plekjes per vleugel in rijen van 5: bovenvleugel 0–9, ondervleugel 10–19 (rechts gespiegeld)
+function plek(kant, i){
+  var boven = i < 10, r = Math.floor((i % 10) / 5), c = i % 5;
+  var x = boven ? 70 + c * 24 : 80 + c * 24, y = boven ? 90 + r * 26 : 186 + r * 26;
+  if (kant === "R") x = 400 - x;
+  if (kant === "M") { x = 200; y = 176; }
+  return {x:x, y:y};
+}
+function maakStip(kant, i, cls){
+  var p = plek(kant, i), g = document.createElementNS(NS, "g");
+  g.setAttribute("class", "stip" + (cls ? " " + cls : ""));
+  g.innerHTML = '<circle class="s" cx="' + p.x + '" cy="' + p.y + '" r="9.5"/><circle cx="' + (p.x - 3) + '" cy="' + (p.y - 3) + '" r="2.6" fill="#fff" opacity=".5"/>';
+  return g;
+}
+function zetStipOp(g, kant, i){
+  var p = plek(kant, i), c = g.children;
+  c[0].setAttribute("cx", p.x); c[0].setAttribute("cy", p.y);
+  c[1].setAttribute("cx", p.x - 3); c[1].setAttribute("cy", p.y - 3);
+}
+// laat een stip van de ene plek naar de andere vliegen
+function vlieg(g, vanKant, vanI, naarKant, naarI){
+  var a = plek(vanKant, vanI), b = plek(naarKant, naarI);
+  $(naarKant === "M" ? "stippenM" : "stippen" + naarKant).appendChild(g);
+  zetStipOp(g, naarKant, naarI);
+  g.style.transition = "none";
+  g.style.transform = "translate(" + (a.x - b.x) + "px," + (a.y - b.y) + "px)";
+  void g.getBoundingClientRect();
+  g.style.transition = "";
+  g.style.transform = "";
+}
+function leegVlinder(){
+  ["stippenL", "stippenR", "stippenM", "ringen", "sterren"].forEach(function(id){ $(id).innerHTML = ""; });
+  $("getalL").textContent = ""; $("getalR").textContent = "";
+  $("getalL").setAttribute("class", "getal"); $("getalR").setAttribute("class", "getal");
+}
+function zetStippen(kant, n, pop){
+  var box = $("stippen" + kant);
+  for (var i=0;i<n;i++){
+    var g = maakStip(kant, i, pop ? "pop" : "");
+    if (pop) g.style.animationDelay = (i * 0.04).toFixed(2) + "s";
+    box.appendChild(g);
+  }
+}
+function zetGetal(kant, n, pop){
+  var t = $("getal" + kant);
+  t.textContent = n;
+  t.setAttribute("class", "getal" + (pop ? " pop" : ""));
+}
+
+/* ---------- een ronde maken ---------- */
+// soorten: dubbel (k → 2k typen), half (n stippen eerlijk verdelen door te tikken), even (wel of niet eerlijk), helft (n → n/2 typen)
+function sleutel(q){ return q.soort + (q.k || q.n); }
+function antwoord(q){
+  if (q.soort === "dubbel") return 2 * q.k;
+  if (q.soort === "even") return q.n % 2 === 0;
+  return q.n / 2;
+}
+function trek(niv, i, plan){
+  if (niv === 0) return {soort:"dubbel", k: i === 0 ? tussen(1, 3) : tussen(1, 5)};
+  if (niv === 1) return {soort:"dubbel", k: i === 0 ? tussen(2, 5) : (Math.random() < 0.75 ? tussen(6, 10) : tussen(1, 5))};
+  if (niv === 2) return {soort:"half", n: 2 * (i === 0 ? tussen(2, 4) : (Math.random() < 0.75 ? tussen(4, 10) : tussen(1, 3)))};
+  if (niv === 3){
+    var even = plan[i], klein = i === 0;
+    return {soort:"even", n: even ? 2 * tussen(1, klein ? 4 : 10) : 2 * tussen(1, klein ? 4 : 9) + 1};
+  }
+  if (plan[i] === "dubbel") return {soort:"dubbel", grote:true, k: i === 0 ? 10 * tussen(1, 3) : 5 * tussen(2, 10)};
+  return {soort:"helft", grote:true, n: 10 * tussen(2, 10)};
+}
+// een plan zonder drie keer hetzelfde achter elkaar
+function maakPlan(a, b){
+  var p;
+  for (var poging=0; poging<200; poging++){
+    p = [];
+    for (var i=0;i<RONDE/2;i++){ p.push(a); p.push(b); }
+    schud(p);
+    var ok = true;
+    for (var j=2;j<p.length;j++) if (p[j] === p[j-1] && p[j] === p[j-2]) ok = false;
+    if (ok) break;
+  }
+  return p;
+}
+var vorigeRonde = [];
+function maakRonde(){
+  var niv = data.niveau, vragen = [], plan = null;
+  if (niv === 3) plan = maakPlan(true, false);
+  if (niv === 4){ plan = maakPlan("dubbel", "helft"); plan[0] = "dubbel"; }
+  var terug = niv === 0 ? 2 : 4;   // bij Dubbel tot 10 zijn er maar 5 sommen
+  for (var i=0;i<RONDE;i++){
+    var q = null;
+    for (var poging=0; poging<80; poging++){
+      q = trek(niv, i, plan);
+      var recent = vorigeRonde.concat(vragen).slice(-terug);
+      if (recent.some(function(r){ return sleutel(r) === sleutel(q); })) continue;
+      if (poging < 40 && niv !== 0 && vragen.some(function(r){ return sleutel(r) === sleutel(q); })) continue;
+      break;
+    }
+    vragen.push(q);
+  }
+  vorigeRonde = vragen;
+  return vragen;
+}
+
+/* ---------- toestand ---------- */
+var vragen = [], nr = 0, vraag = null, bezig = false, fout = false, overtypen = false, invoer = "";
+var vlinders = 0, reeks = 0, balkTimer = null, rustTimer = null, volgTimer = null, start = 0, uitslagen = [];
+var links = [], rechts = [], slot = false;   // de stippen bij Half
+var gewenkt = false;
+
+function wachtTijd(){
+  var t = NIVEAUS[data.niveau].tijd;
+  if (vraag && vraag.soort === "half") t += Math.max(0, vraag.n / 2 - 4) * 1000;   // meer stippen = meer tikken
+  return t;
+}
+function startBalk(){
+  var b = $("balk"), v = $("vulling");
+  b.classList.remove("weg", "klaar", "verdiend");
+  v.style.transition = "none"; v.style.width = "100%";
+  void v.offsetWidth;
+  v.style.transition = "width " + wachtTijd() + "ms linear"; v.style.width = "0%";
+  clearTimeout(balkTimer);
+  balkTimer = setTimeout(function(){ $("balk").classList.add("weg"); }, wachtTijd());
+}
+function stopBalk(){
+  clearTimeout(balkTimer);
+  var v = $("vulling"); v.style.width = getComputedStyle(v).width; v.style.transition = "none";
+}
+function tekenTeller(bump){
+  $("vlinders").textContent = vlinders;
+  $("reeks").textContent = reeks >= 3 ? "🔥" + reeks : "";
+  if (bump){ var t = $("teller"); t.classList.remove("bump"); void t.offsetWidth; t.classList.add("bump"); }
+}
+function tekenKas(nieuw){
+  // hooguit 30 vlinders: de nieuwste; het totaal staat rechts onderin
+  var kas = $("kas"), w = kas.clientWidth || 340, n = Math.min(30, Math.max(8, Math.floor((w - 60) / 12)));
+  var van = Math.max(0, data.kas.length - n), h = "";
+  h += plantSvg().replace('class="plant"', 'class="plant" style="left:6%"') + plantSvg().replace('class="plant"', 'class="plant" style="left:46%"')
+    + plantSvg().replace('class="plant"', 'class="plant" style="left:78%"');
+  for (var i=van;i<data.kas.length;i++){
+    var v = data.kas[i], x = v[2] || 0, y = v[3] || 0;
+    var stijl = "left:calc(" + (x * 100).toFixed(1) + "% - " + Math.round(x * 70) + "px);top:" + Math.round(4 + y * 30) + "px;"
+      + "animation-duration:" + (5 + (i % 5)) + "s;animation-delay:" + (-(i * 1.3) % 6).toFixed(1) + "s";
+    var svg = vlinderSvg(v, "kv" + (nieuw && i === data.kas.length - 1 ? " nieuw" : ""), stijl);
+    h += svg.replace('<g class="vl">', '<g class="vl" style="animation-delay:-' + ((i * 0.17) % 0.5).toFixed(2) + 's">');
+  }
+  kas.innerHTML = h + '<span class="totaal" title="vlinders in de kas">' + (data.vlinders || "") + "</span>";
+}
+
+/* ---------- de som ---------- */
+function vakje(inhoud, cls){ return '<span class="vak' + (cls ? " " + cls : "") + '">' + inhoud + "</span>"; }
+function tekenSom(staat){
+  var q = vraag, s = $("som");
+  if (!q){ s.innerHTML = ""; return; }
+  var typ = q.soort === "dubbel" || q.soort === "helft";
+  var cls = staat === "goed" ? "goed" : staat === "fout" ? "fout" : (invoer ? "vol" : (typ && bezig ? "actief" : ""));
+  var inh = staat === "goed" ? String(antwoord(q)) : invoer;
+  if (q.soort === "dubbel") s.innerHTML = q.k + " + " + q.k + " = " + vakje(inh, cls);
+  else if (q.soort === "helft") s.innerHTML = q.n + " = " + vakje(inh, cls) + " + " + vakje(inh, cls === "actief" ? "" : cls);
+  else if (q.soort === "half") s.innerHTML = q.n + " = " + vakje(staat === "goed" ? q.n/2 : "", staat === "goed" ? "goed" : "") + " + " + vakje(staat === "goed" ? q.n/2 : "", staat === "goed" ? "goed" : "");
+  else s.innerHTML = '<span' + (staat === "goed" ? ' style="color:var(--goed)"' : "") + ">" + q.n + "</span>";
+}
+
+/* ---------- één vlinder ---------- */
+function toonVraag(){
+  vraag = vragen[nr];
+  bezig = true; fout = false; overtypen = false; invoer = ""; slot = false;
+  start = Date.now();
+  clearTimeout(rustTimer);
+  var svg = $("vlinder");
+  svg.classList.remove("dicht", "flap");
+  $("vleugelR").classList.remove("mis");
+  $("hint").textContent = "";
+  $("voortgang").textContent = "vlinder " + (nr+1) + " van " + RONDE;
+  leegVlinder();
+  var q = vraag, half = q.soort === "half";
+  if (q.grote) zetGetal("L", q.soort === "dubbel" ? q.k : q.n, false);
+  else zetStippen("L", q.soort === "dubbel" ? q.k : q.n, false);
+  links = []; rechts = [];
+  if (half) Array.prototype.forEach.call($("stippenL").children, function(g){ links.push(g); });
+  $("tikL").style.display = half ? "" : "none";
+  $("tikR").style.display = half ? "" : "none";
+  $("tikL").classList.toggle("tikbaar", half); $("tikR").classList.toggle("tikbaar", half);
+  $("vleugelL").classList.toggle("wenk", half && !gewenkt);
+  $("toetsen").hidden = !(q.soort === "dubbel" || q.soort === "helft");
+  $("keuze").hidden = q.soort !== "even";
+  Array.prototype.forEach.call($("keuze").children, function(b){ b.disabled = false; b.className = ""; });
+  var label = q.soort === "dubbel" ? (q.grote ? "Op de linkervleugel staat " + q.k : "Op de linkervleugel zitten " + q.k + " stippen") + ". Hoeveel is het dubbele?"
+    : q.soort === "helft" ? "Op de linkervleugel staat " + q.n + ". Hoeveel is de helft?"
+    : q.soort === "half" ? "Op de linkervleugel zitten " + q.n + " stippen. Verdeel ze eerlijk over de twee vleugels."
+    : "Op de vleugel zitten " + q.n + " stippen. Is dat even of oneven?";
+  svg.setAttribute("aria-label", label);
+  tekenSom("");
+  startBalk();
+}
+
+function cijfer(k){
+  if (!bezig || slot || $("toetsen").hidden || invoer.length >= 3) return;
+  if (invoer === "0") invoer = "";
+  invoer += k;
+  tekenSom("");
+  if (overtypen && +invoer === antwoord(vraag)) goed();
+}
+function wis(){
+  if (!bezig || slot || $("toetsen").hidden || !invoer) return;
+  invoer = invoer.slice(0, -1);
+  tekenSom("");
+}
+function controleer(){
+  if (!bezig || slot || $("toetsen").hidden || !invoer) return;
+  var juist = antwoord(vraag);
+  if (+invoer === juist){ goed(); return; }
+  if (overtypen){ invoer = ""; tekenSom("fout"); return; }
+  // fout: de vlinder vouwt dicht en weer open, en dan zie je beide vleugels. Het goede antwoord staat groen eronder; overtypen.
+  fout = true; reeks = 0; tekenTeller(false);
+  stopBalk(); $("balk").classList.add("weg");
+  tekenSom("fout");
+  slot = true;
+  var svg = $("vlinder");
+  setTimeout(function(){
+    if (!bezig) return;
+    svg.classList.add("dicht");
+    setTimeout(function(){
+      if (!bezig) return;
+      toonAntwoordOpVleugels(false);
+      svg.classList.remove("dicht");
+      setTimeout(function(){
+        if (!bezig) return;
+        invoer = ""; overtypen = true; slot = false;
+        tekenSom("");
+        $("hint").innerHTML = '<span class="juist">' + juist + "</span>";
+      }, 420);
+    }, 420);
+  }, 450);
+}
+// laat zien hoe het past: bij dubbel de gespiegelde stippen, bij de helft op elke vleugel de helft
+function toonAntwoordOpVleugels(pop){
+  var q = vraag;
+  if (q.soort === "dubbel"){
+    if (q.grote) zetGetal("R", q.k, true);
+    else if (!$("stippenR").children.length) zetStippen("R", q.k, true);
+  } else if (q.soort === "helft"){
+    zetGetal("L", q.n / 2, true); zetGetal("R", q.n / 2, true);
+  }
+}
+
+/* ---------- Half: tik op een vleugel, dan vliegt er een stip naar de andere vleugel ---------- */
+function verplaats(naar){
+  if (!bezig || slot || vraag.soort !== "half") return;
+  if (!gewenkt){ gewenkt = true; $("vleugelL").classList.remove("wenk"); }
+  clearTimeout(rustTimer);
+  var g;
+  if (naar === "R"){
+    if (!links.length) return;
+    g = links.pop(); vlieg(g, "L", links.length, "R", rechts.length); rechts.push(g);
+  } else {
+    if (!rechts.length) return;
+    g = rechts.pop(); vlieg(g, "R", rechts.length, "L", links.length); links.push(g);
+  }
+  if (rechts.length > links.length){
+    // te veel: de vleugel wiebelt en de laatste stip vliegt terug (telt als fout)
+    slot = true;
+    setTimeout(function(){
+      if (!bezig) return;
+      fout = true; reeks = 0; tekenTeller(false);
+      stopBalk(); $("balk").classList.add("weg");
+      var v = $("vleugelR"); v.classList.remove("mis"); void v.getBoundingClientRect(); v.classList.add("mis");
+      setTimeout(function(){
+        if (!bezig) return;
+        var t = rechts.pop(); vlieg(t, "R", rechts.length, "L", links.length); links.push(t);
+        toonRingen();
+        slot = false;
+        if (rechts.length === links.length) rustTimer = setTimeout(function(){ if (bezig && !slot && rechts.length === links.length) goed(); }, 1400);
+      }, 520);
+    }, 380);
+    return;
+  }
+  if (rechts.length === links.length){
+    rustTimer = setTimeout(function(){ if (bezig && rechts.length === links.length) goed(); }, 900);   // pas na even rust
+  }
+}
+function toonRingen(){
+  var h = "";
+  for (var i=0;i<vraag.n/2;i++){ var p = plek("R", i); h += '<circle cx="' + p.x + '" cy="' + p.y + '" r="12"/>'; }
+  $("ringen").innerHTML = h;
+}
+
+/* ---------- Even of oneven ---------- */
+function splits(){
+  // de stippen verdelen zich over de vleugels; blijft er één over, dan landt die op het lijf
+  var g = Array.prototype.slice.call($("stippenL").children), n = g.length, h = Math.floor(n / 2);
+  for (var i=h;i<n;i++){
+    (function(el, j){
+      setTimeout(function(){
+        if (j < 2 * h) vlieg(el, "L", j, "R", j - h);
+        else { vlieg(el, "L", j, "M", 0); setTimeout(function(){ el.classList.add("over"); }, 450); }
+      }, (j - h) * 45);
+    })(g[i], i);
+  }
+}
+function kiesEven(wel){
+  if (!bezig || vraag.soort !== "even" || slot) return;
+  var knoppen = $("keuze").children, knop = knoppen[wel ? 0 : 1];
+  if (knop.disabled) return;
+  var juist = antwoord(vraag);
+  if (wel === juist){ knop.className = "goed"; if (!fout) splits(); goed(); return; }
+  fout = true; reeks = 0; tekenTeller(false);
+  stopBalk(); $("balk").classList.add("weg");
+  knop.classList.remove("fout"); void knop.offsetWidth; knop.className = "fout";
+  knoppen[juist ? 0 : 1].className = "juist";
+  knop.disabled = true;
+  splits();
+}
+
+/* ---------- goed ---------- */
+function goed(){
+  bezig = false; slot = true;
+  clearTimeout(rustTimer);
+  stopBalk();
+  var verdiend = !fout && Date.now() - start <= wachtTijd();
+  uitslagen.push({q:vraag, vlinder:verdiend});
+  $("ringen").innerHTML = "";
+  $("hint").textContent = "";
+  tekenSom("goed");
+  toonAntwoordOpVleugels(true);
+  Array.prototype.forEach.call($("keuze").children, function(b){ if (b.className !== "goed") b.disabled = true; });
+  var svg = $("vlinder"); svg.classList.remove("flap"); void svg.getBoundingClientRect(); svg.classList.add("flap");
+  if (verdiend){
+    vlinders++; reeks++; data.vlinders++;
+    data.kas.push([tussen(0, KLEUREN.length-1), tussen(0, 3), +Math.random().toFixed(3), +Math.random().toFixed(3)]);
+    if (data.kas.length > 200) data.kas = data.kas.slice(-200);
+    bewaar();
+    tekenKas(true);
+    var b = $("balk"); b.classList.remove("verdiend"); void b.offsetWidth; b.classList.add("verdiend");
+  } else reeks = 0;
+  tekenTeller(verdiend);
+  $("hint").textContent = verdiend ? ["Goed zo!", "Super!", "Top!", "Knap!"][tussen(0,3)] : "Goed zo!";
+  clearTimeout(volgTimer);
+  volgTimer = setTimeout(volgende, vraag.soort === "even" ? 1900 : 1500);
+}
+function volgende(){
+  nr++;
+  if (nr >= RONDE) klaar(); else toonVraag();
+}
+
+/* ---------- ronde ---------- */
+function startRonde(){
+  clearTimeout(volgTimer); clearTimeout(rustTimer);
+  vragen = maakRonde(); nr = 0; vlinders = 0; reeks = 0; uitslagen = [];
+  $("uitslag").hidden = true;
+  $("terugblik").hidden = true;
+  $("knoppen").hidden = false;
+  tekenTeller(false);
+  toonVraag();
+}
+function somTekst(q){
+  if (q.soort === "dubbel") return q.k + " + " + q.k + " = " + 2 * q.k;
+  if (q.soort === "even") return q.n + (q.n % 2 ? " oneven" : " even");
+  return q.n + " = " + q.n/2 + " + " + q.n/2;
+}
+function klaar(){
+  bezig = false; vraag = null; slot = true;
+  clearTimeout(rustTimer);
+  stopBalk(); $("balk").classList.add("klaar");
+  $("toetsen").hidden = true; $("keuze").hidden = true;
+  $("knoppen").hidden = true;
+  $("hint").textContent = "";
+  $("som").innerHTML = "";
+  $("tikL").style.display = "none"; $("tikR").style.display = "none";
+  $("vleugelL").classList.remove("wenk");
+
+  var sterren = 1;
+  if (vlinders >= 9) sterren = 2;
+  if (vlinders >= RONDE) sterren = 3;
+  var oud = data.records[data.niveau];
+  data.records[data.niveau] = {
+    sterren: Math.max(oud ? oud.sterren : 0, sterren),
+    vlinders: Math.max(oud ? oud.vlinders : 0, vlinders)
+  };
+  bewaar();
+  tekenRecords();
+
+  // op de vlinder: drie sterren (links, boven de kop, rechts)
+  leegVlinder();
+  var plekken = [[114,102],[200,40],[286,102]], h = "";
+  plekken.forEach(function(p, i){
+    h += '<text class="ster' + (i < sterren ? "" : " uit") + '" x="' + p[0] + '" y="' + p[1] + '" style="animation-delay:' + (i * 0.2) + 's">★</text>';
+  });
+  $("sterren").innerHTML = h;
+  var svg = $("vlinder"); svg.classList.remove("flap"); void svg.getBoundingClientRect(); svg.classList.add("flap");
+  svg.setAttribute("aria-label", sterren + " sterren, " + vlinders + " vlinders deze ronde");
+
+  // terugblik: elke vraag van deze ronde als kaartje
+  var tb = $("terugblik");
+  tb.innerHTML = uitslagen.map(function(u, i){
+    return '<div' + (u.vlinder ? "" : ' class="zonder"') + ' style="animation-delay:' + (i * 0.05).toFixed(2) + 's">'
+      + (u.vlinder ? vlinderSvg([i, i, 0, 0]) : "") + somTekst(u.q) + "</div>";
+  }).join("");
+  tb.hidden = false;
+
+  var st = "";
+  for (var k=1;k<=3;k++) st += k <= sterren ? "★" : "<i>★</i>";
+  var t = '<h3>Klaar! <span class="sterren">' + st + "</span></h3>";
+  t += "<p><b>" + vlinders + "</b> nieuwe vlinders in de kas.</p>";
+  if (sterren === 1) t += "<p>Twee sterren haal je met 9 vlinders, drie sterren met alle " + RONDE + ".</p>";
+  else if (sterren === 2) t += "<p>Twee sterren! Vang alle " + RONDE + " vlinders voor drie sterren.</p>";
+  else t += "<p>Alles goed, drie sterren. Wat een vlinders!</p>";
+  t += '<button class="hoofd" id="nogeens">Nog een keer</button>';
+  if (sterren >= 2 && NIVEAUS[data.niveau+1]) t += '<button id="verder">Verder: ' + NIVEAUS[data.niveau+1].titel + " →</button>";
+  var u = $("uitslag"); u.innerHTML = t; u.hidden = false;
+  $("nogeens").onclick = startRonde;
+  if ($("verder")) $("verder").onclick = function(){ data.niveau++; bewaar(); tekenNiveaus(); startRonde(); };
+}
+
+function tekenNiveaus(){
+  var box = $("niveaus"); box.innerHTML = "";
+  NIVEAUS.forEach(function(n, i){
+    var b = document.createElement("button");
+    b.textContent = n.titel;
+    if (i === data.niveau) b.className = "aan";
+    b.onclick = function(){ data.niveau = i; bewaar(); tekenNiveaus(); startRonde(); };
+    box.appendChild(b);
+  });
+}
+function tekenRecords(){
+  $("records").innerHTML = NIVEAUS.map(function(n, i){
+    var r = data.records[i], st = "";
+    for (var k=1;k<=3;k++) st += (r && r.sterren >= k) ? "★" : "<i>★</i>";
+    return '<div class="record"><b>' + n.titel + '</b><span class="sterren">' + st + "</span><br>"
+      + (r ? "beste: " + r.vlinders + " " + vlinderSvg(ICOON) : "nog niet gespeeld") + "</div>";
+  }).join("");
+}
+function tekenToetsen(){
+  var t = $("toetsen");
+  ["1","2","3","4","5","6","7","8","9","0","⌫","OK"].forEach(function(k){
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = k;
+    if (k === "OK") b.className = "ok";
+    if (k === "⌫"){ b.className = "wis"; b.setAttribute("aria-label", "wissen"); }
+    b.addEventListener("click", function(){
+      if (k === "⌫") wis(); else if (k === "OK") controleer(); else cijfer(k);
+      b.blur();
+    });
+    t.appendChild(b);
+  });
+}
+function tekenKeuze(){
+  // even: alle stippen in paren; oneven: er blijft er één over
+  var ic = function(oneven){
+    return '<svg viewBox="0 0 44 34" aria-hidden="true"><path d="M21 16C14 6 4 4 3 10c-1 6 6 10 18 8z M21 18C12 18 6 22 8 28c2 5 10 2 13-6z" fill="var(--vleugel)" stroke="var(--rand)" stroke-width="1.5"/>'
+      + '<path d="M23 16C30 6 40 4 41 10c1 6-6 10-18 8z M23 18C32 18 38 22 36 28c-2 5-10 2-13-6z" fill="var(--vleugel)" stroke="var(--rand)" stroke-width="1.5"/>'
+      + '<rect x="20.5" y="9" width="3" height="22" rx="1.5" fill="var(--lijf)"/>'
+      + '<circle cx="11" cy="12" r="2.6" fill="var(--stip)"/><circle cx="14" cy="22" r="2.6" fill="var(--stip)"/><circle cx="33" cy="12" r="2.6" fill="var(--stip)"/><circle cx="30" cy="22" r="2.6" fill="var(--stip)"/>'
+      + (oneven ? '<circle cx="22" cy="5" r="3" fill="#E8572A"/>' : "") + "</svg>";
+  };
+  var k = $("keuze");
+  [true, false].forEach(function(wel){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = ic(!wel) + (wel ? "even" : "oneven");
+    b.addEventListener("click", function(){ kiesEven(wel); b.blur(); });
+    k.appendChild(b);
+  });
+}
+
+/* ---------- echt toetsenbord ---------- */
+document.addEventListener("keydown", function(e){
+  if (!bezig || e.ctrlKey || e.metaKey || e.altKey) return;
+  var opKnop = e.target && e.target.tagName === "BUTTON" && !$("toetsen").contains(e.target);
+  var s = vraag.soort;
+  if (s === "dubbel" || s === "helft"){
+    if (slot) return;
+    if (/^[0-9]$/.test(e.key)){ e.preventDefault(); cijfer(e.key); }
+    else if (e.key === "Backspace"){ e.preventDefault(); wis(); }
+    else if (e.key === "Enter" && !opKnop){ e.preventDefault(); controleer(); }
+  } else if (s === "half"){
+    if (e.key === "ArrowRight"){ e.preventDefault(); verplaats("R"); }
+    else if (e.key === "ArrowLeft"){ e.preventDefault(); verplaats("L"); }
+  } else if (s === "even"){
+    var k = e.key.toLowerCase();
+    if (k === "e" || k === "1"){ e.preventDefault(); kiesEven(true); }
+    else if (k === "o" || k === "2"){ e.preventDefault(); kiesEven(false); }
+  }
+});
+
+/* ---------- start ---------- */
+laad();
+$("balkvlinder").innerHTML = vlinderSvg(ICOON);
+$("tellervlinder").innerHTML = vlinderSvg(ICOON);
+tekenToetsen();
+tekenKeuze();
+tekenNiveaus();
+tekenRecords();
+tekenKas(false);
+$("tikL").addEventListener("click", function(){ verplaats("R"); });
+$("tikR").addEventListener("click", function(){ verplaats("L"); });
+$("opnieuw").onclick = startRonde;
+window.addEventListener("resize", function(){ tekenKas(false); });
+startRonde();
+})();
+</script>
+</html>

@@ -20,6 +20,7 @@ Kleine oefenspelletjes voor kinderen (basisschoolleeftijd), live op https://ik-o
 | `kommagetallen/` | Het Atletiekveld — kommagetallen op de meetlat: halven, tienden, honderdsten, aflezen, afronden |
 | `maten/` | De Mijnlift — maten omrekenen met de trap: lengte, gewicht, inhoud, met komma |
 | `procenten/` | Het Laboratorium — procenten: maatcilinder vullen, schatten, procent van een aantal, breuk = procent |
+| `verdubbelen/` | De Vlinderkas — verdubbelen, halveren en even/oneven tot 20, en met tientallen tot 100 |
 | `fonts/` | Zelf gehoste Fredoka (`fredoka.css` + woff2 + `OFL-fredoka.txt`) |
 | `robots.txt`, `sitemap.xml` | Vindbaarheid (`/dev/` staat in robots.txt op Disallow) |
 | `WENSLIJST.md` | Spelideeën (alleen op de dev-branch), bijgehouden door de pijplijn |
@@ -156,6 +157,16 @@ Kleine oefenspelletjes voor kinderen (basisschoolleeftijd), live op https://ik-o
 - Goed: de vloeistof glijdt naar de precieze hoogte, een stippellijn met "30%" (of het antwoord) verschijnt, bubbels stijgen op; bij Breuk = procent komt "= 75%" op het etiket. Fout bij slepen: de cilinder wiebelt, een groene streep toont de goede hoogte en het kind sleept erheen. Fout bij typen: de cilinder vult zich tot het procent met het antwoord erbij, het goede antwoord staat groen onder de som en het kind typt het over.
 - Beloning: een **kleurdrankje** (kolf met kurk, zachtjes bubbelend) in het rek (nieuwste 24 op vier planken + totaal), op tijd (8/10/10/12/12 s) en in één keer goed. Elke dag een eigen palet: de tint schuift met de datum (`dagTint()`), drie kleuren per dag. ★★ 9, ★★★ 12. Einde ronde: schoolbord met sterren in het lab en elke proef als kaartje eronder.
 - Layout: het lab is `clamp(250px, 100svh - 380px, 460px)` breed (met toetsenbord `100svh - 580px`); bij `(max-height:900px) and (min-width:700px)` lab links en de rest rechts.
+
+## De Vlinderkas (verdubbelen)
+
+- Eén grote vlinder (SVG, viewBox `0 10 400 280`) met 20 plekjes per vleugel in rijen van 5 (`plek(kant, i)`: bovenvleugel 0–9, ondervleugel 10–19, rechts gespiegeld; `"M"` is het lijf). Onder de vlinder een som met vakjes ("4 + 4 = ▢", "12 = ▢ + ▢"), vaste hoogte.
+- Niveaus: Dubbel tot 10 (1–5 stippen links, typ het totaal) → Dubbel tot 20 (~3 op 4 met 6–10) → Half (2–20 stippen links: tik op een vleugel, dan vliegt er een stip naar de andere; ← → met toetsen) → Even of oneven (2–20, 6 even + 6 oneven, nooit 3 keer hetzelfde achter elkaar; knoppen "even"/"oneven", toetsen e/o) → Grote vlinders (getallen op de vleugels in plaats van stippen: dubbel van 10–50 per 5, de helft van 20–100 per 10, half/half). Geen herhaling uit eerdere niveaus (dubbel typen en verdelen door tikken door elkaar zou verwarren). Eerste vraag klein.
+- Typen: schermtoetsenbord 1–0, ⌫, OK (OK nodig: de lengte mag niets verraden). Fout: de vlinder vouwt dicht en open, dan staat het andere deel op de rechtervleugel (gespiegelde stippen of het getal), het goede antwoord groen onder de som en het kind typt het over (telt vanzelf).
+- Half: de stippen links blijven aaneengesloten (de laatste vliegt). Gelijk telt pas na 0,9 s rust. Meer rechts dan links: de rechtervleugel wiebelt, de laatste vliegt terug, het telt als fout en groene ringen tonen de goede plekjes. Nergens een lopende telling. Grijpvlak is de hele vleugel (groot genoeg op een telefoon).
+- Even of oneven: bij antwoorden (goed of fout) verdelen de stippen zich over de vleugels; blijft er één over, dan landt die oranje op het lijf. Fout: de goede knop licht groen op en het kind tikt die aan. Het getal staat ook onder de vlinder.
+- Beloning: een **vlinder** (8 kleuren × 4 tekeningen, eigen SVG, fladdert en zweeft) blijvend in de kas (nieuwste ≤30 + totaal), op tijd (8/10/10/8/10 s; Half +1 s per te verplaatsen stip boven 4) en in één keer goed. ★★ 9, ★★★ 12. Einde ronde: drie sterren op de vlinder (vleugels en boven de kop) en elke som als kaartje.
+- Layout: de vlinder is `clamp(240px, (100svh - 640px) * 1.43, 540px)` breed; bij `(max-height:901px) and (min-width:600px)` vlinder links en som, toetsen en balk rechts.
 
 ## Lessen uit de spellen (ontwerp)
 
