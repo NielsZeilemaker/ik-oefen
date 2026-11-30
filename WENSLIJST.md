@@ -63,3 +63,52 @@ Spelideeën voor Ik oefen. De skill `spelideeen` vult aan, de dagelijkse workflo
 - Niveaus: Dubbel tot 10 (1–5 stippen) → Dubbel tot 20 → Half (2–20, even) → Even of oneven (2–20) → Grote vlinders (dubbel en half met tientallen: 30 → 60, 80 → 40).
 - Beloning: een **vlinder** (eigen kleur en tekening) die blijvend in de kas rondfladdert (hooguit 30 zichtbaar, totaal ernaast).
 - Bronnen: https://www.slo.nl/publish/pages/2780/fundamentele-doelen-rekenen-wiskunde.pdf · https://www.fi.uu.nl/rekenweb/webschool/documents/groep5.pdf
+
+## [ ] europa — Het Postkantoor (groep 7–8, aardrijkskunde)
+- Leerdoel: topografie van Europa: de ligging van landen (±25 landen), hun hoofdsteden en de buurlanden.
+- Spel: Een eigen vereenvoudigde kaart van Europa (SVG, landen als vlakken). Een poststempel toont een brief met de naam van een land of stad; het kind tikt op de kaart het land waar de brief heen moet (de brief vliegt erheen). Bij "Buren" lichten twee landen op en tikt het kind een land dat ernaast ligt. Bij "Hoofdsteden" tik je het land bij de stad of kies je de stad uit drie. Fout: het goede land licht groen op en het kind tikt het aan. Geen lange teksten, alleen de naam.
+- Niveaus: Buurlanden (landen rond Nederland) → West-Europa → Zuid en Noord → Heel Europa → Hoofdsteden.
+- Beloning: een **postzegel** (eigen SVG per land, in eigen kleuren, geen vlaggen nagetekend) in een postzegelalbum; nieuwste 24 zichtbaar, totaal ernaast. Op tijd en in één keer goed.
+- Bronnen: https://www.slo.nl/ (kerndoelen oriëntatie op jezelf en de wereld) · https://www.topomaster.nl/
+
+## [ ] oppervlakte — De Tegelfabriek (groep 6–7, rekenen)
+- Leerdoel: omtrek en oppervlakte van rechthoeken en samengestelde figuren (hokjes tellen, lengte × breedte tot 12 × 12), en vergelijken welke vloer groter is.
+- Spel: Een lege vloer op een raster en een tegelwagen. Het bordje zegt "oppervlakte 12" of "omtrek 14": het kind sleept de rand van een rechthoek groter of kleiner tot de vloer klopt (geen OK-knop: klopt het, dan worden de tegels gelegd). Bij "Tellen" staat er een figuur en typt het kind het aantal tegels op het schermtoetsenbord. Te groot: de vloer wiebelt en de rand springt terug (telt als fout). Geen lopend totaal.
+- Niveaus: Tegels tellen (rechthoek tot 6 × 6) → Omtrek (rand lopen, tot 10 × 10) → Oppervlakte (lengte × breedte typen) → L-vormen (twee rechthoeken samen) → Zelf maken (bouw een vloer met oppervlakte N én omtrek M).
+- Beloning: een **mozaïektegel** die een stuk van een mozaïekmuur kleurt (eigen palet per dag), blijvend; nieuwste 20 + totaal.
+- Bronnen: https://www.slo.nl/publish/pages/6443/tussendoelen-domein-verhoudingen-alle-leerjaren-en-1s.pdf · https://www.fi.uu.nl/rekenweb/
+
+## [ ] spiegelen — Het Spiegelpaleis (groep 5–6, rekenen-wiskunde)
+- Leerdoel: symmetrie: de spiegeling van een figuur in een spiegellijn (verticaal, horizontaal, schuin), symmetrieassen herkennen en een figuur aanvullen.
+- Spel: Een zaal met een spiegel in het midden (een lijn op een raster van hokjes). Aan één kant staat een figuur van gekleurde hokjes; het kind tikt de hokjes aan de andere kant die in de spiegel moeten verschijnen (klopt het geheel, dan flonkert de spiegel; geen OK-knop). Bij "Welke as?" staat een vorm (vlinder, hart, letter) en tikt het kind de spiegelas aan uit drie lijnen. Fout: de goede hokjes of lijn lichten groen op en het kind tikt ze aan.
+- Niveaus: Spiegel rechts (verticale lijn, 3–5 hokjes) → Spiegel onder (horizontale lijn) → Grotere figuren → Welke as? (kies de symmetrieas, ook "geen as") → Schuine lijn (spiegellijn diagonaal).
+- Beloning: een **kristal** (prisma met eigen kleur en glinstering) dat aan de kroonluchter van het paleis hangt, blijvend; nieuwste 24 + totaal.
+- Bronnen: https://www.slo.nl/publish/pages/2780/fundamentele-doelen-rekenen-wiskunde.pdf · https://www.fi.uu.nl/rekenweb/
+
+## [ ] tijdvakken — Het Museum (groep 7–8, geschiedenis)
+- Leerdoel: de tien tijdvakken van de geschiedenis (jagers en boeren, Grieken en Romeinen, monniken en ridders, steden en staten, ontdekkers en hervormers, regenten en vorsten, pruiken en revoluties, burgers en stoommachines, wereldoorlogen, televisie en computer) en het plaatsen van voorwerpen daarin.
+- Spel: Een gang met tien zalen op een tijdlijn (elk met een eigen kleur en tekeningetje). Een voorwerp (eigen SVG: bijv. mammoetbeen, ridderhelm, stoomtrein, radio) rolt op een karretje de gang in; het kind sleept het naar de goede zaal of tikt de zaal aan; bij loslaten telt het meteen. Fout: de goede zaal licht groen op en het kind tikt hem aan.
+- Niveaus: Oud (tijdvak 1–3) → Middeleeuwen en ontdekkingen (4–5) → Gouden eeuw en later (6–8) → Moderne tijd (9–10) → Alle zalen (ook: welk voorwerp is ouder?).
+- Beloning: een **museumstuk** op een sokkel in de zaal van zijn tijdvak, blijvend; nieuwste per zaal + totaal.
+- Bronnen: https://www.canonvannederland.nl/ · https://www.slo.nl/
+
+## [ ] grafieken — Het Weerstation (groep 6–8, rekenen)
+- Leerdoel: staafdiagrammen, lijngrafieken en tabellen aflezen en aanvullen (temperatuur, neerslag, zonuren), verschil en gemiddelde (eenvoudig).
+- Spel: Een weerstation met de grafiek van de week. De vraag is een dag en een plaatje ("woensdag, 🌡"): het kind sleept een staaf of punt naar de goede hoogte; bij loslaten glijdt het naar het dichtstbijzijnde streepje en telt het meteen. Bij "Verschil" en "Gemiddelde" staat er een som bij de grafiek en typt het kind het antwoord op het schermtoetsenbord. Fout: de goede hoogte licht groen op en het kind zet het daar, of typt het antwoord over.
+- Niveaus: Staafjes (aflezen, stappen van 1) → Lijn (temperatuur, stappen van 2 of 5) → Aanvullen (tabel → staaf) → Verschil (grootste min kleinste, tot 30) → Gemiddelde (3–4 dagen, uitkomst heel).
+- Beloning: een **weersymbool** (zon, wolk, regenboog, sneeuwvlok, eigen SVG) dat op de weerkaart aan de muur komt, blijvend; nieuwste 28 + totaal.
+- Bronnen: https://www.slo.nl/publish/pages/6443/tussendoelen-domein-verhoudingen-alle-leerjaren-en-1s.pdf · https://lowan.nl/wp-content/uploads/2025/03/Rekenen-A4-Print-leerlijnen-groep-7-8-LOWAN.pdf
+
+## [ ] delen — De Verhuizing (groep 6–7, rekenen)
+- Leerdoel: delen met rest: eerlijk verdelen (deler 2–10, getallen tot 100), de rest bepalen (47 : 6 = 7 rest 5) en het verhaal erbij ("hoeveel dozen nodig?").
+- Spel: Een verhuiswagen met spullen (eigen SVG-blokjes) en lege dozen. Het bordje zegt "47 : 6": het kind tikt spullen in de 6 dozen tot ze gelijk gevuld zijn; wat overblijft staat op de stoep. Dan typt het kind hoeveel er in elke doos zit en hoeveel er overblijft (schermtoetsenbord, OK). Fout: de dozen worden zichtbaar eerlijk gevuld, het goede antwoord staat groen onder de som en het kind typt het over.
+- Niveaus: Eerlijk delen (tot 30, geen rest) → Met rest (tot 50) → Rest bepalen (alleen typen, tot 100, deler 2–6) → Grote dozen (deler 7–10) → Dozen nodig (hoeveel dozen voor 47 spullen met 6 per doos?).
+- Beloning: een **meubelstuk** (stoel, lamp, bank, plant, eigen SVG) dat in een kamer van het nieuwe huis komt, blijvend; nieuwste 16 + totaal.
+- Bronnen: https://lowan.nl/wp-content/uploads/2025/03/Rekenen-A4-Print-leerlijnen-groep-7-8-LOWAN.pdf · https://www.slo.nl/publish/pages/6443/tussendoelen-domein-verhoudingen-alle-leerjaren-en-1s.pdf
+
+## [ ] engels — Het Vliegveld (groep 7–8, Engels)
+- Leerdoel: Engelse basiswoorden (kleuren, dieren, eten, kleding, school, familie, lichaam; ±120 woorden) lezen en schrijven: welk plaatje hoort bij het Engelse woord, en omgekeerd.
+- Spel: Een bagagehal met een lopende band. Er rolt een koffer met een plaatje (eigen SVG) langs; op het bordje staat een Engels woord, "sheep". Het kind tikt de koffer met het goede plaatje uit drie. Bij "Typen" staat alleen het plaatje en typt het kind het woord (toetsenbord of schermtoetsen, OK). Fout: de goede koffer licht groen op en het kind tikt hem aan, of het goede woord staat groen en wordt overgetypt. Geen vertaaluitleg, geen geluid.
+- Niveaus: Kleuren en getallen → Dieren en eten → School en kleding → Lichaam en familie → Typen (plaatje → woord, alle thema's).
+- Beloning: een **paspoortstempel** (eigen ronde stempel per thema, in een paspoort dat zich vult), blijvend; nieuwste 20 + totaal.
+- Bronnen: https://www.slo.nl/ (kerndoelen Engels) · https://www.earlybirdie.nl/
