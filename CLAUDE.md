@@ -21,6 +21,7 @@ Kleine oefenspelletjes voor kinderen (basisschoolleeftijd), live op https://ik-o
 | `maten/` | De Mijnlift — maten omrekenen met de trap: lengte, gewicht, inhoud, met komma |
 | `procenten/` | Het Laboratorium — procenten: maatcilinder vullen, schatten, procent van een aantal, breuk = procent |
 | `verdubbelen/` | De Vlinderkas — verdubbelen, halveren en even/oneven tot 20, en met tientallen tot 100 |
+| `schatkaart/` | De Schatkaart — plaatsbepalen: vakjes (D5), windrichtingen, tussenrichtingen, route, terugzoeken |
 | `fonts/` | Zelf gehoste Fredoka (`fredoka.css` + woff2 + `OFL-fredoka.txt`) |
 | `robots.txt`, `sitemap.xml` | Vindbaarheid (`/dev/` staat in robots.txt op Disallow) |
 | `WENSLIJST.md` | Spelideeën (alleen op de dev-branch), bijgehouden door de pijplijn |
@@ -167,6 +168,16 @@ Kleine oefenspelletjes voor kinderen (basisschoolleeftijd), live op https://ik-o
 - Even of oneven: bij antwoorden (goed of fout) verdelen de stippen zich over de vleugels; blijft er één over, dan landt die oranje op het lijf. Fout: de goede knop licht groen op en het kind tikt die aan. Het getal staat ook onder de vlinder.
 - Beloning: een **vlinder** (8 kleuren × 4 tekeningen, eigen SVG, fladdert en zweeft) blijvend in de kas (nieuwste ≤30 + totaal), op tijd (8/10/10/8/10 s; Half +1 s per te verplaatsen stip boven 4) en in één keer goed. ★★ 9, ★★★ 12. Einde ronde: drie sterren op de vlinder (vleugels en boven de kop) en elke som als kaartje.
 - Layout: de vlinder is `clamp(240px, (100svh - 640px) * 1.43, 540px)` breed; bij `(max-height:901px) and (min-width:600px)` vlinder links en som, toetsen en balk rechts.
+
+## De Schatkaart (plaatsbepalen)
+
+- Eén SVG (viewBox `0 0 384 384`): een eiland op een raster van 8×8 (vakjes van 44, rand 32), letters A–H boven, cijfers 1–8 links (noord is boven). Onder de kaart een perkamentrol met de opdracht en daarnaast een windroos (N O Z W groot, NO ZO ZW NW klein); vaste hoogte.
+- Het stuk dat beweegt is een **papegaai**: hij vliegt, dus zee of land maakt niet uit. Tik op het vakje waar hij heen moet (hij vliegt erheen) of sleep hem; bij loslaten landt hij in het dichtstbijzijnde vakje en telt het meteen. Loslaten op zijn eigen vakje telt niet. Toetsen: pijltjes (of letter + cijfer) zetten een gele cursor, Enter tikt aan.
+- Niveaus: Vakjes (de rol zegt "D5", tik het vakje: rood kruisje) → Windrichtingen ("3 O", N/O/Z/W elk 3×, 1–4 stappen) → Tussenrichtingen (9 schuin + 3 recht, 1–3 stappen) → Route (2–3 stappen na elkaar als chips op de rol, meestal recht, nooit meteen terug; aan het eind een open schatkist) → Terugzoeken (er staat een kist op de kaart: kies uit drie, afleiders letter/cijfer omgedraaid (D5 → E4) en een buurvakje; toetsen 1–3). De papegaai rijdt mee: de volgende vraag begint waar hij landde. Geen herhaling uit andere niveaus (tikken en kiezen door elkaar verwart).
+- De rol toont alleen de afkorting ("3 O"), geen pijl: de windroos opzoeken is de oefening.
+- Fout: het vakje knippert rood, de papegaai schudt en vliegt terug, dan licht het goede vakje groen op, met een stippelpad en de richting groen op de windroos (bij Vakjes en Terugzoeken de letter en het cijfer langs de kaart). Het kind tikt het groene vakje aan; andere vakjes doen dan niets. Geen uitleg.
+- Beloning: een **schat** (munt, kroon, beker of edelsteen in 4 kleuren, eigen SVG) in de schatkist boven de kaart (twee lagen, nieuwste + totaal), op tijd (8/8/10 s, Route 6 s + 5 s per stap, Terugzoeken 8 s) en in één keer goed. ★★ 9, ★★★ 12. Einde ronde: drie sterren op een perkament midden op de kaart, op elk eindvakje de schat of een kruisje, en elke opdracht als kaartje onder de kaart.
+- Layout: de kaart is `clamp(250px, 100svh - 500px, 600px)` breed; bij `(max-height:901px) and (min-width:600px)` kaart links en rol, windroos en balk rechts. Route-chips zijn 20px, zodat drie keer "3 NW" op 390px past.
 
 ## Lessen uit de spellen (ontwerp)
 

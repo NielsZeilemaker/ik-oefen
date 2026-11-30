@@ -48,7 +48,8 @@ Spelideeën voor Ik oefen. De skill `spelideeen` vult aan, de dagelijkse workflo
 - Bronnen: https://www.slo.nl/publish/pages/6443/tussendoelen-domein-verhoudingen-alle-leerjaren-en-1s.pdf · https://lowan.nl/wp-content/uploads/2025/03/Rekenen-A4-Print-leerlijnen-groep-7-8-LOWAN.pdf
 - Gebouwd: /dev/procenten/
 
-## [ ] schatkaart — De Schatkaart (groep 5–6, aardrijkskunde)
+## [x] schatkaart — De Schatkaart (groep 5–6, aardrijkskunde)
+- Gebouwd: /dev/schatkaart/
 - Leerdoel: plaatsbepalen op een kaart: rastervakjes met letter en cijfer (C4), de windrichtingen (noord, oost, zuid, west, en noordoost enz.) en een route volgen.
 - Spel: Een eiland op een raster (A–H, 1–8) met een windroos. Bij "Vakjes" vraagt de rol "D5" en tikt het kind dat vakje aan; er komt een kruisje. Bij windrichtingen staat er een bootje op het raster en een opdracht met pijlsymbool en letter ("3 O"); het kind laat het bootje varen met pijltjes of door te slepen, en telt meteen als het op de goede plek stopt. Bij "Route" volgen 2–3 stappen na elkaar en ligt aan het eind de schat. Fout: het goede vakje licht groen op en het kind tikt het aan.
 - Niveaus: Vakjes (letter + cijfer) → Windrichtingen (N/O/Z/W, 1–4 stappen) → Tussenrichtingen (NO, ZW: schuin) → Route (2–3 stappen achter elkaar) → Terugzoeken (er ligt een schat: welk vakje? keuze uit drie, afleiders letter/cijfer omgedraaid).

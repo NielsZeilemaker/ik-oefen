@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>De Schatkaart — vakjes en windrichtingen oefenen</title>
+<meta name="description" content="Oefen plaatsbepalen op een kaart met De Schatkaart: zoek vakjes als D5, laat de papegaai vliegen naar het noorden, oosten, zuiden en westen, en volg de route naar de schat. Gratis, zonder cookies, tracking of reclame.">
+<link rel="canonical" href="https://ik-oefen.nl/schatkaart/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Ik oefen">
+<meta property="og:title" content="De Schatkaart — vakjes en windrichtingen oefenen">
+<meta property="og:description" content="Oefen plaatsbepalen op een kaart met De Schatkaart: zoek vakjes als D5, laat de papegaai vliegen naar het noorden, oosten, zuiden en westen, en volg de route naar de schat. Gratis, zonder cookies, tracking of reclame.">
+<meta property="og:url" content="https://ik-oefen.nl/schatkaart/">
+<link rel="stylesheet" href="../fonts/fredoka.css">
+<style>
+  :root{
+    --papier:#F7EEDB;
+    --kaart:#FFFCF5;
+    --kaart2:#F1E5CC;
+    --tekst:#3B2A1A;
+    --zacht:rgba(59,42,26,.64);
+    --lijn:rgba(59,42,26,.16);
+    --perkament:#F4E3BC;
+    --perkament2:#E2C78F;
+    --zee:#7FCBE0;
+    --zee2:#5FB4CF;
+    --zand:#F2DC9E;
+    --land:#93C66B;
+    --land2:#6FA84E;
+    --hout:#9A6534;
+    --hout2:#6E4421;
+    --goud:#F2B632;
+    --goed:#2F9E5B;
+    --rood:#D2423A;
+    --geel:#F2B632;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:linear-gradient(#E3F2F6, var(--papier) 34%, #F3E4C6);
+    background-attachment:fixed;
+    color:var(--tekst);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:16px;line-height:1.5;padding:20px 16px 48px;min-height:100vh;
+  }
+  .wrap{max-width:900px;margin:0 auto}
+  header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+  .kop{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:start}
+  .kop .terug{margin-top:calc(clamp(28px,6vw,40px) * .75 - 20px)}   /* midden op de regel van de titel */
+  @media (max-height:901px) and (min-width:600px){
+    .koptekst{display:flex;flex-wrap:wrap;align-items:center;column-gap:18px}
+    .koptekst .ondertitel{flex:1 1 260px;max-width:440px;margin:0}
+  }
+  .terug{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--tekst);border:1px solid var(--lijn);background:var(--kaart);text-decoration:none;transition:background .15s,border-color .15s}
+  .terug:hover{background:var(--kaart2);border-color:var(--tekst)}
+  h1{font-family:Fredoka,ui-rounded,system-ui,sans-serif;font-weight:600;font-size:clamp(28px,6vw,40px);margin:0}
+  .ondertitel{margin:2px 0 0;font-size:14px;color:var(--zacht)}
+
+  .kaart{background:var(--kaart);border:1px solid var(--lijn);border-radius:16px;padding:16px 16px 18px;box-shadow:0 2px 0 rgba(59,42,26,.06)}
+  /* één rij: niveauknoppen links, schatten en voortgang rechts */
+  .leskop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px;margin-bottom:6px}
+  .leskop .rechts{display:flex;align-items:center;gap:14px;margin-left:auto;font-size:13px;color:var(--zacht);white-space:nowrap}
+  .teller{display:inline-flex;align-items:center;gap:4px;font-family:Fredoka,ui-rounded,sans-serif;font-size:18px;font-weight:600;color:var(--tekst)}
+  .teller svg{width:22px;height:22px}
+  .teller.bump{animation:pop .45s}
+  .teller .reeks{font-size:15px;color:#D9581E;margin-left:4px}
+  .niveaus{display:contents}
+  .niveaus button{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--lijn);background:var(--kaart2);color:var(--tekst);border-radius:20px;padding:4px 12px}
+  .niveaus button.aan{background:var(--tekst);color:#fff;border-color:var(--tekst)}
+
+  /* de schatkist: elke schat die op tijd en in één keer goed was, ligt hier blijvend. Vaste hoogte. */
+  .kist{position:relative;height:62px;overflow:hidden;margin-top:6px;border-radius:12px;
+    background:
+      linear-gradient(90deg, rgba(0,0,0,.14) 2px, transparent 2px) 0 0/58px 100%,
+      linear-gradient(#5A3518, #7A4B25 30%, #8C5A2E);
+    box-shadow:inset 0 0 0 3px #C8952F, inset 0 0 0 6px #6E4421, inset 0 10px 14px rgba(0,0,0,.3)}
+  .kist .schat{position:absolute;width:24px;height:24px}
+  .kist .schat.nieuw{animation:inkist .9s cubic-bezier(.2,.8,.3,1) both}
+  .kist .glim{animation:glim 3.4s ease-in-out infinite}
+  .kist .totaal{position:absolute;right:10px;bottom:9px;font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;font-size:15px;
+    background:rgba(255,252,245,.92);border-radius:10px;padding:0 8px;min-width:36px;text-align:center;z-index:2}
+  .kist .totaal:empty{display:none}
+  @keyframes inkist{0%{transform:translateY(-50px) scale(.4);opacity:0}70%{transform:translateY(3px) scale(1.1);opacity:1}100%{transform:none}}
+  @keyframes glim{0%,85%,100%{opacity:0}92%{opacity:1}}
+
+  /* de kaart: zo groot als in de hoogte past, zodat de opdracht eronder in beeld blijft */
+  .speelveld{display:flex;flex-direction:column;align-items:center}
+  .kaartsvg{display:block;width:clamp(250px, 100svh - 500px, 600px);max-width:100%;height:auto;margin:6px auto 0;
+    user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+  .kaartsvg text{font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;text-anchor:middle;dominant-baseline:central}
+  .label{font-size:18px;fill:var(--tekst);transition:fill .2s}
+  .label.groen{fill:var(--goed);font-size:21px}
+  #cellen rect{fill:transparent;stroke:rgba(40,46,60,.28);stroke-width:1}
+  .tikbaar{cursor:pointer}
+  .vakgoed{fill:rgba(47,158,91,.28);stroke:var(--goed);stroke-width:3.5;animation:knipgroen 1.1s ease-in-out infinite}
+  @keyframes knipgroen{50%{fill:rgba(47,158,91,.5)}}
+  .vakmis{fill:rgba(210,66,58,.35);stroke:var(--rood);stroke-width:3;animation:wegmis .8s ease-out forwards}
+  @keyframes wegmis{0%,50%{opacity:1}100%{opacity:0}}
+  .vakflits{fill:rgba(255,255,255,.6);stroke:var(--goed);stroke-width:3;animation:wegmis 1.2s ease-out forwards}
+  #cursor{fill:none;stroke:#F2B632;stroke-width:3.5;stroke-dasharray:6 4;display:none}
+  #cursor.aan{display:inline}
+  .pad{fill:none;stroke:var(--goed);stroke-width:4;stroke-dasharray:2 9;stroke-linecap:round}
+  .kruis{stroke:var(--rood);stroke-width:6;stroke-linecap:round;fill:none}
+  .pop{animation:popin .4s ease-out both;transform-box:fill-box;transform-origin:50% 50%}
+  @keyframes popin{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.15)}100%{transform:none;opacity:1}}
+  #papegaai{transition:transform .5s cubic-bezier(.4,0,.3,1)}
+  #papegaai .lijf{transform-box:fill-box;transform-origin:50% 100%}
+  #papegaai.vliegt .vleugel{animation:fladder .14s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:80% 20%}
+  #papegaai.vliegt .lijf{transform:scale(1.12) translateY(-4px)}
+  #papegaai.mis .lijf{animation:wiebelp .25s 2}
+  #papegaai.wenk .lijf{animation:wenk 1.4s ease-in-out infinite}
+  #papegaai .lijf{transition:transform .2s}
+  @keyframes fladder{0%{transform:rotate(0)}100%{transform:rotate(-38deg)}}
+  @keyframes wiebelp{25%{transform:translateX(-5px) rotate(-8deg)}75%{transform:translateX(5px) rotate(8deg)}}
+  @keyframes wenk{50%{transform:translateY(-4px)}}
+  .ster{font-size:58px;fill:var(--geel);stroke:#B9861A;stroke-width:1.5}
+  .ster.uit{fill:#EFE6D4;stroke:#D8C6A8}
+  .ster{animation:popin .5s ease-out both;transform-box:fill-box;transform-origin:50% 50%}
+  .eindlabel{font-size:12px;fill:var(--tekst)}
+
+  /* de opdracht op een perkamentrol, met de windroos ernaast. Vaste hoogte, zodat niets verspringt. */
+  #opdracht{display:flex;align-items:center;gap:10px;width:min(100%, 470px);height:98px;margin-top:6px}
+  #opdracht[hidden],#terugblik[hidden]{display:none}
+  .rol{flex:1;min-width:0;height:84px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;
+    font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;border-radius:8px;position:relative;
+    background:linear-gradient(90deg,var(--perkament2),var(--perkament) 7%,#FBF0D3 50%,var(--perkament) 93%,var(--perkament2));
+    border-top:2px solid #D6B575;border-bottom:2px solid #D6B575}
+  .rol::before,.rol::after{content:"";position:absolute;top:-6px;bottom:-6px;width:12px;border-radius:6px;background:linear-gradient(90deg,#B98A4E,#E2C78F 45%,#A8773C)}
+  .rol::before{left:-5px} .rol::after{right:-5px}
+  .rol .vakje{font-size:46px;letter-spacing:1px}
+  .rol .stap{font-size:42px;display:inline-flex;align-items:baseline;gap:10px;white-space:nowrap}
+  .rol .stap small{font-size:42px;color:#2F5F8A}
+  .rol .route{display:flex;gap:4px;align-items:center}
+  .rol .chip{font-size:20px;white-space:nowrap;padding:2px 5px;border-radius:9px;border:2px solid transparent;color:var(--zacht)}
+  .rol .chip b{color:#2F5F8A;font-weight:600}
+  .rol .chip.nu{border-color:var(--tekst);background:#fff;color:var(--tekst)}
+  .rol .chip.af{color:var(--goed);text-decoration:line-through;text-decoration-thickness:2px}
+  .rol .chip.af b{color:var(--goed)}
+  .rol .keuze{display:flex;gap:8px;width:100%}
+  .rol .keuze button{flex:1;font-family:Fredoka,ui-rounded,sans-serif;font-size:28px;font-weight:600;height:62px;border-radius:12px;cursor:pointer;
+    background:#FFF8E6;color:var(--tekst);border:1px solid var(--lijn);border-bottom:4px solid #D6B575;padding:0;touch-action:manipulation}
+  .rol .keuze button:hover{background:#FFF0CC}
+  .rol .keuze button:disabled{opacity:.35;cursor:default}
+  .rol .keuze button.fout{opacity:.5;border-color:var(--rood);color:var(--rood);background:#FBE9E7;animation:wiebel .25s 2}
+  .rol .keuze button.juist{opacity:1;background:#DDF3DE;border-color:var(--goed);border-bottom-color:#8DC495;box-shadow:0 0 0 4px var(--goed)}
+  .rol .keuze button.goed{background:var(--goed);color:#fff;border-color:var(--goed);opacity:1}
+  .rol .vraag svg{width:52px;height:52px}
+  .rol.mis{animation:wiebel .25s 2}
+  #windroos{width:92px;height:92px;flex:none}
+  #windroos text{font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;text-anchor:middle;dominant-baseline:central;fill:var(--tekst);transition:fill .2s}
+  @media (min-width:600px){ #windroos{width:112px;height:112px} }
+  #windroos text.groen{fill:var(--goed)}
+  #windroos circle.groen{fill:#DDF3DE;stroke:var(--goed);stroke-width:2.5}
+
+  #hint{text-align:center;min-height:1.8em;font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;font-size:18px;margin:2px 0 0}
+
+  /* tijdbalk: op tijd en in één keer goed = een schat */
+  #balk{display:flex;align-items:center;gap:10px;width:100%;max-width:340px;margin:2px auto 0;height:30px}
+  #balk svg{width:26px;height:26px;flex:none;transition:filter .3s,opacity .3s}
+  #balk .spoor{flex:1;height:12px;border-radius:6px;background:var(--kaart2);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}
+  #balk .spoor i{display:block;height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,#3C9CC2,#F2B632)}
+  #balk.weg svg{filter:grayscale(1);opacity:.4}
+  #balk.klaar{visibility:hidden}
+  #balk.verdiend svg{animation:pop .5s}
+
+  /* einde ronde: elke vraag als kaartje */
+  #terugblik{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;max-width:470px;margin-top:8px}
+  #terugblik div{font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;font-size:15px;background:var(--kaart2);border:1px solid var(--lijn);border-radius:8px;
+    padding:3px 6px;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;animation:erin .3s ease-out both}
+  #terugblik svg{width:20px;height:20px;flex:none}
+  #terugblik .zonder{padding-left:31px}
+  #terugblik.lang{grid-template-columns:1fr 1fr}
+
+  @media (prefers-reduced-motion:reduce){
+    .kist .schat.nieuw,.kist .glim,.vakgoed,#papegaai .vleugel,#papegaai.mis .lijf,#papegaai.wenk .lijf,.pop,.ster,
+    .rol .keuze button.fout,.rol.mis,#terugblik div,#balk.verdiend svg,.teller.bump{animation:none}
+    #papegaai{transition:none}
+  }
+  @keyframes wiebel{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.4) rotate(-10deg)}100%{transform:scale(1)}}
+  @keyframes erin{0%{transform:translateY(16px);opacity:0}100%{transform:none;opacity:1}}
+
+  /* te laag om onder elkaar te passen? dan de kaart links en de opdracht rechts */
+  @media (max-height:901px) and (min-width:600px){
+    .wrap{max-width:1100px}
+    .speelveld{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:26px;align-items:center;
+      grid-template-rows:1fr auto auto auto auto 1fr;
+      grid-template-areas:"kt ." "kt op" "kt hint" "kt balk" "kt tb" "kt ."}
+    .speelveld .kaartsvg{grid-area:kt;width:clamp(250px, min(100svh - 250px, 100vw - 440px), 620px);margin:4px 0 0}
+    #opdracht{grid-area:op;justify-self:center} #hint{grid-area:hint} #balk{grid-area:balk} #terugblik{grid-area:tb;justify-self:center}
+    #terugblik{grid-template-columns:1fr 1fr;max-width:340px}
+  }
+
+  .knoppen[hidden]{display:none}
+  .knoppen{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+  .knoppen button{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--tekst);background:var(--tekst);color:#fff;border-radius:8px;padding:7px 14px}
+  :focus-visible{outline:3px solid #5B8DEF;outline-offset:2px}
+
+  #uitslag{margin-top:16px;border-top:1px solid var(--lijn);padding-top:14px}
+  #uitslag h3{font-family:Fredoka,ui-rounded,sans-serif;font-weight:500;font-size:20px;margin:0 0 8px}
+  #uitslag p{margin:0 0 10px;font-size:15px}
+  #uitslag .sterren{color:var(--geel);font-size:26px;letter-spacing:3px}
+  #uitslag .sterren i{font-style:normal;color:var(--lijn)}
+  #uitslag button{font:inherit;font-size:15px;cursor:pointer;border-radius:8px;padding:7px 14px;margin:4px 8px 0 0;border:1px solid var(--tekst);background:var(--kaart);color:var(--tekst)}
+  #uitslag button.hoofd{background:var(--tekst);color:#fff}
+
+  h2.recordkop{font-family:Fredoka,ui-rounded,sans-serif;font-weight:500;font-size:20px;margin:30px 0 8px}
+  #records{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .record{background:var(--kaart);border:1px solid var(--lijn);border-radius:12px;padding:10px 12px;font-size:14px}
+  .record b{display:block;font-family:Fredoka,ui-rounded,sans-serif;font-size:17px;font-weight:600}
+  .record .sterren{color:var(--geel);font-size:18px;letter-spacing:2px}
+  .record .sterren i{font-style:normal;color:var(--lijn)}
+  .record svg{width:18px;height:18px;vertical-align:-4px}
+
+  footer{margin-top:28px;font-size:13px;color:var(--zacht)}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="kop">
+      <a class="terug" href="../" aria-label="Terug naar Ik oefen" title="Terug naar Ik oefen"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="koptekst">
+        <h1>De Schatkaart</h1>
+        <p class="ondertitel">Zoek het vakje, volg de windroos en vind de schat. Elke schat die je in één keer goed hebt, gaat in je kist.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="kaart">
+    <div class="leskop">
+      <div class="niveaus" id="niveaus"></div>
+      <div class="rechts">
+        <span class="teller" id="teller" title="schatten deze ronde"><span id="tellerschat"></span><b id="schatten">0</b><span class="reeks" id="reeks"></span></span>
+        <span id="voortgang">vraag 1 van 12</span>
+      </div>
+    </div>
+
+    <div class="kist" id="kist" aria-label="jouw schatkist"></div>
+
+    <div class="speelveld">
+    <svg class="kaartsvg" id="kaart" viewBox="0 0 384 384" role="img" aria-label="schatkaart">
+      <rect x="0" y="0" width="384" height="384" rx="10" fill="var(--perkament)"/>
+      <!-- zee -->
+      <rect x="32" y="32" width="352" height="352" fill="var(--zee)"/>
+      <g fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round">
+        <path d="M44 58 q6 -5 12 0 t12 0"/><path d="M330 48 q6 -5 12 0 t12 0"/><path d="M350 368 q6 -5 12 0 t12 0"/>
+        <path d="M150 372 q6 -5 12 0 t12 0"/><path d="M40 210 q6 -5 12 0 t12 0"/><path d="M356 220 q6 -5 12 0 t12 0"/>
+      </g>
+      <!-- het eiland -->
+      <path d="M112 74 C160 56 222 66 264 80 C312 96 354 102 358 150 C362 196 336 214 346 254 C356 300 324 350 270 352 C226 354 206 334 166 344 C120 356 74 332 70 288 C66 248 90 228 80 188 C70 144 66 90 112 74 Z"
+        fill="var(--land)" stroke="var(--zand)" stroke-width="12" stroke-linejoin="round"/>
+      <path d="M44 348 C50 334 76 334 82 346 C86 360 72 372 58 370 C46 368 40 358 44 348 Z" fill="var(--land)" stroke="var(--zand)" stroke-width="7"/>
+      <!-- berg, meertje, bos en hutje: zacht, zodat de lijnen goed te zien blijven -->
+      <path d="M216 156 L252 100 L290 156 Z" fill="#A7A08F"/><path d="M240 118 L252 100 L264 118 L258 114 L252 120 L246 113 Z" fill="#fff"/>
+      <path d="M268 158 L292 124 L318 158 Z" fill="#B8B09E"/>
+      <ellipse cx="204" cy="262" rx="30" ry="16" fill="var(--zee2)" opacity=".85"/>
+      <g fill="var(--land2)">
+        <circle cx="126" cy="132" r="10"/><circle cx="140" cy="120" r="9"/><circle cx="114" cy="118" r="8"/>
+        <circle cx="296" cy="300" r="10"/><circle cx="312" cy="286" r="8"/><circle cx="120" cy="300" r="9"/>
+      </g>
+      <g stroke="#8A5A2B" stroke-width="3" stroke-linecap="round" fill="none"><path d="M178 214 q2 -14 -2 -24"/><path d="M322 218 q2 -14 -2 -24"/></g>
+      <g fill="var(--land2)"><path d="M176 190 c-10 -4 -18 0 -20 6 c8 -4 14 -2 20 -6 z m0 0 c8 -6 18 -4 20 2 c-8 -3 -14 -1 -20 -2 z m0 0 c-2 -8 -10 -12 -16 -10 c6 2 12 4 16 10 z m0 0 c4 -8 12 -10 18 -6 c-8 0 -12 2 -18 6 z"/>
+        <path d="M320 194 c-10 -4 -18 0 -20 6 c8 -4 14 -2 20 -6 z m0 0 c8 -6 18 -4 20 2 c-8 -3 -14 -1 -20 -2 z m0 0 c-2 -8 -10 -12 -16 -10 c6 2 12 4 16 10 z m0 0 c4 -8 12 -10 18 -6 c-8 0 -12 2 -18 6 z"/></g>
+      <path d="M100 228 h24 v16 h-24 z" fill="#C79A62"/><path d="M96 230 l16 -12 l16 12 z" fill="#A4552E"/>
+      <path d="M232 318 l4 -8 l4 8 M244 322 l4 -8 l4 8" stroke="var(--land2)" stroke-width="2" fill="none"/>
+      <!-- raster en letters/cijfers -->
+      <g id="cellen"></g>
+      <rect x="32" y="32" width="352" height="352" fill="none" stroke="var(--tekst)" stroke-width="2"/>
+      <g id="labels"></g>
+      <!-- markeringen: groene hulp, kruisje, pad, schat -->
+      <g id="hulp"></g>
+      <g id="merk"></g>
+      <rect id="cursor" width="40" height="40" rx="5"/>
+      <g id="papegaai" style="display:none"></g>
+      <g id="einde"></g>
+    </svg>
+
+    <div id="opdracht">
+      <div class="rol" id="rol"></div>
+      <svg id="windroos" viewBox="0 0 100 100" aria-hidden="true"></svg>
+    </div>
+    <div id="terugblik" hidden></div>
+    <p id="hint"></p>
+    <div id="balk"><span id="balkschat"></span><div class="spoor" title="Op tijd en in één keer goed = een schat"><i id="vulling"></i></div></div>
+    </div>
+
+    <div class="knoppen" id="knoppen"><button id="opnieuw">Begin opnieuw</button></div>
+    <div id="uitslag" hidden></div>
+  </div>
+
+  <h2 class="recordkop">Jouw records</h2>
+  <div id="records"></div>
+
+  <footer>Voortgang wordt op dit apparaat bewaard. Een vakje heeft een letter (boven) en een cijfer (links), zoals D5. De windroos laat zien waar het noorden (N), oosten (O), zuiden (Z) en westen (W) is. Tik op het vakje waar de papegaai heen moet, of sleep hem erheen. Met het toetsenbord: pijltjes en Enter. Op tijd en in één keer goed? Dan gaat er een schat in je kist.</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+var BEWAAR = "schatkaart-v1";
+var RONDE = 12;
+var NIVEAUS = [
+  {titel:"Vakjes", tijd:8000},
+  {titel:"Windrichtingen", tijd:8000},
+  {titel:"Tussenrichtingen", tijd:10000},
+  {titel:"Route", tijd:6000},
+  {titel:"Terugzoeken", tijd:8000}
+];
+var LETTERS = "ABCDEFGH";
+var O = 32, C = 44;   // rand en grootte van een vakje
+var RICHT = {N:[0,-1], O:[1,0], Z:[0,1], W:[-1,0], NO:[1,-1], NW:[-1,-1], ZO:[1,1], ZW:[-1,1]};
+var RECHT = ["N", "O", "Z", "W"], SCHUIN = ["NO", "ZO", "ZW", "NW"];
+var TEGEN = {N:"Z", Z:"N", O:"W", W:"O", NO:"ZW", ZW:"NO", NW:"ZO", ZO:"NW"};
+var EDEL = ["#E0475B", "#3F86D9", "#36B37E", "#9B5DE0"];
+var NS = "http://www.w3.org/2000/svg";
+
+var data = {records:{}, niveau:0, kist:[], schatten:0};
+function laad(){
+  try{ var s = localStorage.getItem(BEWAAR); if (s) data = JSON.parse(s); }catch(e){}
+  if (!data || typeof data !== "object") data = {};
+  if (!data.records || typeof data.records !== "object") data.records = {};
+  if (!Array.isArray(data.kist)) data.kist = [];
+  if (typeof data.schatten !== "number") data.schatten = data.kist.length;
+  if (typeof data.niveau !== "number" || !NIVEAUS[data.niveau]) data.niveau = 0;
+}
+function bewaar(){ try{ localStorage.setItem(BEWAAR, JSON.stringify(data)); }catch(e){} }
+
+function tussen(a, b){ return a + Math.floor(Math.random()*(b-a+1)); }
+function $(id){ return document.getElementById(id); }
+function schud(a){ for (var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function naam(p){ return LETTERS[p.c] + (p.r + 1); }
+function gelijk(a, b){ return a && b && a.c === b.c && a.r === b.r; }
+function midden(p){ return {x: O + p.c * C + C/2, y: O + p.r * C + C/2}; }
+function opKaart(c, r){ return c >= 0 && c < 8 && r >= 0 && r < 8; }
+
+/* ---------- tekeningen ---------- */
+// een schat (eigen tekening): munt, kroon, beker of edelsteen
+function schatVorm(s){
+  var t = s[0] % 4, k = EDEL[s[1] % 4];
+  if (t === 0) return '<circle cx="12" cy="12" r="9.5" fill="#F2B632" stroke="#B9861A" stroke-width="1.6"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#FFE08A" stroke-width="1.2"/>'
+    + '<path d="M12 7.6l1.3 2.7 3 .4-2.2 2 .6 3-2.7-1.5-2.7 1.5.6-3-2.2-2 3-.4z" fill="#D99A1C"/>'
+    + '<path class="glim" d="M7 6l.8 2 2 .8-2 .8L7 11.6l-.8-2-2-.8 2-.8z" fill="#fff"/>';
+  if (t === 1) return '<path d="M3.5 18.5 L2.5 7.5 L7.5 11.5 L12 4.5 L16.5 11.5 L21.5 7.5 L20.5 18.5 Z" fill="#F2B632" stroke="#B9861A" stroke-width="1.5" stroke-linejoin="round"/>'
+    + '<rect x="3.5" y="17" width="17" height="3.6" rx="1" fill="#E3A421" stroke="#B9861A" stroke-width="1.2"/>'
+    + '<circle cx="12" cy="14.2" r="2" fill="' + k + '"/><circle cx="7" cy="15" r="1.3" fill="' + k + '"/><circle cx="17" cy="15" r="1.3" fill="' + k + '"/>';
+  if (t === 2) return '<path d="M5 3.5 H19 C19 10 16.5 13 12 13.5 C7.5 13 5 10 5 3.5 Z" fill="#F2B632" stroke="#B9861A" stroke-width="1.5" stroke-linejoin="round"/>'
+    + '<path d="M5.3 5.5 C2 5.5 2 10 6.4 10.5 M18.7 5.5 C22 5.5 22 10 17.6 10.5" fill="none" stroke="#B9861A" stroke-width="1.5"/>'
+    + '<path d="M10.5 13.4 h3 v3.4 h-3z" fill="#E3A421"/><rect x="7" y="16.5" width="10" height="4" rx="1.2" fill="#E3A421" stroke="#B9861A" stroke-width="1.2"/>'
+    + '<circle cx="12" cy="8" r="1.8" fill="' + k + '"/>';
+  return '<path d="M6.5 4.5 H17.5 L21.5 9.5 L12 20.5 L2.5 9.5 Z" fill="' + k + '" stroke="rgba(0,0,0,.35)" stroke-width="1.2" stroke-linejoin="round"/>'
+    + '<path d="M2.5 9.5 H21.5 M8.5 9.5 L12 20.5 L15.5 9.5 M6.5 4.5 L8.5 9.5 L12 4.5 L15.5 9.5 L17.5 4.5" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1"/>'
+    + '<path class="glim" d="M16 3l.7 1.8 1.8.7-1.8.7L16 8l-.7-1.8-1.8-.7 1.8-.7z" fill="#fff"/>';
+}
+function schatSvg(s, cls, stijl){
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"' + (cls ? ' class="' + cls + '"' : "") + (stijl ? ' style="' + stijl + '"' : "") + ">" + schatVorm(s) + "</svg>";
+}
+var ICOON = [0, 0];
+// een schatkist op de kaart (midden x, y)
+function kistOpKaart(x, y, open){
+  var h = '<g transform="translate(' + x + ' ' + y + ')"><g class="pop">'
+    + '<path d="M-14 -12 l28 28 M14 -12 l-28 28" stroke="var(--rood)" stroke-width="4" stroke-linecap="round" opacity=".55"/>'
+    + '<rect x="-15" y="-4" width="30" height="18" rx="2" fill="#9A6534" stroke="#5A3518" stroke-width="1.6"/>';
+  if (open) h += '<path d="M-15 -4 L-12 -18 H12 L15 -4 Z" fill="#7A4B25" stroke="#5A3518" stroke-width="1.6"/>'
+    + '<circle cx="-6" cy="-6" r="4" fill="#F2B632" stroke="#B9861A"/><circle cx="3" cy="-7" r="4" fill="#F2B632" stroke="#B9861A"/><path d="M8 -10 l4 3 -4 4 -4 -4z" fill="#3F86D9"/>';
+  else h += '<path d="M-15 -4 C-15 -14 15 -14 15 -4 Z" fill="#7A4B25" stroke="#5A3518" stroke-width="1.6"/>';
+  h += '<path d="M-15 2 H15" stroke="#C8952F" stroke-width="2.4"/><rect x="-3" y="-1" width="6" height="7" rx="1" fill="#F2B632" stroke="#8A6015" stroke-width="1"/></g></g>';
+  return h;
+}
+function papegaaiVorm(){
+  return '<g class="lijf">'
+    + '<ellipse cx="0" cy="17" rx="11" ry="3" fill="rgba(0,0,0,.18)"/>'
+    + '<path d="M-3 6 L-15 19 L-9 20 L1 9 Z" fill="#2F6FD0"/>'
+    + '<path d="M-3 13 v5 M3 13 v5" stroke="#6B4A2A" stroke-width="2" stroke-linecap="round"/>'
+    + '<ellipse cx="0" cy="3" rx="9" ry="11.5" fill="#E2412F"/>'
+    + '<g class="vleugel"><path d="M-8 -3 C-15 3 -13 13 -3 14 C-1 8 -2 1 -8 -3 Z" fill="#F2C230"/><path d="M-11 6 C-13 11 -9 15 -3 14 C-4 11 -6 8 -11 6 Z" fill="#2F6FD0"/></g>'
+    + '<circle cx="2" cy="-9" r="7.6" fill="#E2412F"/>'
+    + '<circle cx="4.4" cy="-10.5" r="2.8" fill="#fff"/><circle cx="5" cy="-10.5" r="1.4" fill="#222"/>'
+    + '<path d="M8.4 -12 C14 -11.5 14 -4.5 9.6 -3.6 C10.6 -6.5 9.6 -8.6 8.2 -8.4 Z" fill="#3A2A22"/>'
+    + '<path d="M0 -16 q-2 -5 2 -6 q0 3 2 4" fill="#E2412F"/>'
+    + "</g>";
+}
+function windroosVorm(){
+  var h = '<circle cx="50" cy="50" r="30" fill="#FBF0D3" stroke="#C9A66B" stroke-width="1.5"/>';
+  // punten: de vier hoofdrichtingen lang, de tussenrichtingen kort
+  h += '<g transform="translate(50 50)">';
+  [45, 135, 225, 315].forEach(function(a){ h += '<path d="M0 -17 L4 -4 L0 0 L-4 -4 Z" transform="rotate(' + a + ')" fill="#8FB6D3"/>'; });
+  [0, 90, 180, 270].forEach(function(a){ h += '<path d="M0 -26 L5.5 -5 L0 0 Z" transform="rotate(' + a + ')" fill="#2F5F8A"/><path d="M0 -26 L-5.5 -5 L0 0 Z" transform="rotate(' + a + ')" fill="' + (a === 0 ? "#D2423A" : "#5C8CB5") + '"/>'; });
+  h += '<circle r="3" fill="#FBF0D3" stroke="#2F5F8A" stroke-width="1.2"/></g>';
+  var hoofd = {N:[50, 9], O:[91, 50], Z:[50, 91], W:[9, 50]};
+  var tus = {NO:[80, 20], ZO:[80, 80], ZW:[20, 80], NW:[20, 20]};
+  Object.keys(hoofd).forEach(function(k){
+    h += '<circle id="wc-' + k + '" cx="' + hoofd[k][0] + '" cy="' + hoofd[k][1] + '" r="9" fill="none" stroke="none"/>'
+      + '<text id="wr-' + k + '" x="' + hoofd[k][0] + '" y="' + hoofd[k][1] + '" font-size="15">' + k + "</text>";
+  });
+  Object.keys(tus).forEach(function(k){
+    h += '<circle id="wc-' + k + '" cx="' + tus[k][0] + '" cy="' + tus[k][1] + '" r="10" fill="none" stroke="none"/>'
+      + '<text id="wr-' + k + '" x="' + tus[k][0] + '" y="' + tus[k][1] + '" font-size="11">' + k + "</text>";
+  });
+  return h;
+}
+
+/* ---------- de kaart ---------- */
+function tekenRaster(){
+  var h = "", l = "";
+  for (var r=0;r<8;r++) for (var c=0;c<8;c++) h += '<rect x="' + (O + c*C) + '" y="' + (O + r*C) + '" width="' + C + '" height="' + C + '"/>';
+  $("cellen").innerHTML = h;
+  for (var i=0;i<8;i++){
+    l += '<text class="label" id="lk' + i + '" x="' + (O + i*C + C/2) + '" y="17">' + LETTERS[i] + "</text>";
+    l += '<text class="label" id="lr' + i + '" x="16" y="' + (O + i*C + C/2 + 1) + '">' + (i + 1) + "</text>";
+  }
+  $("labels").innerHTML = l;
+}
+function vakRect(p, cls, extra){
+  return '<rect class="' + cls + '" x="' + (O + p.c*C + 2) + '" y="' + (O + p.r*C + 2) + '" width="' + (C - 4) + '" height="' + (C - 4) + '" rx="5"' + (extra || "") + "/>";
+}
+function groeneLabels(p){
+  for (var i=0;i<8;i++){
+    $("lk" + i).setAttribute("class", "label" + (p && p.c === i ? " groen" : ""));
+    $("lr" + i).setAttribute("class", "label" + (p && p.r === i ? " groen" : ""));
+  }
+}
+function windGroen(d){
+  Object.keys(RICHT).forEach(function(k){
+    $("wr-" + k).setAttribute("class", k === d ? "groen" : "");
+    $("wc-" + k).setAttribute("class", k === d ? "groen" : "");
+  });
+}
+function flits(p, cls){
+  var g = document.createElementNS(NS, "g");
+  g.innerHTML = vakRect(p, cls);
+  $("merk").appendChild(g);
+  setTimeout(function(){ if (g.parentNode) g.parentNode.removeChild(g); }, 1300);
+}
+
+/* ---------- de papegaai ---------- */
+var papPlek = null;
+function zetPapegaai(p, duur){
+  var g = $("papegaai"), m = midden(p);
+  g.style.display = "";
+  g.style.transition = duur ? "transform " + duur + "ms cubic-bezier(.4,0,.3,1)" : "none";
+  g.style.transform = "translate(" + m.x + "px," + m.y + "px)";
+  papPlek = p;
+}
+function vliegNaar(p){
+  var a = papPlek || p, afstand = Math.max(Math.abs(a.c - p.c), Math.abs(a.r - p.r));
+  var duur = Math.round(260 + 110 * afstand);
+  var g = $("papegaai");
+  g.classList.add("vliegt");
+  zetPapegaai(p, duur);
+  setTimeout(function(){ g.classList.remove("vliegt"); }, duur);
+  return duur;
+}
+
+/* ---------- een ronde maken ---------- */
+function ruimte(p, d){
+  var v = RICHT[d], n = 0;
+  while (opKaart(p.c + v[0] * (n + 1), p.r + v[1] * (n + 1))) n++;
+  return n;
+}
+function stapNaar(p, s){ var v = RICHT[s.d]; return {c: p.c + v[0] * s.n, r: p.r + v[1] * s.n}; }
+// een plan zonder twee keer dezelfde richting achter elkaar
+function maakPlan(lijst){
+  var p = [];
+  for (var poging=0; poging<200; poging++){
+    p = schud(lijst.slice());
+    var ok = true;
+    for (var j=1;j<p.length;j++) if (p[j] === p[j-1]) ok = false;
+    if (ok) break;
+  }
+  return p;
+}
+function kiesStap(pos, wens, maxN, verboden, eerste){
+  // probeer de gewenste richting; past die niet, dan een andere uit dezelfde soort
+  var kandidaten = [wens].concat(schud((RECHT.indexOf(wens) >= 0 ? RECHT : SCHUIN).slice()), schud(RECHT.concat(SCHUIN)));
+  for (var i=0;i<kandidaten.length;i++){
+    var d = kandidaten[i];
+    if (verboden.indexOf(d) >= 0) continue;
+    var m = Math.min(maxN, ruimte(pos, d));
+    if (m < 1) continue;
+    return {d:d, n: tussen(1, eerste ? Math.min(2, m) : m)};
+  }
+  return null;
+}
+var vorigeRonde = [];
+function maakRonde(){
+  var niv = data.niveau, vragen = [], i, q, poging;
+  var pos = {c: tussen(2, 5), r: tussen(2, 5)};
+  if (niv === 0 || niv === 4){
+    for (i=0;i<RONDE;i++){
+      for (poging=0; poging<100; poging++){
+        q = {soort: niv === 0 ? "vak" : "terug", doel:{c: tussen(0, 7), r: tussen(0, 7)}};
+        var recent = vorigeRonde.concat(vragen).slice(-8);
+        if (recent.some(function(o){ return o.doel && gelijk(o.doel, q.doel); })) continue;
+        var vorig = vragen[vragen.length - 1];
+        if (vorig && (vorig.doel.c === q.doel.c || vorig.doel.r === q.doel.r) && poging < 60) continue;   // niet dezelfde letter of hetzelfde cijfer achter elkaar
+        if (niv === 4 && i === 0 && q.doel.c === q.doel.r) continue;
+        break;
+      }
+      if (niv === 4) q.keuzes = maakKeuzes(q.doel);
+      vragen.push(q);
+    }
+  } else if (niv === 1 || niv === 2){
+    var lijst = niv === 1 ? RECHT.concat(RECHT, RECHT) : SCHUIN.concat(SCHUIN, [SCHUIN[tussen(0,3)]], schud(RECHT.slice()).slice(0, 3));
+    var plan = maakPlan(lijst), vorigeD = null;
+    for (i=0;i<RONDE;i++){
+      var s = kiesStap(pos, plan[i], niv === 1 ? 4 : 3, vorigeD ? [vorigeD] : [], i === 0);
+      q = {soort:"wind", start:pos, stappen:[s]};
+      pos = stapNaar(pos, s); vorigeD = s.d;
+      vragen.push(q);
+    }
+  } else {
+    for (i=0;i<RONDE;i++){
+      var aantal = i < 3 ? 2 : (Math.random() < 0.6 ? 3 : 2), stappen = [], p = pos, vd = null;
+      for (var k=0;k<aantal;k++){
+        // meestal recht, soms schuin; nooit dezelfde richting of meteen terug
+        var wens = Math.random() < 0.7 ? RECHT[tussen(0, 3)] : SCHUIN[tussen(0, 3)];
+        var st = kiesStap(p, wens, 3, vd ? [vd, TEGEN[vd]] : [], false);
+        if (!st) break;
+        stappen.push(st); p = stapNaar(p, st); vd = st.d;
+      }
+      vragen.push({soort:"route", start:pos, stappen:stappen});
+      pos = p;
+    }
+  }
+  vorigeRonde = vragen;
+  return vragen;
+}
+// drie keuzes: het goede vakje, letter en cijfer omgedraaid, en een buurvakje
+function maakKeuzes(p){
+  var lijst = [p], kandidaten = [];
+  if (p.c !== p.r) kandidaten.push({c:p.r, r:p.c});
+  var buren = schud([{c:p.c + 1, r:p.r}, {c:p.c - 1, r:p.r}, {c:p.c, r:p.r + 1}, {c:p.c, r:p.r - 1}]);
+  kandidaten = kandidaten.concat(buren);
+  for (var i=0;i<kandidaten.length && lijst.length < 3;i++){
+    var k = kandidaten[i];
+    if (!opKaart(k.c, k.r)) continue;
+    if (lijst.some(function(x){ return gelijk(x, k); })) continue;
+    lijst.push(k);
+  }
+  return schud(lijst);
+}
+
+/* ---------- toestand ---------- */
+var vragen = [], nr = 0, vraag = null, bezig = false, fout = false, correctie = false, slot = false;
+var stapNr = 0, doel = null, pos = null, cursor = {c:3, r:3}, cursorAan = false;
+var schatten = 0, reeks = 0, balkTimer = null, volgTimer = null, start = 0, uitslagen = [];
+var gewenkt = false;
+
+function wachtTijd(){
+  var t = NIVEAUS[data.niveau].tijd;
+  if (vraag && vraag.soort === "route") t += 5000 * vraag.stappen.length;
+  return t;
+}
+function startBalk(){
+  var b = $("balk"), v = $("vulling");
+  b.classList.remove("weg", "klaar", "verdiend");
+  v.style.transition = "none"; v.style.width = "100%";
+  void v.offsetWidth;
+  v.style.transition = "width " + wachtTijd() + "ms linear"; v.style.width = "0%";
+  clearTimeout(balkTimer);
+  balkTimer = setTimeout(function(){ $("balk").classList.add("weg"); }, wachtTijd());
+}
+function stopBalk(){
+  clearTimeout(balkTimer);
+  var v = $("vulling"); v.style.width = getComputedStyle(v).width; v.style.transition = "none";
+}
+function tekenTeller(bump){
+  $("schatten").textContent = schatten;
+  $("reeks").textContent = reeks >= 3 ? "🔥" + reeks : "";
+  if (bump){ var t = $("teller"); t.classList.remove("bump"); void t.offsetWidth; t.classList.add("bump"); }
+}
+function tekenKist(nieuw){
+  // de nieuwste schatten liggen in de kist (twee lagen); het totaal staat rechts onderin
+  var kist = $("kist"), w = kist.clientWidth || 340, per = Math.max(6, Math.floor((w - 70) / 16)), n = Math.min(60, per * 2);
+  var van = Math.max(0, data.kist.length - n), h = "";
+  for (var i=van;i<data.kist.length;i++){
+    var s = data.kist[i], j = i - van, laag = j < per ? 1 : 0, kol = j % per;
+    var x = 10 + kol * ((w - 76) / per) + (s[2] || 0) * 8, y = laag ? 30 + (s[3] || 0) * 4 : 10 + (s[3] || 0) * 6;
+    h += schatSvg(s, "schat" + (nieuw && i === data.kist.length - 1 ? " nieuw" : ""), "left:" + Math.round(x) + "px;top:" + Math.round(y) + "px;z-index:" + (laag + 1));
+  }
+  kist.innerHTML = h + '<span class="totaal" title="schatten in de kist">' + (data.schatten || "") + "</span>";
+}
+
+/* ---------- de opdracht op de rol ---------- */
+function chip(s){ return s.n + " <b>" + s.d + "</b>"; }
+function tekenRol(){
+  var q = vraag, rol = $("rol");
+  rol.classList.remove("mis");
+  if (q.soort === "vak") rol.innerHTML = '<span class="vakje">' + naam(q.doel) + "</span>";
+  else if (q.soort === "wind") rol.innerHTML = '<span class="stap">' + q.stappen[0].n + " <small>" + q.stappen[0].d + "</small></span>";
+  else if (q.soort === "route"){
+    rol.innerHTML = '<div class="route">' + q.stappen.map(function(s, i){
+      return '<span class="chip' + (i < stapNr ? " af" : i === stapNr ? " nu" : "") + '">' + chip(s) + "</span>";
+    }).join("") + "</div>";
+  } else {
+    rol.innerHTML = '<div class="keuze">' + q.keuzes.map(function(k, i){ return '<button type="button" data-i="' + i + '">' + naam(k) + "</button>"; }).join("") + "</div>";
+    Array.prototype.forEach.call(rol.querySelectorAll("button"), function(b){
+      b.addEventListener("click", function(){ kies(+b.getAttribute("data-i")); b.blur(); });
+    });
+  }
+}
+function beschrijf(q){
+  if (q.soort === "vak") return "Tik op vakje " + naam(q.doel) + ".";
+  if (q.soort === "terug") return "Er ligt een schat. In welk vakje?";
+  return "De papegaai zit op " + naam(pos) + ". Vlieg " + q.stappen.slice(stapNr).map(function(s){ return s.n + " " + s.d; }).join(", dan ") + ".";
+}
+
+/* ---------- één vraag ---------- */
+function toonVraag(){
+  vraag = vragen[nr];
+  bezig = true; fout = false; correctie = false; slot = false; stapNr = 0;
+  start = Date.now();
+  $("hint").textContent = "";
+  $("voortgang").textContent = "vraag " + (nr+1) + " van " + RONDE;
+  $("hulp").innerHTML = ""; $("merk").innerHTML = ""; $("einde").innerHTML = "";
+  groeneLabels(null); windGroen(null);
+  var q = vraag, metPap = q.soort === "wind" || q.soort === "route";
+  if (metPap){
+    pos = q.start; doel = stapNaar(pos, q.stappen[0]);
+    if (!papPlek || !gelijk(papPlek, pos)) zetPapegaai(pos, 0);
+    $("papegaai").style.display = "";
+    $("papegaai").classList.toggle("wenk", !gewenkt);
+    cursor = {c:pos.c, r:pos.r};
+  } else {
+    $("papegaai").style.display = "none"; papPlek = null;
+    pos = null; doel = q.doel;
+    if (q.soort === "terug"){
+      var m = midden(q.doel);
+      $("merk").innerHTML = kistOpKaart(m.x, m.y + 2, false);
+    }
+  }
+  $("kaart").classList.toggle("tikbaar", q.soort !== "terug");
+  tekenCursor();
+  tekenRol();
+  $("kaart").setAttribute("aria-label", "schatkaart. " + beschrijf(q));
+  startBalk();
+}
+function tekenCursor(){
+  var c = $("cursor"), zie = cursorAan && bezig && vraag && vraag.soort !== "terug";
+  c.classList.toggle("aan", zie);
+  c.setAttribute("x", O + cursor.c * C + 2); c.setAttribute("y", O + cursor.r * C + 2);
+}
+
+/* ---------- Vakjes: tik op het vakje ---------- */
+function tikVak(p){
+  if (gelijk(p, doel)){
+    var m = midden(p);
+    $("hulp").innerHTML = "";
+    $("merk").innerHTML = '<g class="pop"><path class="kruis" d="M' + (m.x - 12) + " " + (m.y - 12) + " L" + (m.x + 12) + " " + (m.y + 12) + " M" + (m.x + 12) + " " + (m.y - 12) + " L" + (m.x - 12) + " " + (m.y + 12) + '"/></g>';
+    goed();
+    return;
+  }
+  if (correctie){ flits(p, "vakmis"); return; }
+  // fout: het vakje knippert rood, het goede vakje licht groen op (met zijn letter en cijfer); het kind tikt het aan
+  fout = true; reeks = 0; tekenTeller(false);
+  stopBalk(); $("balk").classList.add("weg");
+  flits(p, "vakmis");
+  slot = true;
+  setTimeout(function(){
+    if (!bezig) return;
+    $("hulp").innerHTML = vakRect(doel, "vakgoed");
+    groeneLabels(doel);
+    correctie = true; slot = false;
+  }, 450);
+}
+
+/* ---------- Windrichtingen en Route: de papegaai vliegt naar het vakje ---------- */
+function landOp(p, alGeland){
+  if (gelijk(p, pos)){ if (alGeland) zetPapegaai(pos, 200); return; }
+  if (correctie && !gelijk(p, doel)){
+    // tijdens het verbeteren telt alleen het groene vakje
+    if (alGeland) zetPapegaai(pos, 250);
+    flits(p, "vakmis");
+    return;
+  }
+  if (!gewenkt){ gewenkt = true; $("papegaai").classList.remove("wenk"); }
+  slot = true;
+  var duur = alGeland ? 160 : vliegNaar(p);
+  if (alGeland) zetPapegaai(p, 160);
+  setTimeout(function(){
+    if (!bezig) return;
+    if (gelijk(p, doel)) stapGoed();
+    else foutStap(p);
+  }, duur + 40);
+}
+function foutStap(p){
+  // fout: de papegaai schudt zijn kop en vliegt terug; dan licht het goede vakje groen op, met het pad en de richting op de windroos
+  fout = true; reeks = 0; tekenTeller(false);
+  stopBalk(); $("balk").classList.add("weg");
+  var g = $("papegaai");
+  g.classList.remove("mis"); void g.getBoundingClientRect(); g.classList.add("mis");
+  flits(p, "vakmis");
+  setTimeout(function(){
+    if (!bezig) return;
+    g.classList.remove("mis");
+    var duur = vliegNaar(pos);
+    setTimeout(function(){
+      if (!bezig) return;
+      var a = midden(pos), b = midden(doel);
+      $("hulp").innerHTML = vakRect(doel, "vakgoed") + '<path class="pad" d="M' + a.x + " " + a.y + " L" + b.x + " " + b.y + '"/>';
+      windGroen(vraag.stappen[stapNr].d);
+      correctie = true; slot = false;
+    }, duur);
+  }, 560);
+}
+function stapGoed(){
+  pos = doel; correctie = false;
+  $("hulp").innerHTML = ""; windGroen(null);
+  flits(pos, "vakflits");
+  stapNr++;
+  if (stapNr < vraag.stappen.length){
+    doel = stapNaar(pos, vraag.stappen[stapNr]);
+    cursor = {c:pos.c, r:pos.r}; tekenCursor();
+    tekenRol();
+    $("kaart").setAttribute("aria-label", "schatkaart. " + beschrijf(vraag));
+    slot = false;
+    return;
+  }
+  if (vraag.soort === "route"){
+    var m = midden(pos);
+    $("merk").innerHTML = kistOpKaart(m.x, m.y + 8, true);
+  }
+  goed();
+}
+
+/* ---------- Terugzoeken: kies het vakje ---------- */
+function kies(i){
+  if (!bezig || slot || vraag.soort !== "terug") return;
+  var knoppen = $("rol").querySelectorAll("button"), knop = knoppen[i];
+  if (!knop || knop.disabled) return;
+  if (gelijk(vraag.keuzes[i], vraag.doel)){
+    knop.className = "goed";
+    Array.prototype.forEach.call(knoppen, function(b){ if (b !== knop) b.disabled = true; });
+    var m = midden(vraag.doel);
+    $("merk").innerHTML = kistOpKaart(m.x, m.y + 2, true);
+    goed();
+    return;
+  }
+  fout = true; reeks = 0; tekenTeller(false);
+  stopBalk(); $("balk").classList.add("weg");
+  knop.classList.remove("fout"); void knop.offsetWidth; knop.className = "fout";
+  knop.disabled = true;
+  vraag.keuzes.forEach(function(k, j){ if (gelijk(k, vraag.doel)) knoppen[j].className = "juist"; });
+  groeneLabels(vraag.doel);
+}
+
+/* ---------- goed ---------- */
+function goed(){
+  bezig = false; slot = true; correctie = false;
+  stopBalk();
+  var verdiend = !fout && Date.now() - start <= wachtTijd();
+  var schat = verdiend ? [tussen(0, 3), tussen(0, 3), +Math.random().toFixed(2), +Math.random().toFixed(2)] : null;
+  uitslagen.push({q:vraag, schat:schat});
+  $("hulp").innerHTML = ""; windGroen(null); groeneLabels(null);
+  tekenCursor();
+  if (verdiend){
+    schatten++; reeks++; data.schatten++;
+    data.kist.push(schat);
+    if (data.kist.length > 200) data.kist = data.kist.slice(-200);
+    bewaar();
+    tekenKist(true);
+    var b = $("balk"); b.classList.remove("verdiend"); void b.offsetWidth; b.classList.add("verdiend");
+  } else reeks = 0;
+  tekenTeller(verdiend);
+  $("hint").textContent = verdiend ? ["Goed zo!", "Super!", "Top!", "Knap!"][tussen(0,3)] : "Goed zo!";
+  clearTimeout(volgTimer);
+  volgTimer = setTimeout(volgende, vraag.soort === "route" ? 1700 : 1300);
+}
+function volgende(){
+  nr++;
+  if (nr >= RONDE) klaar(); else toonVraag();
+}
+
+/* ---------- tikken en slepen op de kaart ---------- */
+var sleep = null;
+function puntIn(e){
+  var svg = $("kaart"), m = svg.getScreenCTM();
+  if (!m) return null;
+  var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  return pt.matrixTransform(m.inverse());
+}
+function celBij(pt, klem){
+  var c = Math.floor((pt.x - O) / C), r = Math.floor((pt.y - O) / C);
+  if (klem){ c = Math.max(0, Math.min(7, c)); r = Math.max(0, Math.min(7, r)); }
+  return opKaart(c, r) ? {c:c, r:r} : null;
+}
+function tik(p){
+  if (!bezig || slot || !p) return;
+  if (vraag.soort === "vak") tikVak(p);
+  else if (vraag.soort === "wind" || vraag.soort === "route") landOp(p, false);
+}
+$("kaart").addEventListener("pointerdown", function(e){
+  if (sleep || (e.pointerType === "mouse" && e.button !== 0)) return;
+  var pt = puntIn(e); if (!pt) return;
+  var p = celBij(pt, false);
+  sleep = {id:e.pointerId, cel:p, x:pt.x, y:pt.y, pap:false, bewogen:false};
+  if (bezig && !slot && p && pos && gelijk(p, pos) && (vraag.soort === "wind" || vraag.soort === "route")){
+    sleep.pap = true;
+    $("papegaai").style.transition = "none";
+    $("papegaai").classList.add("vliegt");
+  }
+  try{ $("kaart").setPointerCapture(e.pointerId); }catch(err){}
+  e.preventDefault();
+});
+$("kaart").addEventListener("pointermove", function(e){
+  if (!sleep || e.pointerId !== sleep.id) return;
+  var pt = puntIn(e); if (!pt) return;
+  if (Math.abs(pt.x - sleep.x) + Math.abs(pt.y - sleep.y) > 8) sleep.bewogen = true;
+  if (sleep.pap){
+    var x = Math.max(O + 10, Math.min(O + 8*C - 10, pt.x)), y = Math.max(O + 10, Math.min(O + 8*C - 10, pt.y));
+    $("papegaai").style.transform = "translate(" + x + "px," + y + "px)";
+  }
+});
+function laatLos(e){
+  if (!sleep || e.pointerId !== sleep.id) return;
+  var s = sleep; sleep = null;
+  var pt = puntIn(e);
+  if (s.pap){
+    $("papegaai").classList.remove("vliegt");
+    if (!bezig || slot){ zetPapegaai(papPlek, 200); return; }
+    var p = pt ? celBij(pt, true) : pos;
+    if (!s.bewogen || gelijk(p, pos)){ zetPapegaai(pos, 200); return; }
+    landOp(p, true);
+    return;
+  }
+  if (e.type === "pointercancel" || !pt) return;
+  var q = celBij(pt, false);
+  if (q && gelijk(q, s.cel)) tik(q);
+}
+$("kaart").addEventListener("pointerup", laatLos);
+$("kaart").addEventListener("pointercancel", laatLos);
+// Safari negeert touch-action op een svg: zelf blokkeren
+$("kaart").addEventListener("touchstart", function(e){ e.preventDefault(); }, {passive:false});
+$("kaart").addEventListener("touchmove", function(e){ e.preventDefault(); }, {passive:false});
+
+/* ---------- ronde ---------- */
+function startRonde(){
+  clearTimeout(volgTimer);
+  vragen = maakRonde(); nr = 0; schatten = 0; reeks = 0; uitslagen = [];
+  papPlek = null;
+  $("uitslag").hidden = true;
+  $("terugblik").hidden = true;
+  $("opdracht").hidden = false;
+  $("knoppen").hidden = false;
+  tekenTeller(false);
+  toonVraag();
+}
+function kaartjeTekst(q){
+  if (q.soort === "vak" || q.soort === "terug") return naam(q.doel);
+  return q.stappen.map(function(s){ return s.n + " " + s.d; }).join(", ");
+}
+function eindPlek(q){
+  if (q.doel) return q.doel;
+  var p = q.start;
+  q.stappen.forEach(function(s){ p = stapNaar(p, s); });
+  return p;
+}
+function klaar(){
+  bezig = false; vraag = null; slot = true;
+  stopBalk(); $("balk").classList.add("klaar");
+  $("knoppen").hidden = true;
+  $("hint").textContent = "";
+  $("opdracht").hidden = true;
+  $("papegaai").style.display = "none"; papPlek = null;
+  $("hulp").innerHTML = ""; $("merk").innerHTML = "";
+  groeneLabels(null); windGroen(null);
+  tekenCursor();
+  $("kaart").classList.remove("tikbaar");
+
+  var sterren = 1;
+  if (schatten >= 9) sterren = 2;
+  if (schatten >= RONDE) sterren = 3;
+  var oud = data.records[data.niveau];
+  data.records[data.niveau] = {
+    sterren: Math.max(oud ? oud.sterren : 0, sterren),
+    schatten: Math.max(oud ? oud.schatten : 0, schatten)
+  };
+  bewaar();
+  tekenRecords();
+
+  // op de kaart: elke plek van deze ronde (een schat of een kruisje) en drie grote sterren op een perkament
+  var h = "", gezien = {};
+  uitslagen.forEach(function(u, i){
+    var p = eindPlek(u.q), m = midden(p), k = p.c + "," + p.r;
+    if (gezien[k]) return;
+    gezien[k] = true;
+    if (u.schat) h += '<g class="pop" style="animation-delay:' + (i * 0.06).toFixed(2) + 's"><svg x="' + (m.x - 15) + '" y="' + (m.y - 15) + '" width="30" height="30" viewBox="0 0 24 24">' + schatVorm(u.schat) + "</svg></g>";
+    else h += '<g class="pop" style="animation-delay:' + (i * 0.06).toFixed(2) + 's"><path class="kruis" style="stroke-width:4" d="M' + (m.x - 9) + " " + (m.y - 9) + " l18 18 M" + (m.x + 9) + " " + (m.y - 9) + ' l-18 18"/></g>';
+  });
+  h += '<rect x="92" y="148" width="232" height="88" rx="14" fill="#FBF0D3" stroke="#C9A66B" stroke-width="2.5" opacity=".95"/>';
+  for (var s=0;s<3;s++) h += '<text class="ster' + (s < sterren ? "" : " uit") + '" x="' + (138 + s * 70) + '" y="194" style="animation-delay:' + (0.3 + s * 0.2) + 's">★</text>';
+  $("einde").innerHTML = h;
+  $("kaart").setAttribute("aria-label", sterren + " sterren, " + schatten + " schatten deze ronde");
+
+  // terugblik: elke vraag van deze ronde als kaartje
+  var tb = $("terugblik");
+  tb.innerHTML = uitslagen.map(function(u, i){
+    return '<div' + (u.schat ? "" : ' class="zonder"') + ' style="animation-delay:' + (i * 0.05).toFixed(2) + 's">'
+      + (u.schat ? schatSvg(u.schat) : "") + kaartjeTekst(u.q) + "</div>";
+  }).join("");
+  tb.classList.toggle("lang", data.niveau === 3);
+  tb.hidden = false;
+
+  var st = "";
+  for (var k=1;k<=3;k++) st += k <= sterren ? "★" : "<i>★</i>";
+  var t = '<h3>Klaar! <span class="sterren">' + st + "</span></h3>";
+  t += "<p><b>" + schatten + "</b> nieuwe schatten in de kist.</p>";
+  if (sterren === 1) t += "<p>Twee sterren haal je met 9 schatten, drie sterren met alle " + RONDE + ".</p>";
+  else if (sterren === 2) t += "<p>Twee sterren! Vind alle " + RONDE + " schatten voor drie sterren.</p>";
+  else t += "<p>Alles goed, drie sterren. Wat een rijke kist!</p>";
+  t += '<button class="hoofd" id="nogeens">Nog een keer</button>';
+  if (sterren >= 2 && NIVEAUS[data.niveau+1]) t += '<button id="verder">Verder: ' + NIVEAUS[data.niveau+1].titel + " →</button>";
+  var u = $("uitslag"); u.innerHTML = t; u.hidden = false;
+  $("nogeens").onclick = startRonde;
+  if ($("verder")) $("verder").onclick = function(){ data.niveau++; bewaar(); tekenNiveaus(); startRonde(); };
+}
+
+function tekenNiveaus(){
+  var box = $("niveaus"); box.innerHTML = "";
+  NIVEAUS.forEach(function(n, i){
+    var b = document.createElement("button");
+    b.textContent = n.titel;
+    if (i === data.niveau) b.className = "aan";
+    b.onclick = function(){ data.niveau = i; bewaar(); tekenNiveaus(); startRonde(); };
+    box.appendChild(b);
+  });
+}
+function tekenRecords(){
+  $("records").innerHTML = NIVEAUS.map(function(n, i){
+    var r = data.records[i], st = "";
+    for (var k=1;k<=3;k++) st += (r && r.sterren >= k) ? "★" : "<i>★</i>";
+    return '<div class="record"><b>' + n.titel + '</b><span class="sterren">' + st + "</span><br>"
+      + (r ? "beste: " + r.schatten + " " + schatSvg(ICOON) : "nog niet gespeeld") + "</div>";
+  }).join("");
+}
+
+/* ---------- echt toetsenbord ---------- */
+document.addEventListener("keydown", function(e){
+  if (!bezig || e.ctrlKey || e.metaKey || e.altKey) return;
+  var s = vraag.soort, k = e.key;
+  if (s === "terug"){
+    if (/^[1-3]$/.test(k)){ e.preventDefault(); kies(+k - 1); }
+    return;
+  }
+  var v = {ArrowUp:[0,-1], ArrowDown:[0,1], ArrowLeft:[-1,0], ArrowRight:[1,0]}[k];
+  if (v){
+    e.preventDefault();
+    if (!cursorAan){ cursorAan = true; }
+    else { cursor = {c: Math.max(0, Math.min(7, cursor.c + v[0])), r: Math.max(0, Math.min(7, cursor.r + v[1]))}; }
+    tekenCursor();
+    return;
+  }
+  var l = LETTERS.indexOf(k.toUpperCase());
+  if (k.length === 1 && l >= 0){ e.preventDefault(); cursorAan = true; cursor = {c:l, r:cursor.r}; tekenCursor(); return; }
+  if (/^[1-8]$/.test(k)){ e.preventDefault(); cursorAan = true; cursor = {c:cursor.c, r:+k - 1}; tekenCursor(); return; }
+  if ((k === "Enter" || k === " ") && !(e.target && e.target.tagName === "BUTTON")){
+    e.preventDefault();
+    if (!cursorAan){ cursorAan = true; tekenCursor(); return; }
+    tik({c:cursor.c, r:cursor.r});
+  }
+});
+
+/* ---------- start ---------- */
+laad();
+tekenRaster();
+$("papegaai").innerHTML = papegaaiVorm();
+$("windroos").innerHTML = windroosVorm();
+$("balkschat").innerHTML = schatSvg(ICOON);
+$("tellerschat").innerHTML = schatSvg(ICOON);
+tekenNiveaus();
+tekenRecords();
+tekenKist(false);
+$("opnieuw").onclick = startRonde;
+window.addEventListener("resize", function(){ tekenKist(false); });
+startRonde();
+})();
+</script>
+</html>
