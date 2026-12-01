@@ -1,6 +1,6 @@
 # Ik oefen
 
-Kleine oefenspelletjes voor kinderen (basisschoolleeftijd), live op https://ik-oefen.nl via GitHub Pages (`CNAME`). Geen build, geen dependencies: elke pagina is één zelfstandig HTML-bestand met inline CSS en JS.
+Kleine oefenspelletjes voor kinderen (basisschoolleeftijd), live op https://ik-oefen.nl via een Cloudflare Worker met statische bestanden (`wrangler.jsonc`). Geen build, geen dependencies: elke pagina is één zelfstandig HTML-bestand met inline CSS en JS.
 
 ## Structuur
 
@@ -20,7 +20,7 @@ Kleine oefenspelletjes voor kinderen (basisschoolleeftijd), live op https://ik-o
 | `kommagetallen/` | Het Atletiekveld — kommagetallen op de meetlat: halven, tienden, honderdsten, aflezen, afronden |
 | `maten/` | De Mijnlift — maten omrekenen met de trap: lengte, gewicht, inhoud, met komma |
 | `fonts/` | Zelf gehoste Fredoka (`fredoka.css` + woff2 + `OFL-fredoka.txt`) |
-| `robots.txt`, `sitemap.xml` | Vindbaarheid (`/dev/` staat in robots.txt op Disallow) |
+| `robots.txt`, `sitemap.xml` | Vindbaarheid (dev staat op een eigen domein met noindex) |
 | `WENSLIJST.md` | Spelideeën (alleen op de dev-branch), bijgehouden door de pijplijn |
 | `.github/workflows/`, `.claude/skills/` | De pijplijn: publiceren, ideeën zoeken, dagelijks een spel bouwen |
 | `hulpmiddelen/` | Scripts die niet op de site komen (`publiceer.py`, `klokstem.py`) |
@@ -184,7 +184,7 @@ Kijk op 390px en ~900px breed. Om een toestand te testen (bijv. de hulp), maak e
 
 ## Pijplijn (main, dev en de workflows)
 
-- **Publiceren** (`publiceer.yml`, GitHub Pages via Actions): bij elke push naar `main` of `dev` zet `hulpmiddelen/publiceer.py` main op https://ik-oefen.nl/ en dev op https://ik-oefen.nl/dev/. In `/dev/` krijgt elke pagina `noindex`, `[dev]` voor de titel en `localStorage`-sleutels met `dev:` ervoor (de voortgang op de echte site blijft heel). `CLAUDE.md`, `WENSLIJST.md`, `.github`, `.claude` en `hulpmiddelen` komen niet op de site. Links met `/` vooraan (favicon) wijzen in /dev/ naar main: gebruik in een spel verder alleen relatieve links.
+- **Publiceren** (`publiceer.yml`, Cloudflare Workers via Actions): bij elke push naar `main` of `dev` zet `hulpmiddelen/publiceer.py` main op https://ik-oefen.nl/ (`wrangler.jsonc`) en dev op https://dev.ik-oefen.nl/ (`wrangler.dev.jsonc`). Oude links naar ik-oefen.nl/dev/... sturen door naar dev.ik-oefen.nl. Op dev krijgt elke pagina `noindex` en `[dev]` voor de titel; omdat dev een eigen domein is, heeft het een eigen `localStorage` en blijft de voortgang op de echte site heel. `www.ik-oefen.nl` stuurt via de Worker in `www/` door naar ik-oefen.nl. `CLAUDE.md`, `WENSLIJST.md`, `.github`, `.claude`, `hulpmiddelen`, `wrangler*.jsonc` en `www/` komen niet op de site.
 - **Spelideeën** (`spelideeen.yml`, maandag, skill `spelideeen`): zoekt op internet naar leerstof en spelvormen voor groep 3–8 en zet 5–8 nieuwe ideeën in `WENSLIJST.md` op dev. Mag alleen lezen en schrijven (geen Bash), alleen dat bestand mag veranderen.
 - **Dagelijks een spel** (`dagelijks-spel.yml`, 00:00 Nederlandse tijd, skill `nieuw-spel`): haalt main in dev, kiest een willekeurig `## [ ]`-idee (of de slug die je bij handmatig starten opgeeft), laat Claude het bouwen en testen, en zet het idee op `[x]` of `[!]` (mislukt, met reden). Claude draait zonder schrijfrechten; een aparte job controleert dat alleen `<slug>/`, `index.html`, `sitemap.xml`, `CLAUDE.md` en `WENSLIJST.md` veranderden, pusht naar dev en start Publiceren.
 - Naar de echte site gaat een spel alleen met de hand: `dev` in `main` mergen (of één commit cherry-picken). Geheim nodig: `CLAUDE_CODE_OAUTH_TOKEN` (van `claude setup-token`).
