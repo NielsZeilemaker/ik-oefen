@@ -92,7 +92,8 @@ Spelideeën voor Ik oefen. De skill `spelideeen` vult aan, de dagelijkse workflo
 - Beloning: een **museumstuk** op een sokkel in de zaal van zijn tijdvak, blijvend; nieuwste per zaal + totaal.
 - Bronnen: https://www.canonvannederland.nl/ · https://www.slo.nl/
 
-## [ ] grafieken — Het Weerstation (groep 6–8, rekenen)
+## [x] grafieken — Het Weerstation (groep 6–8, rekenen)
+- Gebouwd: /dev/grafieken/
 - Leerdoel: staafdiagrammen, lijngrafieken en tabellen aflezen en aanvullen (temperatuur, neerslag, zonuren), verschil en gemiddelde (eenvoudig).
 - Spel: Een weerstation met de grafiek van de week. De vraag is een dag en een plaatje ("woensdag, 🌡"): het kind sleept een staaf of punt naar de goede hoogte; bij loslaten glijdt het naar het dichtstbijzijnde streepje en telt het meteen. Bij "Verschil" en "Gemiddelde" staat er een som bij de grafiek en typt het kind het antwoord op het schermtoetsenbord. Fout: de goede hoogte licht groen op en het kind zet het daar, of typt het antwoord over.
 - Niveaus: Staafjes (aflezen, stappen van 1) → Lijn (temperatuur, stappen van 2 of 5) → Aanvullen (tabel → staaf) → Verschil (grootste min kleinste, tot 30) → Gemiddelde (3–4 dagen, uitkomst heel).

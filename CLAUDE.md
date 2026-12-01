@@ -22,6 +22,7 @@ Kleine oefenspelletjes voor kinderen (basisschoolleeftijd), live op https://ik-o
 | `procenten/` | Het Laboratorium — procenten: maatcilinder vullen, schatten, procent van een aantal, breuk = procent |
 | `verdubbelen/` | De Vlinderkas — verdubbelen, halveren en even/oneven tot 20, en met tientallen tot 100 |
 | `schatkaart/` | De Schatkaart — plaatsbepalen: vakjes (D5), windrichtingen, tussenrichtingen, route, terugzoeken |
+| `grafieken/` | Het Weerstation — grafieken en tabellen: staafjes, lijn, aanvullen, verschil, gemiddelde |
 | `fonts/` | Zelf gehoste Fredoka (`fredoka.css` + woff2 + `OFL-fredoka.txt`) |
 | `robots.txt`, `sitemap.xml` | Vindbaarheid (`/dev/` staat in robots.txt op Disallow) |
 | `WENSLIJST.md` | Spelideeën (alleen op de dev-branch), bijgehouden door de pijplijn |
@@ -178,6 +179,15 @@ Kleine oefenspelletjes voor kinderen (basisschoolleeftijd), live op https://ik-o
 - Fout: het vakje knippert rood, de papegaai schudt en vliegt terug, dan licht het goede vakje groen op, met een stippelpad en de richting groen op de windroos (bij Vakjes en Terugzoeken de letter en het cijfer langs de kaart). Het kind tikt het groene vakje aan; andere vakjes doen dan niets. Geen uitleg.
 - Beloning: een **schat** (munt, kroon, beker of edelsteen in 4 kleuren, eigen SVG) in de schatkist boven de kaart (twee lagen, nieuwste + totaal), op tijd (8/8/10 s, Route 6 s + 5 s per stap, Terugzoeken 8 s) en in één keer goed. ★★ 9, ★★★ 12. Einde ronde: drie sterren op een perkament midden op de kaart, op elk eindvakje de schat of een kruisje, en elke opdracht als kaartje onder de kaart.
 - Layout: de kaart is `clamp(250px, 100svh - 500px, 600px)` breed; bij `(max-height:901px) and (min-width:600px)` kaart links en rol, windroos en balk rechts. Route-chips zijn 20px, zodat drie keer "3 NW" op 390px past.
+
+## Het Weerstation (grafieken)
+
+- Eén SVG (viewBox `0 0 440 360`): bovenaan de weerkaart (zee en land, de beloningen), daaronder het grafiekpapier met as (0 op y=322, max op y=130, `yBij(v)`), dagen ma–zo onder de as en een icoon (zon/druppel/thermometer) met de eenheid (uur/mm/°C) boven de as. Niet elk streepje heeft een getal (stap 1 met getal per 2, stap 2 per 4 of 10, stap 5 per 10): langs de as lezen is de oefening.
+- Niveaus: Staafjes (zonuren 0–10, "wo ☀ 6 uur", sleep de staaf) → Lijn (temperatuur, as tot 20 per 2 of tot 40 per 5, sleep het punt) → Aanvullen (de waarde staat in een tabel onder de grafiek: neerslag per 5 of zonuren tot 12) → Verschil (twee dagen geel: altijd de hoogste en de laagste, de rest vaag; "zo − di = ▢", as tot 30 per 2) → Gemiddelde (3 of 4 dagen zonuren, uitkomst heel). Lijn en Aanvullen: 9 + 3 herhaling van eerdere sleepniveaus; Verschil en Gemiddelde geen herhaling (het toetsenbord blijft dan staan). Geen waarde 0 (een lege staaf lijkt dan vergeten).
+- Slepen: overal in het grafiekvlak te pakken (alleen de staaf/het punt van de gele dag beweegt, met een oranje greepje dat knippert tot je pakt), ↑↓ per stap, Enter telt. Bij loslaten glijdt hij naar het dichtstbijzijnde streepje en telt het meteen; loslaten op 0 telt niet. Typen: schermtoetsenbord 1–0, ⌫, OK.
+- Fout bij slepen: de grafiek wiebelt, een groene stippelstaaf (of ring) toont de goede hoogte en het kind sleept erheen. Fout bij typen: de getallen komen boven de staven, dan bij Verschil twee groene strepen met een pijl en het verschil, bij Gemiddelde worden de staven even hoog (de hoge geven aan de lage) met een groene streep; de som ("24 − 16 = 8", "(7 + 4 + 7) : 3 = 6") staat groen onder de vraag en het kind typt het over. Goed bij typen laat hetzelfde zien.
+- Beloning: een **weersymbool** (zon, regenwolk, regenboog, sneeuwvlok, zon met wolk; eigen SVG) op de weerkaart (nieuwste 28 + totaal), op tijd (8/10/10/12/15 s) en in één keer goed. ★★ 9, ★★★ 12. Einde ronde: een bord met sterren op het grafiekpapier en elke vraag als kaartje.
+- Layout: het station is `clamp(280px, (100svh - 420px) * 440/360, 600px)` breed (met toetsenbord `100svh - 610px`); bij `(max-height:900px) and (min-width:700px)` station links en vraag, balk en toetsen rechts.
 
 ## Lessen uit de spellen (ontwerp)
 
