@@ -1,0 +1,10 @@
+// Tiny Worker that redirects www.ik-oefen.nl to the apex. Deploy by hand when it changes:
+//   cd www && npx wrangler@4 deploy
+{
+  "name": "ik-oefen-www",
+  "main": "index.js",
+  "compatibility_date": "2026-11-30",
+  "routes": [{ "pattern": "www.ik-oefen.nl", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

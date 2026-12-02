@@ -1,0 +1,14 @@
+// The dev branch on https://dev.ik-oefen.nl (built into _site_dev/ by hulpmiddelen/publiceer.py).
+// Own domain, so its own localStorage: tests can't touch progress on ik-oefen.nl.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ik-oefen-dev",
+  "compatibility_date": "2026-11-30",
+  "assets": {
+    "directory": "./_site_dev",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [{ "pattern": "dev.ik-oefen.nl", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

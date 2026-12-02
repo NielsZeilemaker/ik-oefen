@@ -1,6 +1,6 @@
 name: Publiceer
 
-# main → https://ik-oefen.nl/, dev → https://ik-oefen.nl/dev/
+# main → https://ik-oefen.nl/ (Worker ik-oefen), dev → https://dev.ik-oefen.nl/ (Worker ik-oefen-dev)
 on:
   push:
     branches: [main, dev]
@@ -8,16 +8,17 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: publiceer
   cancel-in-progress: false
 
 jobs:
   bouw:
     runs-on: ubuntu-latest
+    environment:
+      name: productie
+      url: https://ik-oefen.nl/
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,17 +35,20 @@ jobs:
           else
             echo "DEV=-" >> "$GITHUB_ENV"
           fi
-      - run: python3 main/hulpmiddelen/publiceer.py main "$DEV" _site
-      - uses: actions/upload-pages-artifact@v3
+      - run: python3 main/hulpmiddelen/publiceer.py main "$DEV" _site _site_dev
+      # Cloudflare Workers with static assets; secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID
+      - run: cp main/wrangler.jsonc main/wrangler.dev.jsonc .
+      - name: main → ik-oefen.nl
+        uses: cloudflare/wrangler-action@v3
         with:
-          path: _site
-
-  publiceer:
-    needs: bouw
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.uitrol.outputs.page_url }}
-    steps:
-      - id: uitrol
-        uses: actions/deploy-pages@v4
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4"
+          command: deploy
+      - name: dev → dev.ik-oefen.nl
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4"
+          command: deploy --config wrangler.dev.jsonc

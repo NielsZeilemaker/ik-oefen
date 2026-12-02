@@ -1,3 +1,8 @@
 .env
 .env.local
 __pycache__/
+
+# built by hulpmiddelen/publiceer.py
+_site/
+_site_dev/
+.wrangler/

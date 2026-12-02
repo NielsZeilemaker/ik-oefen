@@ -1,0 +1,16 @@
+// Cloudflare Worker with static assets: the site that hulpmiddelen/publiceer.py builds into _site/
+// (main at the root, dev under /dev/). No Worker code. CI copies this file next to _site and deploys.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ik-oefen",
+  "compatibility_date": "2026-11-30",
+  "assets": {
+    "directory": "./_site",
+    // /tafels serves tafels/index.html (redirects to /tafels/)
+    "html_handling": "auto-trailing-slash"
+  },
+  // Cloudflare creates the DNS record and certificate; www is the redirect Worker in www/
+  "routes": [{ "pattern": "ik-oefen.nl", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}
