@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Het Museum — de tien tijdvakken oefenen</title>
+<meta name="description" content="Oefen de tien tijdvakken van de geschiedenis met Het Museum: zet de vuistbijl, de ridderhelm, het VOC-schip en de stoomtrein in de goede zaal, van jagers en boeren tot televisie en computer. Gratis, zonder cookies, tracking of reclame.">
+<link rel="canonical" href="https://ik-oefen.nl/tijdvakken/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Ik oefen">
+<meta property="og:title" content="Het Museum — de tien tijdvakken oefenen">
+<meta property="og:description" content="Oefen de tien tijdvakken van de geschiedenis met Het Museum: zet de vuistbijl, de ridderhelm, het VOC-schip en de stoomtrein in de goede zaal, van jagers en boeren tot televisie en computer. Gratis, zonder cookies, tracking of reclame.">
+<meta property="og:url" content="https://ik-oefen.nl/tijdvakken/">
+<link rel="stylesheet" href="../fonts/fredoka.css">
+<style>
+  :root{
+    --muur:#F3ECE0;
+    --kaart:#FFFDF8;
+    --kaart2:#F1E9DC;
+    --tekst:#2F2730;
+    --zacht:rgba(47,39,48,.64);
+    --lijn:rgba(47,39,48,.15);
+    --bordeaux:#7A2E48;
+    --vloer:#D8C29E;
+    --vloer2:#C9AF86;
+    --hout:#9A6534;
+    --hout2:#6E4421;
+    --goud:#D9A441;
+    --goed:#2F9E5B;
+    --rood:#D2423A;
+    --geel:#F2B632;
+    /* hoge schermen: het voorwerp en de zalen groeien mee */
+    --extra:clamp(0px, 100svh - 880px, 240px);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:linear-gradient(#EADFCF, var(--muur) 30%, #EFE5D6);
+    background-attachment:fixed;
+    color:var(--tekst);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:16px;line-height:1.5;padding:20px 16px 48px;min-height:100vh;
+  }
+  .wrap{max-width:960px;margin:0 auto}
+  header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+  .kop{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:start}
+  .kop .terug{margin-top:calc(clamp(28px,6vw,40px) * .75 - 20px)}   /* midden op de regel van de titel */
+  @media (max-height:901px) and (min-width:600px){
+    .koptekst{display:flex;flex-wrap:wrap;align-items:center;column-gap:18px}
+    .koptekst .ondertitel{flex:1 1 260px;max-width:440px;margin:0}
+  }
+  .terug{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--tekst);border:1px solid var(--lijn);background:var(--kaart);text-decoration:none;transition:background .15s,border-color .15s}
+  .terug:hover{background:var(--kaart2);border-color:var(--tekst)}
+  h1{font-family:Fredoka,ui-rounded,system-ui,sans-serif;font-weight:600;font-size:clamp(28px,6vw,40px);margin:0}
+  .ondertitel{margin:2px 0 0;font-size:14px;color:var(--zacht)}
+
+  .kaart{background:var(--kaart);border:1px solid var(--lijn);border-radius:16px;padding:16px 16px 18px;box-shadow:0 2px 0 rgba(47,39,48,.06)}
+  /* één rij: niveauknoppen links, museumstukken en voortgang rechts */
+  .leskop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px;margin-bottom:8px}
+  .leskop .rechts{display:flex;align-items:center;gap:14px;margin-left:auto;font-size:13px;color:var(--zacht);white-space:nowrap}
+  .teller{display:inline-flex;align-items:center;gap:4px;font-family:Fredoka,ui-rounded,sans-serif;font-size:18px;font-weight:600;color:var(--tekst)}
+  .teller svg{width:22px;height:22px}
+  .teller.bump{animation:pop .45s}
+  .teller .reeks{font-size:15px;color:#D9581E;margin-left:4px}
+  .niveaus{display:contents}
+  .niveaus button{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--lijn);background:var(--kaart2);color:var(--tekst);border-radius:20px;padding:4px 12px}
+  .niveaus button.aan{background:var(--tekst);color:#fff;border-color:var(--tekst)}
+
+  /* de hal: hier rijdt het karretje met het voorwerp binnen */
+  .hal{position:relative;height:calc(var(--vw) + 62px);border-radius:12px;--vw:calc(72px + var(--extra) * .3);
+    background:
+      linear-gradient(transparent 64%, var(--vloer) 64%),
+      repeating-linear-gradient(90deg, transparent 0 46px, rgba(110,68,33,.12) 46px 48px),
+      linear-gradient(#E9DCC8, #F4EADB 64%);
+    box-shadow:inset 0 0 0 1px var(--lijn)}
+  .hal::before{content:"";position:absolute;left:0;right:0;top:64%;height:3px;background:var(--bordeaux);opacity:.5}
+  .kar{position:absolute;left:50%;bottom:10px;display:flex;flex-direction:column;align-items:center;transform:translateX(-50%);z-index:3}
+  .kar.in{animation:rolin .55s cubic-bezier(.2,.8,.3,1) both}
+  .kar.uit{animation:roluit .4s ease-in both}
+  .kar[hidden]{display:none}
+  .voorwerp{width:var(--vw);height:var(--vw);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
+    filter:drop-shadow(0 3px 2px rgba(0,0,0,.25));position:relative;z-index:4}
+  .voorwerp svg{width:100%;height:100%;display:block}
+  .voorwerp.sleept{cursor:grabbing;transition:none;filter:drop-shadow(0 10px 8px rgba(0,0,0,.3))}
+  .voorwerp.terug{transition:transform .3s cubic-bezier(.3,.8,.3,1)}
+  .voorwerp.wenk{animation:wenk 1.4s ease-in-out infinite}
+  .wagen{position:relative;min-width:150px;padding:3px 14px;margin-top:-4px;border-radius:6px;text-align:center;
+    background:linear-gradient(#B07A45, var(--hout));border:2px solid var(--hout2);color:#FFF6E6;
+    font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;font-size:calc(17px + var(--extra) * .02);line-height:1.3;white-space:nowrap}
+  .wagen::before,.wagen::after{content:"";position:absolute;bottom:-10px;width:14px;height:14px;border-radius:50%;background:#3E3A3A;border:3px solid #8C8578}
+  .wagen::before{left:14px} .wagen::after{right:14px}
+  .lof{position:absolute;right:12px;top:8px;font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;font-size:20px;color:var(--goed);min-height:1.5em;margin:0}
+  .bord{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:6px;padding:4px 18px 8px;border-radius:12px;
+    background:#FFF8EA;border:3px solid var(--goud);box-shadow:0 4px 0 rgba(0,0,0,.08)}
+  .bord[hidden]{display:none}
+  .bord span{font-size:calc(52px + var(--extra) * .12);line-height:1.1;color:var(--geel);-webkit-text-stroke:1.5px #B9861A;animation:popin .5s ease-out both}
+  .bord span.uit{color:#EFE6D4;-webkit-text-stroke:1.5px #D8C6A8}
+
+  /* tijdbalk: op tijd en in één keer goed = een museumstuk */
+  #balk{display:flex;align-items:center;gap:10px;width:100%;max-width:340px;margin:6px auto 4px;height:28px}
+  #balk svg{width:26px;height:26px;flex:none;transition:filter .3s,opacity .3s}
+  #balk .spoor{flex:1;height:12px;border-radius:6px;background:var(--kaart2);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}
+  #balk .spoor i{display:block;height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,#B4466A,#F2B632)}
+  #balk.weg svg{filter:grayscale(1);opacity:.4}
+  #balk.klaar{display:none}
+  #balk.verdiend svg{animation:pop .5s}
+
+  /* de gang met tien zalen: op een telefoon twee naast elkaar, breed vijf naast elkaar */
+  .zalen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:2px}
+  @media (min-width:900px), (min-width:680px) and (max-height:820px){ .zalen{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px} }
+  @media (max-width:899px) and (min-width:680px) and (max-height:820px){ .zaal .naam{font-size:12px;padding-right:0} .zaal .icoon{display:none} .zaal .jaar{flex:none;font-size:10.5px} }
+  .zaal{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto;column-gap:6px;text-align:left;
+    min-height:calc(62px + var(--extra) * .25);padding:5px 8px 4px 6px;border-radius:12px 12px 6px 6px;cursor:pointer;
+    font:inherit;color:var(--tekst);background:linear-gradient(color-mix(in srgb, var(--z) 16%, #fff), color-mix(in srgb, var(--z) 7%, #fff));
+    border:1px solid color-mix(in srgb, var(--z) 40%, transparent);border-top:5px solid var(--z);
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:opacity .2s,transform .12s,box-shadow .2s}
+  .zaal:hover:not(:disabled){box-shadow:0 0 0 2px var(--z)}
+  .zaal:active:not(:disabled){transform:scale(.98)}
+  .zaal .nr{grid-row:1 / 3;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--z);color:#fff;
+    font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;font-size:14px;line-height:1}
+  .zaal .naam{font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;font-size:calc(13.5px + var(--extra) * .012);line-height:1.15;padding-right:14px;position:relative;z-index:1}
+  .zaal .onder{grid-column:1 / 3;display:flex;align-items:flex-end;justify-content:space-between;gap:4px;margin-top:2px;min-height:20px}
+  .zaal .jaar{flex:none;font-size:calc(11.5px + var(--extra) * .008);color:var(--zacht);white-space:nowrap;line-height:1.2}
+  .zaal .vitrine{display:flex;flex-direction:row-reverse;align-items:flex-end;gap:1px;min-width:0;overflow:hidden;height:calc(20px + var(--extra) * .08);border-bottom:3px solid color-mix(in srgb, var(--z) 55%, #888);padding:0 1px}
+  .zaal .vitrine:empty{border-bottom-color:transparent}
+  .zaal .vitrine svg{height:100%;width:auto;aspect-ratio:1;flex:none}
+  .zaal .vitrine svg.nieuw{animation:popin .5s ease-out both}
+  .zaal .vitrine b{flex:none;font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;font-size:12px;color:var(--zacht);margin-left:2px;align-self:center}
+  .zaal .icoon{position:absolute;right:5px;top:4px;width:22px;height:22px;color:var(--z);opacity:.45}
+  .zaal:disabled{opacity:.32;cursor:default;filter:grayscale(.5)}
+  .zaal.boven{box-shadow:0 0 0 3px var(--z);transform:scale(1.03)}
+  .zaal.mis{animation:wiebel .25s 2;box-shadow:0 0 0 3px var(--rood)}
+  .zaal.juist{box-shadow:0 0 0 4px var(--goed);animation:knipgroen 1.1s ease-in-out infinite}
+  .zaal.flits{animation:flits .8s ease-out}
+  .zaal.cursor{outline:3px dashed #5B8DEF;outline-offset:2px}
+  @keyframes knipgroen{50%{box-shadow:0 0 0 7px rgba(47,158,91,.45)}}
+  @keyframes flits{0%{box-shadow:0 0 0 0 var(--geel)}40%{box-shadow:0 0 0 6px var(--geel)}100%{box-shadow:0 0 0 0 transparent}}
+
+  .vlieger{position:fixed;z-index:50;pointer-events:none;transition:left .6s cubic-bezier(.4,0,.3,1),top .6s cubic-bezier(.4,0,.3,1),width .6s,height .6s,opacity .6s}
+  .vlieger svg{width:100%;height:100%;display:block}
+
+  /* einde ronde: elk voorwerp als kaartje */
+  #terugblik{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:8px 0 10px}
+  #terugblik[hidden]{display:none}
+  @media (min-width:600px){ #terugblik{grid-template-columns:repeat(3,1fr)} }
+  @media (min-width:800px){ #terugblik{grid-template-columns:repeat(4,1fr)} }
+  #terugblik div{display:flex;align-items:center;gap:5px;font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;
+    background:var(--kaart2);border:1px solid var(--lijn);border-radius:8px;padding:2px 6px;animation:erin .3s ease-out both}
+  #terugblik div.zonder{opacity:.6}
+  #terugblik svg{width:20px;height:20px;flex:none}
+  #terugblik .zn{margin-left:auto;flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;color:#fff;font-size:11px}
+
+  @media (prefers-reduced-motion:reduce){
+    .kar.in,.kar.uit,.voorwerp.wenk,.zaal.mis,.zaal.juist,.zaal.flits,.zaal .vitrine svg.nieuw,.bord span,#terugblik div,#balk.verdiend svg,.teller.bump{animation:none}
+    .vlieger{transition:none}
+  }
+  @keyframes rolin{0%{transform:translateX(-50%) translateX(-180px);opacity:0}100%{transform:translateX(-50%);opacity:1}}
+  @keyframes roluit{0%{transform:translateX(-50%);opacity:1}100%{transform:translateX(-50%) translateX(180px);opacity:0}}
+  @keyframes wenk{50%{transform:translateY(-5px)}}
+  @keyframes wiebel{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.4) rotate(-10deg)}100%{transform:scale(1)}}
+  @keyframes popin{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.15)}100%{transform:none;opacity:1}}
+  @keyframes erin{0%{transform:translateY(16px);opacity:0}100%{transform:none;opacity:1}}
+
+  .knoppen[hidden]{display:none}
+  .knoppen{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+  .knoppen button{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--tekst);background:var(--tekst);color:#fff;border-radius:8px;padding:7px 14px}
+  :focus-visible{outline:3px solid #5B8DEF;outline-offset:2px}
+
+  #uitslag{margin-top:16px;border-top:1px solid var(--lijn);padding-top:14px}
+  #uitslag h3{font-family:Fredoka,ui-rounded,sans-serif;font-weight:500;font-size:20px;margin:0 0 8px}
+  #uitslag p{margin:0 0 10px;font-size:15px}
+  #uitslag .sterren{color:var(--geel);font-size:26px;letter-spacing:3px}
+  #uitslag .sterren i{font-style:normal;color:var(--lijn)}
+  #uitslag button{font:inherit;font-size:15px;cursor:pointer;border-radius:8px;padding:7px 14px;margin:4px 8px 0 0;border:1px solid var(--tekst);background:var(--kaart);color:var(--tekst)}
+  #uitslag button.hoofd{background:var(--tekst);color:#fff}
+
+  h2.recordkop{font-family:Fredoka,ui-rounded,sans-serif;font-weight:500;font-size:20px;margin:30px 0 8px}
+  #records{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .record{background:var(--kaart);border:1px solid var(--lijn);border-radius:12px;padding:10px 12px;font-size:14px}
+  .record b{display:block;font-family:Fredoka,ui-rounded,sans-serif;font-size:17px;font-weight:600}
+  .record .sterren{color:var(--geel);font-size:18px;letter-spacing:2px}
+  .record .sterren i{font-style:normal;color:var(--lijn)}
+  .record svg{width:18px;height:18px;vertical-align:-4px}
+
+  footer{margin-top:28px;font-size:13px;color:var(--zacht)}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="kop">
+      <a class="terug" href="../" aria-label="Terug naar Ik oefen" title="Terug naar Ik oefen"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="koptekst">
+        <h1>Het Museum</h1>
+        <p class="ondertitel">Breng elk voorwerp naar de zaal van zijn tijdvak.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="kaart">
+    <div class="leskop">
+      <div class="niveaus" id="niveaus"></div>
+      <div class="rechts">
+        <span class="teller" id="teller" title="museumstukken deze ronde"><span id="tellerstuk"></span><b id="stukken">0</b><span class="reeks" id="reeks"></span></span>
+        <span id="voortgang">vraag 1 van 12</span>
+      </div>
+    </div>
+
+    <div class="hal" id="hal">
+      <div class="kar" id="kar">
+        <div class="voorwerp" id="voorwerp" role="img" aria-label=""></div>
+        <div class="wagen" id="wagen"></div>
+      </div>
+      <p class="lof" id="lof" aria-live="polite"></p>
+      <div class="bord" id="bord" hidden></div>
+    </div>
+    <div id="balk"><span id="balkstuk"></span><div class="spoor" title="Op tijd en in één keer goed = een museumstuk"><i id="vulling"></i></div></div>
+    <div id="terugblik" hidden></div>
+
+    <div class="zalen" id="zalen" aria-label="de tien zalen van het museum"></div>
+
+    <div class="knoppen" id="knoppen"><button id="opnieuw">Begin opnieuw</button></div>
+    <div id="uitslag" hidden></div>
+  </div>
+
+  <h2 class="recordkop">Jouw records</h2>
+  <div id="records"></div>
+
+  <footer>Voortgang wordt op dit apparaat bewaard. De geschiedenis is verdeeld in tien tijdvakken; elk tijdvak heeft een zaal in het museum. Sleep het voorwerp naar de goede zaal, of tik de zaal aan. Met het toetsenbord: 1 tot 9 en 0 voor zaal 10, of de pijltjes en Enter. Op tijd en in één keer goed? Dan komt het voorwerp op een sokkel in zijn zaal.</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+var BEWAAR = "museum-v1";
+var RONDE = 12;
+// elk niveau: welke zalen open zijn (van–tot) en uit welke zalen de meeste voorwerpen komen (nieuw)
+var NIVEAUS = [
+  {titel:"Zaal 1–3", van:0, tot:2, nv:0, nt:2, tijd:10000},
+  {titel:"Zaal 3–6", van:2, tot:5, nv:3, nt:4, tijd:10000},
+  {titel:"Zaal 5–8", van:4, tot:7, nv:5, nt:7, tijd:10000},
+  {titel:"Zaal 7–10", van:6, tot:9, nv:8, nt:9, tijd:10000},
+  {titel:"Alle zalen", van:0, tot:9, nv:0, nt:9, tijd:12000}
+];
+
+/* ---------- de tien tijdvakken (zalen) ---------- */
+var TIJDVAKKEN = [
+  {naam:"Jagers en boeren", jaar:"tot 3000 v.Chr.", kleur:"#A8744A",
+    icoon:'<path d="M12 2.5C15 6.5 17.5 9 17.5 13C17.5 16.2 15.2 18.4 12 18.4C8.8 18.4 6.5 16.2 6.5 13C6.5 10.2 8.4 8.8 9.4 6C10.6 8 11.6 8.8 12 2.5Z"/><path d="M3 22.5L21 18.5M3 18.5L21 22.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'},
+  {naam:"Grieken en Romeinen", jaar:"3000 v.Chr. – 500", kleur:"#C98F1E",
+    icoon:'<path d="M8 21C3 17 2.5 10 6 4.5M16 21C21 17 21.5 10 18 4.5" fill="none" stroke="currentColor" stroke-width="2"/><g><ellipse cx="4.6" cy="9" rx="1.6" ry="3" transform="rotate(-25 4.6 9)"/><ellipse cx="4.4" cy="14.5" rx="1.6" ry="3" transform="rotate(-50 4.4 14.5)"/><ellipse cx="19.4" cy="9" rx="1.6" ry="3" transform="rotate(25 19.4 9)"/><ellipse cx="19.6" cy="14.5" rx="1.6" ry="3" transform="rotate(50 19.6 14.5)"/></g>'},
+  {naam:"Monniken en ridders", jaar:"500 – 1000", kleur:"#3E9467",
+    icoon:'<path d="M7 23V10.5L12 6L17 10.5V23Z"/><path d="M12 1V6M9.5 3H14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'},
+  {naam:"Steden en staten", jaar:"1000 – 1500", kleur:"#A6473E",
+    icoon:'<path d="M3 23V8H6.5V10.5H9V8H11.5V10.5H14V8H16.5V10.5H19V8H21V23H14.5V18C14.5 15 9.5 15 9.5 18V23Z"/>'},
+  {naam:"Ontdekkers en hervormers", jaar:"1500 – 1600", kleur:"#2F7FA8",
+    icoon:'<path d="M12 1.5L14.2 9.8L22.5 12L14.2 14.2L12 22.5L9.8 14.2L1.5 12L9.8 9.8Z"/>'},
+  {naam:"Regenten en vorsten", jaar:"1600 – 1700", kleur:"#E07A2C",
+    icoon:'<path d="M10.2 23L11 10H13L13.8 23Z"/><path d="M12 10L4.5 2.5M12 10L19.5 2.5M12 10L4.5 17.5M12 10L19.5 17.5" stroke="currentColor" stroke-width="3"/>'},
+  {naam:"Pruiken en revoluties", jaar:"1700 – 1800", kleur:"#8752B0",
+    icoon:'<path d="M4 23V2" stroke="currentColor" stroke-width="2"/><path d="M5 3H21V6.7H5Z"/><path d="M5 10.3H21V14H5Z"/><path d="M5 6.7H21V10.3H5Z" opacity=".35"/>'},
+  {naam:"Burgers en stoommachines", jaar:"1800 – 1900", kleur:"#56606B",
+    icoon:'<path d="M12 6.5A5.5 5.5 0 1 0 12 17.5A5.5 5.5 0 1 0 12 6.5ZM12 9.5A2.5 2.5 0 1 1 12 14.5A2.5 2.5 0 1 1 12 9.5Z" fill-rule="evenodd"/><path d="M12 2V5M12 19V22M2 12H5M19 12H22M4.9 4.9L7 7M17 17L19.1 19.1M4.9 19.1L7 17M17 7L19.1 4.9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'},
+  {naam:"Wereldoorlogen", jaar:"1900 – 1950", kleur:"#6E7A3E",
+    icoon:'<path d="M10.5 3H13.5L14 9L22 12.5V15L14 13.5L13.6 19L16.5 21V22.5H7.5V21L10.4 19L10 13.5L2 15V12.5L10 9Z"/>'},
+  {naam:"Televisie en computer", jaar:"1950 – nu", kleur:"#C83F7A",
+    icoon:'<rect x="9" y="9" width="6" height="6" rx="1"/><path d="M1.5 10H7.5V14H1.5ZM16.5 10H22.5V14H16.5Z"/><path d="M7.5 12H9M15 12H16.5M12 9V5" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 5.5C10 3 14 3 15.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6"/>'}
+];
+
+/* ---------- de voorwerpen: eigen tekeningen (viewBox 0 0 64 64) ---------- */
+var S = ' stroke-linejoin="round"';
+var VOORWERPEN = [
+  // 1 jagers en boeren
+  {id:"vuistbijl", naam:"vuistbijl", t:0, svg:'<path d="M32 5C43 17 49 35 45 50C42 59 22 59 19 50C15 35 21 17 32 5Z" fill="#A39580" stroke="#5E5446" stroke-width="2"' + S + '/><path d="M32 12L27 26L33 38L28 52M38 22L33 38L40 50M23 34L33 38" fill="none" stroke="#7D705C" stroke-width="1.5"/>'},
+  {id:"hunebed", naam:"hunebed", t:0, svg:'<path d="M4 57H60" stroke="#6FA84E" stroke-width="4" stroke-linecap="round"/><path d="M10 56C9 46 11 37 17 35C23 35 24 46 23 56Z" fill="#9A9A92" stroke="#5B5B55" stroke-width="2"/><path d="M41 56C40 46 42 38 48 37C54 38 55 47 54 56Z" fill="#8E8E86" stroke="#5B5B55" stroke-width="2"/><path d="M26 56C26 48 28 42 33 42C38 42 39 48 38 56Z" fill="#A5A59D" stroke="#5B5B55" stroke-width="2"/><path d="M6 34C8 23 22 17 34 18C48 18 59 24 58 34C52 38 14 39 6 34Z" fill="#B0B0A8" stroke="#5B5B55" stroke-width="2"/>'},
+  {id:"slagtand", naam:"mammoettand", t:0, svg:'<path d="M8 56C8 34 22 14 46 9C54 8 58 12 56 16C54 14 50 14 46 16C30 22 20 38 20 56Z" fill="#F3E9CC" stroke="#A8996F" stroke-width="2"' + S + '/><path d="M12 48C14 38 20 28 30 20" fill="none" stroke="#D8CBA2" stroke-width="2"/><path d="M5 57H23" stroke="#7D6A4A" stroke-width="3" stroke-linecap="round"/>'},
+  {id:"trechterbeker", naam:"trechterbeker", t:0, svg:'<path d="M14 7H50L40 26C47 30 49 38 47 46C45 57 19 57 17 46C15 38 17 30 24 26Z" fill="#B9774A" stroke="#6E4421" stroke-width="2"' + S + '/><path d="M18 12H46M21 18H43M23 34L27 46M30 33L33 47M37 33L40 46" stroke="#6E4421" stroke-width="1.6" fill="none"/>'},
+  // 2 grieken en romeinen
+  {id:"romeinsehelm", naam:"Romeinse helm", t:1, svg:'<path d="M17 20C19 6 45 6 47 20" fill="none" stroke="#C0392B" stroke-width="8"/><path d="M19 15L17 9M25 11L24 5M32 10V4M39 11L40 5M45 15L47 9" stroke="#C0392B" stroke-width="2.5"/><path d="M14 38C14 23 22 15 32 15C42 15 50 23 50 38Z" fill="#C9A23A" stroke="#7E6216" stroke-width="2"/><path d="M47 36L57 45L50 47L44 40Z" fill="#C9A23A" stroke="#7E6216" stroke-width="2"' + S + '/><path d="M11 38H53" stroke="#7E6216" stroke-width="4" stroke-linecap="round"/><path d="M18 40V53C22 56 27 53 27 49V40Z" fill="#D8B44E" stroke="#7E6216" stroke-width="2"' + S + '/><path d="M37 40V49C37 53 42 56 46 53V40Z" fill="#D8B44E" stroke="#7E6216" stroke-width="2"' + S + '/>'},
+  {id:"tempel", naam:"Griekse tempel", t:1, svg:'<path d="M5 22L32 8L59 22Z" fill="#EDE6D6" stroke="#8A8270" stroke-width="2"' + S + '/><rect x="7" y="22" width="50" height="5" fill="#E2D9C4" stroke="#8A8270" stroke-width="1.6"/><g fill="#F4EFE3" stroke="#8A8270" stroke-width="1.6"><rect x="11" y="27" width="6" height="23"/><rect x="23" y="27" width="6" height="23"/><rect x="35" y="27" width="6" height="23"/><rect x="47" y="27" width="6" height="23"/></g><rect x="6" y="50" width="52" height="4" fill="#E2D9C4" stroke="#8A8270" stroke-width="1.6"/><rect x="3" y="54" width="58" height="5" fill="#D6CCB4" stroke="#8A8270" stroke-width="1.6"/>'},
+  {id:"amfoor", naam:"amfoor", t:1, svg:'<path d="M26 12C17 12 15 21 20 25M38 12C47 12 49 21 44 25" fill="none" stroke="#7A3A1C" stroke-width="3"/><path d="M26 5H38V12C38 14 46 18 47 30C48 42 40 52 32 60C24 52 16 42 17 30C18 18 26 14 26 12Z" fill="#C7683A" stroke="#7A3A1C" stroke-width="2"' + S + '/><path d="M18.5 30H45.5M19 36H45" stroke="#2A1A10" stroke-width="2"/><path d="M24 40L28 44L32 40L36 44L40 40" fill="none" stroke="#2A1A10" stroke-width="1.6"/>'},
+  {id:"olielampje", naam:"olielampje", t:1, svg:'<path d="M10 41C3 39 3 31 10 33" fill="none" stroke="#7A4B25" stroke-width="3"/><path d="M42 37L56 40C58 42 58 44 56 46L42 48Z" fill="#C98B55" stroke="#7A4B25" stroke-width="2"' + S + '/><ellipse cx="27" cy="43" rx="18" ry="10" fill="#C98B55" stroke="#7A4B25" stroke-width="2"/><ellipse cx="27" cy="40" rx="6" ry="3" fill="#7A4B25"/><path d="M56 40C52 34 54 26 58 21C61 27 62 34 58 40Z" fill="#F2B632" stroke="#E07A2C" stroke-width="1.5"/>'},
+  // 3 monniken en ridders
+  {id:"vikingschip", naam:"vikingschip", t:2, svg:'<path d="M32 41V7" stroke="#5A3518" stroke-width="2.5"/><rect x="17" y="9" width="30" height="23" fill="#fff" stroke="#8A3A30" stroke-width="1.5"/><path d="M21.5 9V32M30 9V32M38.5 9V32" stroke="#C0392B" stroke-width="4.5"/><path d="M53 42C58 34 55 23 60 17C63 21 61 26 57 26" fill="none" stroke="#5A3518" stroke-width="3.5" stroke-linecap="round"/><path d="M9 42C4 35 8 28 4 23" fill="none" stroke="#5A3518" stroke-width="3.5" stroke-linecap="round"/><path d="M4 40H60L54 50C44 56 20 56 10 50Z" fill="#9A6534" stroke="#5A3518" stroke-width="2"' + S + '/><g stroke="#5A3518" stroke-width="1.3"><circle cx="15" cy="44" r="4" fill="#E2B13C"/><circle cx="24" cy="45" r="4" fill="#3F86D9"/><circle cx="33" cy="45" r="4" fill="#E2B13C"/><circle cx="42" cy="45" r="4" fill="#3F86D9"/><circle cx="50" cy="44" r="4" fill="#E2B13C"/></g>'},
+  {id:"ridderhelm", naam:"ridderhelm", t:2, svg:'<path d="M15 15C15 7 49 7 49 15V52C40 57 24 57 15 52Z" fill="#B8BEC6" stroke="#5D6670" stroke-width="2"/><path d="M32 8V54" stroke="#8C949E" stroke-width="3"/><rect x="17" y="25" width="30" height="4.5" rx="2" fill="#2A2D34"/><g fill="#2A2D34"><circle cx="23" cy="38" r="1.6"/><circle cx="23" cy="44" r="1.6"/><circle cx="41" cy="38" r="1.6"/><circle cx="41" cy="44" r="1.6"/><circle cx="20" cy="41" r="1.6"/><circle cx="26" cy="41" r="1.6"/><circle cx="38" cy="41" r="1.6"/><circle cx="44" cy="41" r="1.6"/></g>'},
+  {id:"kloosterboek", naam:"kloosterboek", t:2, svg:'<path d="M32 16C24 12 12 12 5 14V51C12 49 24 49 32 53Z" fill="#FBF3DE" stroke="#8A6A3A" stroke-width="2"' + S + '/><path d="M32 16C40 12 52 12 59 14V51C52 49 40 49 32 53Z" fill="#FBF3DE" stroke="#8A6A3A" stroke-width="2"' + S + '/><rect x="10" y="19" width="12" height="12" fill="#C0392B"/><path d="M13 29L16 21L19 29M14 26H18" stroke="#F2B632" stroke-width="2" fill="none"/><path d="M10 35H27M10 39H27M10 43H25M37 19H54M37 23H54M37 27H54M37 31H52M37 35H54M37 39H54M37 43H50" stroke="#6B5A44" stroke-width="1.5"/><path d="M45 13V22L47.5 19.5L50 22V13" fill="#2F7FA8"/>'},
+  {id:"keizerskroon", naam:"keizerskroon", t:2, svg:'<path d="M20 23C23 7 41 7 44 23" fill="none" stroke="#B9861A" stroke-width="3.5"/><path d="M32 3V13M27.5 7H36.5" stroke="#B9861A" stroke-width="3.5" stroke-linecap="round"/><path d="M10 25C10 21 20 21 20 25V50H10ZM21 22C21 18 43 18 43 22V50H21ZM44 25C44 21 54 21 54 25V50H44Z" fill="#F2B632" stroke="#B9861A" stroke-width="2"' + S + '/><circle cx="15" cy="36" r="3" fill="#D2423A"/><circle cx="27" cy="31" r="3" fill="#3F86D9"/><circle cx="37" cy="31" r="3" fill="#3F86D9"/><circle cx="32" cy="41" r="3.5" fill="#36B37E"/><circle cx="49" cy="36" r="3" fill="#D2423A"/><path d="M10 47H54" stroke="#fff" stroke-width="2" stroke-dasharray="1 3" stroke-linecap="round"/>'},
+  // 4 steden en staten
+  {id:"kogge", naam:"Hanzekogge", t:3, svg:'<path d="M32 38V6" stroke="#5A3518" stroke-width="2.5"/><path d="M32 6L42 8L32 10Z" fill="#D2423A"/><path d="M17 11H47C49 20 49 27 47 33H17C15 27 15 20 17 11Z" fill="#F4ECD8" stroke="#8A7550" stroke-width="1.6"/><path d="M5 38H59C57 48 49 55 32 55C15 55 7 48 5 38Z" fill="#8C5A2E" stroke="#5A3518" stroke-width="2"/><rect x="5" y="30" width="11" height="8" fill="#A87140" stroke="#5A3518" stroke-width="2"/><rect x="48" y="30" width="11" height="8" fill="#A87140" stroke="#5A3518" stroke-width="2"/><path d="M8 44H56M12 49H52" stroke="#5A3518" stroke-width="1.3"/>'},
+  {id:"stadspoort", naam:"stadspoort", t:3, svg:'<path d="M3 15L14 2L25 15Z M39 15L50 2L61 15Z" fill="#3E5A7A" stroke="#26384C" stroke-width="1.6"' + S + '/><rect x="5" y="15" width="18" height="44" fill="#B5574A" stroke="#6E2E26" stroke-width="2"/><rect x="41" y="15" width="18" height="44" fill="#B5574A" stroke="#6E2E26" stroke-width="2"/><path d="M23 24H26V20H30V24H34V20H38V24H41V59H23Z" fill="#C56658" stroke="#6E2E26" stroke-width="2"' + S + '/><path d="M26 59V45C26 37 38 37 38 45V59Z" fill="#3B2A1A"/><path d="M29 41V59M32 39V59M35 41V59M26 47H38M26 53H38" stroke="#8C8578" stroke-width="1.2"/><rect x="11" y="24" width="6" height="8" rx="3" fill="#3B2A1A"/><rect x="47" y="24" width="6" height="8" rx="3" fill="#3B2A1A"/>'},
+  {id:"stadsrechten", naam:"stadsrechten", t:3, svg:'<rect x="12" y="8" width="40" height="40" fill="#F6ECCF" stroke="#A88A52" stroke-width="2"/><rect x="8" y="4" width="48" height="7" rx="3.5" fill="#E2C78F" stroke="#A88A52" stroke-width="1.5"/><rect x="8" y="44" width="48" height="7" rx="3.5" fill="#E2C78F" stroke="#A88A52" stroke-width="1.5"/><path d="M18 17H46M18 22H46M18 27H46M18 32H40M18 37H44" stroke="#6B5A44" stroke-width="1.5"/><path d="M29 48L27 56M35 48L37 56" stroke="#C0392B" stroke-width="2.5"/><circle cx="32" cy="56" r="6.5" fill="#C0392B" stroke="#7A1E18" stroke-width="1.5"/><path d="M29 56L32 53L35 56L32 59Z" fill="#7A1E18"/>'},
+  {id:"gotischraam", naam:"gotisch raam", t:3, svg:'<path d="M13 61V28C13 14 22 6 32 3C42 6 51 14 51 28V61Z" fill="#7A7268" stroke="#4A443C" stroke-width="2"/><path d="M18 58V29C18 18 24 11 32 8C40 11 46 18 46 29V58Z" fill="#3F86D9"/><path d="M18 30H32V44H18Z" fill="#F2B632"/><path d="M32 44H46V58H32Z" fill="#36B37E"/><path d="M32 30H46V44H32Z" fill="#D2423A"/><path d="M18 44H32V58H18Z" fill="#9B5DE0"/><circle cx="32" cy="20" r="5.5" fill="#D2423A" stroke="#2A2D34" stroke-width="1.5"/><path d="M32 25.5V58M18 30H46M18 44H46M24 16L28 21M40 16L36 21" stroke="#2A2D34" stroke-width="1.8"/>'},
+  // 5 ontdekkers en hervormers
+  {id:"karveel", naam:"ontdekkingsschip", t:4, svg:'<path d="M22 40V6M42 40V10" stroke="#5A3518" stroke-width="2.5"/><path d="M13 9H31C33 15 33 21 31 28H13C11 21 11 15 13 9Z" fill="#fff" stroke="#8A7550" stroke-width="1.5"/><path d="M22 12V25M16.5 18.5H27.5" stroke="#C0392B" stroke-width="3.2"/><path d="M33 13H51C53 19 53 25 51 32H33C31 25 31 19 33 13Z" fill="#fff" stroke="#8A7550" stroke-width="1.5"/><path d="M42 16V29M36.5 22.5H47.5" stroke="#C0392B" stroke-width="3.2"/><path d="M4 38L6 28H18V38Z" fill="#A0693A" stroke="#5A3518" stroke-width="2"' + S + '/><path d="M4 38H60L52 50C40 55 22 55 12 50Z" fill="#A0693A" stroke="#5A3518" stroke-width="2"' + S + '/><path d="M8 44H56" stroke="#5A3518" stroke-width="1.3"/>'},
+  {id:"wereldbol", naam:"wereldbol", t:4, svg:'<path d="M14 12C5 26 12 46 32 48" fill="none" stroke="#B9861A" stroke-width="3"/><circle cx="32" cy="28" r="18" fill="#7FCBE0" stroke="#2F5F8A" stroke-width="2"/><path d="M22 16C27 14 30 18 28 22C26 26 30 28 28 33C25 36 21 32 20 27C19 22 18 18 22 16Z M36 20C41 18 46 22 46 28C44 34 40 40 36 38C34 33 38 30 35 26C33 23 33 21 36 20Z" fill="#6FA84E"/><path d="M32 48V54" stroke="#5A3518" stroke-width="3"/><path d="M19 59H45L41 54H23Z" fill="#9A6534" stroke="#5A3518" stroke-width="2"' + S + '/>'},
+  {id:"drukpers", naam:"drukpers", t:4, svg:'<rect x="11" y="6" width="6" height="52" fill="#9A6534" stroke="#5A3518" stroke-width="1.5"/><rect x="47" y="6" width="6" height="52" fill="#9A6534" stroke="#5A3518" stroke-width="1.5"/><rect x="9" y="5" width="46" height="8" fill="#7A4B25" stroke="#5A3518" stroke-width="1.5"/><path d="M32 13V30" stroke="#5D6670" stroke-width="4.5"/><path d="M32 13V30" stroke="#8C949E" stroke-width="4.5" stroke-dasharray="2 2.5"/><path d="M19 21H45" stroke="#5A3518" stroke-width="3" stroke-linecap="round"/><rect x="21" y="30" width="22" height="5" fill="#7A4B25"/><rect x="20" y="37" width="24" height="4" fill="#fff" stroke="#8A8270"/><rect x="13" y="41" width="38" height="6" fill="#7A4B25"/><rect x="9" y="54" width="46" height="6" fill="#7A4B25" stroke="#5A3518" stroke-width="1.5"/>'},
+  {id:"spaansehelm", naam:"Spaanse helm", t:4, svg:'<path d="M18 30C19 14 26 8 32 8C38 8 45 14 46 30Z" fill="#AEB5BE" stroke="#5D6670" stroke-width="2"/><path d="M16 42C16 28 24 22 32 22C40 22 48 28 48 42Z" fill="#C9CFD6" stroke="#5D6670" stroke-width="2"/><path d="M3 30C9 46 55 46 61 30C55 38 47 41 32 41C17 41 9 38 3 30Z" fill="#B8BEC6" stroke="#5D6670" stroke-width="2"' + S + '/><path d="M44 18C48 10 54 8 56 10C52 12 50 16 47 20" fill="#D2423A"/><g fill="#5D6670"><circle cx="20" cy="40" r="1.4"/><circle cx="32" cy="41.5" r="1.4"/><circle cx="44" cy="40" r="1.4"/></g>'},
+  // 6 regenten en vorsten
+  {id:"vocschip", naam:"VOC-schip", t:5, svg:'<path d="M18 40V10M32 40V5M46 40V10" stroke="#4A2C14" stroke-width="2.2"/><path d="M32 5H44V7H32Z" fill="#E0832A"/><path d="M32 7H44V9H32Z" fill="#fff"/><path d="M32 9H44V11H32Z" fill="#2F5F8A"/><g fill="#F7F0DF" stroke="#8A7550" stroke-width="1.3"><path d="M11 13H25C26 17 26 20 25 23H11C10 20 10 17 11 13Z"/><path d="M10 25H26C27 29 27 33 26 37H10C9 33 9 29 10 25Z"/><path d="M24 12H40C41 16 41 19 40 23H24C23 19 23 16 24 12Z"/><path d="M23 25H41C42 29 42 33 41 37H23C22 33 22 29 23 25Z"/><path d="M39 13H53C54 17 54 20 53 23H39C38 20 38 17 39 13Z"/><path d="M38 25H54C55 29 55 33 54 37H38C37 33 37 29 38 25Z"/></g><path d="M4 40V28H15V40Z" fill="#7A4B25" stroke="#4A2C14" stroke-width="2"/><path d="M3 40H61L54 52C44 56 20 56 10 52Z" fill="#7A4B25" stroke="#4A2C14" stroke-width="2"' + S + '/><path d="M6 45H58" stroke="#E2B13C" stroke-width="2"/>'},
+  {id:"tulp", naam:"tulp", t:5, svg:'<path d="M32 58V30" stroke="#3E8E41" stroke-width="3"/><path d="M32 52C21 50 17 40 19 33C26 37 30 43 32 52Z" fill="#4FA34F"/><path d="M32 47C43 45 47 36 45 29C38 33 34 39 32 47Z" fill="#4FA34F"/><path d="M21 12C21 25 25 32 32 32C39 32 43 25 43 12L37.5 19L32 8L26.5 19Z" fill="#E0475B" stroke="#A3243A" stroke-width="1.8"' + S + '/><path d="M27 21C27 27 29 30 32 31M37 21C37 27 35 30 32 31M32 12V30" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M22 58H42" stroke="#7A4B25" stroke-width="3" stroke-linecap="round"/>'},
+  {id:"nachtwacht", naam:"de Nachtwacht", t:5, svg:'<rect x="3" y="11" width="58" height="44" rx="2" fill="#C99A2E" stroke="#8A6015" stroke-width="2"/><rect x="9" y="17" width="46" height="32" fill="#3A2E22"/><path d="M20 12L24 6L28 12" fill="none" stroke="#8A6015" stroke-width="2"/><path d="M50 46L46 18M52 20L44 22" stroke="#B08A5A" stroke-width="1.5"/><path d="M15 49V35L19 31L23 35V49Z" fill="#5A4A3A"/><circle cx="19" cy="28" r="3" fill="#D8B48A"/><path d="M24 49V34L29 30L34 34V49Z" fill="#141010"/><circle cx="29" cy="27" r="3.2" fill="#E8C9A0"/><path d="M25 24H33" stroke="#141010" stroke-width="3" stroke-linecap="round"/><path d="M34 49V34L39 30L44 34V49Z" fill="#E8C468"/><circle cx="39" cy="27" r="3.2" fill="#E8C9A0"/><path d="M35 24H43" stroke="#E8C468" stroke-width="3" stroke-linecap="round"/><path d="M27 36L31 36" stroke="#C0392B" stroke-width="2"/>'},
+  {id:"grachtenpand", naam:"grachtenpand", t:5, svg:'<path d="M18 59V24H22V17C22 12 26 8 32 6C38 8 42 12 42 17V24H46V59Z" fill="#8E3B2E" stroke="#4E1E16" stroke-width="2"' + S + '/><path d="M32 6V12M28 11H36" stroke="#4E1E16" stroke-width="2"/><g fill="#F4F1EA" stroke="#4E1E16" stroke-width="1"><rect x="29" y="15" width="6" height="7"/><rect x="22" y="27" width="7" height="8"/><rect x="35" y="27" width="7" height="8"/><rect x="22" y="39" width="7" height="8"/><rect x="35" y="39" width="7" height="8"/></g><rect x="29" y="49" width="7" height="10" fill="#2F5F3A"/><path d="M6 61H58" stroke="#5FB4CF" stroke-width="4" stroke-linecap="round"/>'},
+  // 7 pruiken en revoluties
+  {id:"pruik", naam:"pruik", t:6, svg:'<path d="M28 47H36L39 59H25Z" fill="#9A6534" stroke="#5A3518" stroke-width="1.5"/><ellipse cx="32" cy="33" rx="11" ry="14" fill="#E6CCA6"/><path d="M19 30C17 16 24 9 32 9C40 9 47 16 45 30C42 24 38 20 32 20C26 20 22 24 19 30Z" fill="#F4F1EA" stroke="#9A9488" stroke-width="2"/><g fill="#F4F1EA" stroke="#9A9488" stroke-width="1.8"><circle cx="18" cy="31" r="4.5"/><circle cx="17" cy="39" r="4.5"/><circle cx="46" cy="31" r="4.5"/><circle cx="47" cy="39" r="4.5"/></g><path d="M44 44L52 50M52 50L56 46M52 50L55 55" stroke="#2A2D34" stroke-width="2.5" stroke-linecap="round"/>'},
+  {id:"steek", naam:"steek", t:6, svg:'<path d="M5 38C13 22 23 32 32 18C41 32 51 22 59 38C49 47 15 47 5 38Z" fill="#2A2D34" stroke="#111" stroke-width="2"' + S + '/><path d="M8 38C18 44 46 44 56 38" stroke="#D9A441" stroke-width="2.2" fill="none"/><path d="M8 37C14 27 22 33 30 22" stroke="#D9A441" stroke-width="1.6" fill="none"/><circle cx="32" cy="29" r="5" fill="#fff" stroke="#C0392B" stroke-width="2.5"/><circle cx="32" cy="29" r="1.8" fill="#2F5F8A"/>'},
+  {id:"guillotine", naam:"guillotine", t:6, svg:'<rect x="15" y="7" width="5" height="50" fill="#9A6534" stroke="#5A3518" stroke-width="1.5"/><rect x="44" y="7" width="5" height="50" fill="#9A6534" stroke="#5A3518" stroke-width="1.5"/><rect x="12" y="4" width="40" height="6" fill="#7A4B25" stroke="#5A3518" stroke-width="1.5"/><path d="M32 10V14" stroke="#5D6670" stroke-width="1.5"/><path d="M20 14H44V21L20 28Z" fill="#C9CFD6" stroke="#5D6670" stroke-width="1.5"' + S + '/><rect x="20" y="40" width="24" height="8" fill="#7A4B25" stroke="#5A3518" stroke-width="1.5"/><circle cx="32" cy="44" r="3" fill="#2A2D34"/><rect x="8" y="56" width="48" height="5" fill="#5A3518"/>'},
+  {id:"vrijheidsboom", naam:"vrijheidsboom", t:6, svg:'<path d="M32 60V16" stroke="#7A4B25" stroke-width="4"/><path d="M22 60H42" stroke="#7A4B25" stroke-width="3" stroke-linecap="round"/><g fill="#5DA34F"><circle cx="23" cy="31" r="9"/><circle cx="41" cy="31" r="9"/><circle cx="32" cy="24" r="10"/></g><path d="M25 37L21 52" stroke="#C0392B" stroke-width="3"/><path d="M32 38V54" stroke="#fff" stroke-width="3"/><path d="M39 37L43 52" stroke="#2F5F8A" stroke-width="3"/><path d="M25 15C24 6 35 2 41 8C38 8 37 10 38 14Z" fill="#C0392B" stroke="#7A1E18" stroke-width="1.5"' + S + '/>'},
+  // 8 burgers en stoommachines
+  {id:"stoomtrein", naam:"stoomtrein", t:7, svg:'<g fill="#B8BEC6"><circle cx="17" cy="11" r="4"/><circle cx="24" cy="6" r="5"/><circle cx="34" cy="4" r="4"/></g><path d="M13 27V16H20V27Z" fill="#2A2D34"/><rect x="8" y="26" width="32" height="16" rx="4" fill="#3B4048" stroke="#1E2126" stroke-width="2"/><rect x="38" y="16" width="18" height="26" fill="#A6473E" stroke="#5E231E" stroke-width="2"/><rect x="36" y="13" width="22" height="4" fill="#2A2D34"/><rect x="43" y="20" width="8" height="8" fill="#BFE3F0"/><path d="M8 40L2 49H10Z" fill="#2A2D34"/><g fill="#A6473E" stroke="#1E2126" stroke-width="2"><circle cx="16" cy="47" r="6"/><circle cx="30" cy="47" r="6"/><circle cx="48" cy="46" r="7"/></g><path d="M16 47H48" stroke="#8C8578" stroke-width="2"/><path d="M2 55H62" stroke="#6E4421" stroke-width="2.5"/>'},
+  {id:"fabriek", naam:"fabriek", t:7, svg:'<g fill="#8C8578"><circle cx="48" cy="8" r="4"/><circle cx="55" cy="4" r="3.5"/><circle cx="41" cy="5" r="3"/></g><rect x="44" y="12" width="8" height="46" fill="#8E3B2E" stroke="#5E231E" stroke-width="2"/><path d="M4 58V34L16 26V34L28 26V34L40 26V58Z" fill="#A6473E" stroke="#5E231E" stroke-width="2"' + S + '/><g fill="#F2C94C"><rect x="8" y="40" width="6" height="6"/><rect x="18" y="40" width="6" height="6"/><rect x="28" y="40" width="6" height="6"/><rect x="8" y="49" width="6" height="6"/><rect x="28" y="49" width="6" height="6"/></g><path d="M2 59H62" stroke="#5A5048" stroke-width="2.5"/>'},
+  {id:"hogehoed", naam:"hoge hoed", t:7, svg:'<rect x="20" y="9" width="24" height="36" rx="2" fill="#2A2D34" stroke="#111" stroke-width="2"/><ellipse cx="32" cy="9" rx="12" ry="3" fill="#3B4048" stroke="#111" stroke-width="2"/><rect x="20" y="36" width="24" height="5" fill="#8E3B2E"/><ellipse cx="32" cy="46" rx="23" ry="5.5" fill="#2A2D34" stroke="#111" stroke-width="2"/><path d="M24 14V32" stroke="#4A505A" stroke-width="2"/>'},
+  {id:"hogebi", naam:"hoge bi", t:7, svg:'<circle cx="24" cy="37" r="21" fill="none" stroke="#2A2D34" stroke-width="3"/><path d="M24 16V58M3 37H45M9 22L39 52M39 22L9 52" stroke="#8C8578" stroke-width="1"/><circle cx="24" cy="37" r="2.5" fill="#2A2D34"/><path d="M24 16C40 16 52 32 54 52" stroke="#2A2D34" stroke-width="3" fill="none"/><circle cx="54" cy="53" r="6" fill="none" stroke="#2A2D34" stroke-width="2.5"/><path d="M24 37L24 16" stroke="#2A2D34" stroke-width="2.5"/><path d="M26 12H36" stroke="#7A4B25" stroke-width="4.5" stroke-linecap="round"/><path d="M17 17H29" stroke="#2A2D34" stroke-width="2.5" stroke-linecap="round"/>'},
+  // 9 wereldoorlogen
+  {id:"soldatenhelm", naam:"soldatenhelm", t:8, svg:'<path d="M14 46C18 58 46 58 50 46" fill="none" stroke="#7A5A30" stroke-width="2.5"/><path d="M8 40C8 26 18 18 32 18C46 18 56 26 56 40Z" fill="#6F7D4A" stroke="#3E4628" stroke-width="2"/><path d="M2 40H62C60 44 56 47 50 47H14C8 47 4 44 2 40Z" fill="#5E6B3D" stroke="#3E4628" stroke-width="2"' + S + '/><path d="M18 26C22 22 28 21 32 21" stroke="#8C9A64" stroke-width="2" fill="none" stroke-linecap="round"/>'},
+  {id:"gasmasker", naam:"gasmasker", t:8, svg:'<path d="M18 22L7 17M46 22L57 17" stroke="#3E4238" stroke-width="3" stroke-linecap="round"/><path d="M18 18C18 9 46 9 46 18V36C46 44 40 48 32 48C24 48 18 44 18 36Z" fill="#7B8070" stroke="#3E4238" stroke-width="2"/><circle cx="25" cy="26" r="5.5" fill="#BFE3F0" stroke="#2A2D34" stroke-width="2.5"/><circle cx="39" cy="26" r="5.5" fill="#BFE3F0" stroke="#2A2D34" stroke-width="2.5"/><rect x="25" y="45" width="14" height="14" rx="3" fill="#5D6670" stroke="#2A2D34" stroke-width="2"/><path d="M25 50H39M25 54H39" stroke="#2A2D34" stroke-width="1.3"/>'},
+  {id:"tank", naam:"tank", t:8, svg:'<path d="M40 27H61" stroke="#3E4628" stroke-width="4.5" stroke-linecap="round"/><path d="M21 33C21 25 26 22 33 22C40 22 43 26 43 33Z" fill="#6F7D4A" stroke="#3E4628" stroke-width="2"/><path d="M9 41L13 32H51L55 41Z" fill="#6F7D4A" stroke="#3E4628" stroke-width="2"' + S + '/><rect x="5" y="40" width="54" height="15" rx="7.5" fill="#4A5232" stroke="#2A2E1C" stroke-width="2"/><g fill="#2A2E1C"><circle cx="13" cy="47.5" r="4"/><circle cx="23" cy="47.5" r="4"/><circle cx="33" cy="47.5" r="4"/><circle cx="43" cy="47.5" r="4"/><circle cx="52" cy="47.5" r="4"/></g>'},
+  {id:"bonkaart", naam:"bonkaart", t:8, svg:'<rect x="7" y="9" width="50" height="46" rx="2" fill="#F1E3B5" stroke="#9A8550" stroke-width="2"/><rect x="7" y="9" width="50" height="11" fill="#C9B26E"/><path d="M19.5 20V55M32 20V55M44.5 20V55M7 31.5H57M7 43H57" stroke="#9A8550" stroke-width="1.3" stroke-dasharray="2 2"/><g fill="#C0392B" opacity=".8"><circle cx="13" cy="26" r="2.2"/><circle cx="26" cy="26" r="2.2"/><circle cx="38" cy="26" r="2.2"/><circle cx="51" cy="26" r="2.2"/><circle cx="13" cy="37" r="2.2"/><circle cx="26" cy="37" r="2.2"/><circle cx="38" cy="37" r="2.2"/><circle cx="51" cy="37" r="2.2"/><circle cx="13" cy="49" r="2.2"/><circle cx="26" cy="49" r="2.2"/></g><rect x="44.5" y="43" width="12.5" height="12" fill="#FFFDF8"/><path d="M12 14H30" stroke="#6B5A30" stroke-width="2"/>'},
+  // 10 televisie en computer
+  {id:"televisie", naam:"televisie", t:9, svg:'<path d="M32 17L21 4M32 17L44 4" stroke="#2A2D34" stroke-width="2"/><path d="M14 52L11 59M50 52L53 59" stroke="#5A3518" stroke-width="3" stroke-linecap="round"/><rect x="7" y="16" width="50" height="37" rx="6" fill="#9A6534" stroke="#5A3518" stroke-width="2"/><rect x="12" y="21" width="32" height="27" rx="6" fill="#9FB7BF" stroke="#2A2D34" stroke-width="2"/><path d="M17 27C20 25 24 25 26 26" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><g fill="#E2C78F" stroke="#5A3518"><circle cx="50.5" cy="27" r="3"/><circle cx="50.5" cy="36" r="3"/></g>'},
+  {id:"computer", naam:"computer", t:9, svg:'<rect x="10" y="7" width="44" height="31" rx="3" fill="#E6E2D8" stroke="#6B6A66" stroke-width="2"/><rect x="15" y="11" width="34" height="22" fill="#2D5B8A"/><path d="M18 16H34M18 21H40M18 26H30" stroke="#BFE3F0" stroke-width="2"/><path d="M27 38H37L39 44H25Z" fill="#C9C5BB" stroke="#6B6A66" stroke-width="1.5"/><path d="M8 48H56L60 57H4Z" fill="#E6E2D8" stroke="#6B6A66" stroke-width="2"' + S + '/><path d="M12 51H52M10 54H54" stroke="#9B988F" stroke-width="1.5" stroke-dasharray="3 1.5"/>'},
+  {id:"smartphone", naam:"smartphone", t:9, svg:'<rect x="19" y="3" width="26" height="58" rx="5" fill="#2A2D34" stroke="#111" stroke-width="2"/><rect x="22" y="9" width="20" height="44" rx="2" fill="#5B8DEF"/><g><rect x="25" y="13" width="5" height="5" rx="1.3" fill="#F2B632"/><rect x="34" y="13" width="5" height="5" rx="1.3" fill="#36B37E"/><rect x="25" y="22" width="5" height="5" rx="1.3" fill="#E0475B"/><rect x="34" y="22" width="5" height="5" rx="1.3" fill="#fff"/><rect x="25" y="31" width="5" height="5" rx="1.3" fill="#9B5DE0"/><rect x="34" y="31" width="5" height="5" rx="1.3" fill="#F2B632"/></g><rect x="28" y="56" width="8" height="2" rx="1" fill="#8C8578"/>'},
+  {id:"maanraket", naam:"maanraket", t:9, svg:'<path d="M26 44C26 53 32 61 32 61C32 61 38 53 38 44Z" fill="#F2B632" stroke="#E07A2C" stroke-width="1.5"/><path d="M22 33L12 47H22Z M42 33L52 47H42Z" fill="#D2423A" stroke="#8A2A24" stroke-width="1.5"' + S + '/><path d="M32 3C40 11 42 24 42 45H22C22 24 24 11 32 3Z" fill="#F2F2F2" stroke="#5D6670" stroke-width="2"' + S + '/><path d="M27 10H37C35 6 33 4 32 3C31 4 29 6 27 10Z" fill="#D2423A"/><circle cx="32" cy="23" r="5" fill="#5B8DEF" stroke="#5D6670" stroke-width="2"/><path d="M22 38H42" stroke="#5D6670" stroke-width="1.5"/>'}
+];
+var PER_ID = {};
+VOORWERPEN.forEach(function(v){ PER_ID[v.id] = v; });
+
+// het museumstuk-icoon: een sokkel met een gouden beeldje
+var STUK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20.5H19V23H5Z" fill="#8C8578"/><path d="M7.5 13H16.5V20.5H7.5Z" fill="#E6E0D2" stroke="#8C8578" stroke-width="1.2"/><path d="M6.5 12H17.5V13.6H6.5Z" fill="#8C8578"/><path d="M10 3.5C10 2 14 2 14 3.5L13.4 5C16 5.8 16.4 8 15.6 9.8C15 11.4 9 11.4 8.4 9.8C7.6 8 8 5.8 10.6 5Z" fill="#F2B632" stroke="#B9861A" stroke-width="1.1"/></svg>';
+
+function tekening(id, cls){
+  var v = PER_ID[id];
+  return '<svg viewBox="0 0 64 64" aria-hidden="true"' + (cls ? ' class="' + cls + '"' : "") + ">" + (v ? v.svg : "") + "</svg>";
+}
+
+/* ---------- opslag ---------- */
+var data = {records:{}, niveau:0, zalen:[], aantal:[], stukken:0};
+function laad(){
+  try{ var s = localStorage.getItem(BEWAAR); if (s) data = JSON.parse(s); }catch(e){}
+  if (!data || typeof data !== "object") data = {};
+  if (!data.records || typeof data.records !== "object") data.records = {};
+  if (!Array.isArray(data.zalen)) data.zalen = [];
+  if (!Array.isArray(data.aantal)) data.aantal = [];
+  for (var i=0;i<10;i++){
+    if (!Array.isArray(data.zalen[i])) data.zalen[i] = [];
+    data.zalen[i] = data.zalen[i].filter(function(id){ return PER_ID[id]; });
+    if (typeof data.aantal[i] !== "number") data.aantal[i] = data.zalen[i].length;
+  }
+  if (typeof data.stukken !== "number") data.stukken = data.aantal.reduce(function(a, b){ return a + b; }, 0);
+  if (typeof data.niveau !== "number" || !NIVEAUS[data.niveau]) data.niveau = 0;
+}
+function bewaar(){ try{ localStorage.setItem(BEWAAR, JSON.stringify(data)); }catch(e){} }
+
+function tussen(a, b){ return a + Math.floor(Math.random()*(b-a+1)); }
+function $(id){ return document.getElementById(id); }
+function schud(a){ for (var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function isOpen(t){ var n = NIVEAUS[data.niveau]; return t >= n.van && t <= n.tot; }
+
+/* ---------- de zalen ---------- */
+var zaalKnoppen = [];
+function maakZalen(){
+  var box = $("zalen");
+  TIJDVAKKEN.forEach(function(z, t){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "zaal";
+    b.style.setProperty("--z", z.kleur);
+    b.innerHTML = '<span class="nr">' + (t + 1) + '</span><span class="naam">' + z.naam + "</span>"
+      + '<svg class="icoon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + z.icoon + "</svg>"
+      + '<span class="onder"><span class="jaar">' + z.jaar + '</span><span class="vitrine"></span></span>';
+    b.addEventListener("click", function(){ kies(t); });
+    box.appendChild(b);
+    zaalKnoppen.push(b);
+  });
+}
+function tekenZaal(t, nieuw){
+  var lijst = data.zalen[t], b = zaalKnoppen[t], n = data.aantal[t];
+  // van rechts naar links: het totaal, dan de nieuwste; past het niet, dan valt de oudste links weg
+  var laatste = lijst.slice(-3).reverse(), h = n > 3 ? "<b>" + n + "</b>" : "";
+  laatste.forEach(function(id, i){ h += tekening(id, nieuw && i === 0 ? "nieuw" : ""); });
+  b.querySelector(".vitrine").innerHTML = h;
+  b.setAttribute("aria-label", "zaal " + (t + 1) + ": " + TIJDVAKKEN[t].naam + ", " + TIJDVAKKEN[t].jaar + (n ? ", " + n + " museumstukken" : ""));
+}
+function tekenZalen(){
+  for (var t=0;t<10;t++){
+    var b = zaalKnoppen[t];
+    b.disabled = !isOpen(t);
+    b.classList.remove("mis", "juist", "boven", "flits", "cursor");
+    tekenZaal(t, false);
+  }
+}
+
+/* ---------- een ronde maken ---------- */
+function maakRonde(){
+  var niv = NIVEAUS[data.niveau], lijst = [];
+  var nieuw = VOORWERPEN.filter(function(v){ return v.t >= niv.nv && v.t <= niv.nt; });
+  var rest = VOORWERPEN.filter(function(v){ return v.t >= niv.van && v.t <= niv.tot && (v.t < niv.nv || v.t > niv.nt); });
+  if (niv.van === 0 && niv.tot === 9){
+    // alle zalen: uit elke zaal één voorwerp, en twee extra
+    var per = [];
+    for (var t=0;t<10;t++) per.push(schud(VOORWERPEN.filter(function(v){ return v.t === t; })));
+    per.forEach(function(p){ lijst.push(p.shift()); });
+    var over = schud([].concat.apply([], per));
+    lijst.push(over[0], over[1]);
+  } else {
+    schud(nieuw); schud(rest);
+    // de herhaling eerlijk verdelen over de zalen ernaast
+    var groepen = {};
+    rest.forEach(function(v){ (groepen[v.t] = groepen[v.t] || []).push(v); });
+    var sleutels = schud(Object.keys(groepen)), gemengd = [];
+    for (var r=0; gemengd.length < rest.length; r++) sleutels.forEach(function(k){ if (groepen[k][r]) gemengd.push(groepen[k][r]); });
+    rest = gemengd;
+    var nNieuw = Math.min(nieuw.length, RONDE - Math.min(rest.length, 3));
+    if (nieuw.length < 9) nNieuw = nieuw.length;
+    lijst = nieuw.slice(0, nNieuw).concat(rest.slice(0, RONDE - nNieuw));
+  }
+  // volgorde: de eerste uit het nieuwe deel, en liefst nooit twee keer dezelfde zaal achter elkaar
+  var beste = lijst, besteFout = 99;
+  for (var poging=0; poging<300; poging++){
+    var p = schud(lijst.slice()), fouten = 0;
+    if (p[0].t < niv.nv || p[0].t > niv.nt) fouten += 5;
+    for (var i=1;i<p.length;i++) if (p[i].t === p[i-1].t) fouten++;
+    if (fouten < besteFout){ beste = p; besteFout = fouten; }
+    if (fouten === 0) break;
+  }
+  return beste;
+}
+
+/* ---------- toestand ---------- */
+var vragen = [], nr = 0, vraag = null, bezig = false, fout = false, correctie = false, slot = false;
+var stukken = 0, reeks = 0, balkTimer = null, volgTimer = null, start = 0, uitslagen = [];
+var cursor = -1, gesleept = false;
+
+function startBalk(){
+  var b = $("balk"), v = $("vulling"), tijd = NIVEAUS[data.niveau].tijd;
+  b.classList.remove("weg", "klaar", "verdiend");
+  v.style.transition = "none"; v.style.width = "100%";
+  void v.offsetWidth;
+  v.style.transition = "width " + tijd + "ms linear"; v.style.width = "0%";
+  clearTimeout(balkTimer);
+  balkTimer = setTimeout(function(){ $("balk").classList.add("weg"); }, tijd);
+}
+function stopBalk(){
+  clearTimeout(balkTimer);
+  var v = $("vulling"); v.style.width = getComputedStyle(v).width; v.style.transition = "none";
+}
+function tekenTeller(bump){
+  $("stukken").textContent = stukken;
+  $("reeks").textContent = reeks >= 3 ? "🔥" + reeks : "";
+  if (bump){ var t = $("teller"); t.classList.remove("bump"); void t.offsetWidth; t.classList.add("bump"); }
+}
+
+/* ---------- één vraag ---------- */
+function toonVraag(){
+  vraag = vragen[nr];
+  bezig = true; fout = false; correctie = false; slot = false;
+  start = Date.now();
+  $("lof").textContent = "";
+  $("voortgang").textContent = "vraag " + (nr+1) + " van " + RONDE;
+  zaalKnoppen.forEach(function(b){ b.classList.remove("mis", "juist", "boven", "flits"); });
+  var vw = $("voorwerp");
+  vw.innerHTML = tekening(vraag.id);
+  vw.setAttribute("aria-label", vraag.naam);
+  vw.style.visibility = ""; vw.style.transform = "";
+  vw.classList.remove("sleept", "terug");
+  vw.classList.toggle("wenk", !gesleept && nr < 2);
+  $("wagen").textContent = vraag.naam;
+  var kar = $("kar");
+  kar.hidden = false;
+  kar.classList.remove("in", "uit"); void kar.offsetWidth; kar.classList.add("in");
+  startBalk();
+}
+
+function kies(t){
+  if (!bezig || slot || !isOpen(t)) return false;
+  var b = zaalKnoppen[t];
+  if (t === vraag.t){ goed(t); return true; }
+  b.classList.remove("mis"); void b.offsetWidth; b.classList.add("mis");
+  setTimeout(function(){ b.classList.remove("mis"); }, 600);
+  if (correctie) return false;
+  // fout: de zaal wiebelt, de goede zaal licht groen op en het kind tikt hem aan
+  fout = true; correctie = true; reeks = 0; tekenTeller(false);
+  stopBalk(); $("balk").classList.add("weg");
+  zaalKnoppen[vraag.t].classList.add("juist");
+  return false;
+}
+
+/* ---------- goed: het voorwerp vliegt naar zijn zaal ---------- */
+function goed(t){
+  bezig = false; slot = true; correctie = false;
+  stopBalk();
+  var verdiend = !fout && Date.now() - start <= NIVEAUS[data.niveau].tijd;
+  uitslagen.push({v:vraag, stuk:verdiend});
+  var b = zaalKnoppen[t];
+  b.classList.remove("juist", "mis", "boven");
+  $("voorwerp").classList.remove("wenk");
+  vlieg($("voorwerp"), b.querySelector(".vitrine"), !verdiend, function(){
+    b.classList.remove("flits"); void b.offsetWidth; b.classList.add("flits");
+    if (verdiend){
+      data.zalen[t].push(vraag.id);
+      if (data.zalen[t].length > 12) data.zalen[t] = data.zalen[t].slice(-12);
+      data.aantal[t]++; data.stukken++;
+      bewaar();
+      tekenZaal(t, true);
+    }
+  });
+  if (verdiend){
+    stukken++; reeks++;
+    var bk = $("balk"); bk.classList.remove("verdiend"); void bk.offsetWidth; bk.classList.add("verdiend");
+  } else reeks = 0;
+  tekenTeller(verdiend);
+  $("lof").textContent = verdiend ? ["Goed zo!", "Super!", "Top!", "Knap!"][tussen(0,3)] : "Goed zo!";
+  clearTimeout(volgTimer);
+  volgTimer = setTimeout(function(){
+    var kar = $("kar");
+    kar.classList.remove("in"); void kar.offsetWidth; kar.classList.add("uit");
+    volgTimer = setTimeout(volgende, 380);
+  }, 1100);
+}
+function vlieg(el, doel, vervaag, klaar){
+  var r1 = el.getBoundingClientRect(), r2 = doel.getBoundingClientRect();
+  var c = document.createElement("div");
+  c.className = "vlieger";
+  c.innerHTML = el.innerHTML;
+  c.style.left = r1.left + "px"; c.style.top = r1.top + "px";
+  c.style.width = r1.width + "px"; c.style.height = r1.height + "px";
+  document.body.appendChild(c);
+  el.style.visibility = "hidden";
+  var maat = Math.max(24, r2.height);
+  var x = r2.right - maat - 2, y = r2.bottom - maat;
+  if (!doel.children.length) x = r2.left + (r2.width - maat) / 2;
+  void c.offsetWidth;
+  c.style.left = x + "px"; c.style.top = y + "px";
+  c.style.width = maat + "px"; c.style.height = maat + "px";
+  if (vervaag) c.style.opacity = "0";
+  setTimeout(function(){ if (c.parentNode) c.parentNode.removeChild(c); klaar(); }, 640);
+}
+function volgende(){
+  nr++;
+  if (nr >= RONDE) klaar(); else toonVraag();
+}
+
+/* ---------- slepen ---------- */
+var sleep = null;
+function zaalBij(x, y){
+  for (var t=0;t<10;t++){
+    if (!isOpen(t)) continue;
+    var r = zaalKnoppen[t].getBoundingClientRect();
+    if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return t;
+  }
+  return -1;
+}
+function markeerBoven(t){
+  zaalKnoppen.forEach(function(b, i){ b.classList.toggle("boven", i === t); });
+}
+var vw = $("voorwerp");
+vw.addEventListener("pointerdown", function(e){
+  if (sleep || !bezig || slot || (e.pointerType === "mouse" && e.button !== 0)) return;
+  sleep = {id:e.pointerId, x:e.clientX, y:e.clientY, bewogen:false};
+  vw.classList.remove("terug", "wenk");
+  vw.classList.add("sleept");
+  try{ vw.setPointerCapture(e.pointerId); }catch(err){}
+  e.preventDefault();
+});
+vw.addEventListener("pointermove", function(e){
+  if (!sleep || e.pointerId !== sleep.id) return;
+  var dx = e.clientX - sleep.x, dy = e.clientY - sleep.y;
+  if (Math.abs(dx) + Math.abs(dy) > 8) sleep.bewogen = true;
+  vw.style.transform = "translate(" + dx + "px," + dy + "px) scale(.85)";
+  markeerBoven(sleep.bewogen ? zaalBij(e.clientX, e.clientY) : -1);
+});
+function laatLos(e){
+  if (!sleep || e.pointerId !== sleep.id) return;
+  var s = sleep; sleep = null;
+  markeerBoven(-1);
+  vw.classList.remove("sleept");
+  var t = (e.type === "pointercancel" || !s.bewogen) ? -1 : zaalBij(e.clientX, e.clientY);
+  if (t >= 0){
+    gesleept = true;
+    if (kies(t)) return;   // goed: het vliegt vanaf hier naar de zaal
+  }
+  vw.classList.add("terug");
+  vw.style.transform = "";
+}
+vw.addEventListener("pointerup", laatLos);
+vw.addEventListener("pointercancel", laatLos);
+// Safari: zelf het scrollen tegenhouden tijdens slepen
+vw.addEventListener("touchstart", function(e){ e.preventDefault(); }, {passive:false});
+vw.addEventListener("touchmove", function(e){ e.preventDefault(); }, {passive:false});
+
+/* ---------- ronde ---------- */
+function startRonde(){
+  clearTimeout(volgTimer);
+  vragen = maakRonde(); nr = 0; stukken = 0; reeks = 0; uitslagen = []; cursor = -1;
+  $("uitslag").hidden = true;
+  $("terugblik").hidden = true;
+  $("bord").hidden = true;
+  $("knoppen").hidden = false;
+  tekenZalen();
+  tekenTeller(false);
+  toonVraag();
+}
+function klaar(){
+  bezig = false; vraag = null; slot = true;
+  stopBalk(); $("balk").classList.add("klaar");
+  $("knoppen").hidden = true;
+  $("lof").textContent = "";
+  $("kar").hidden = true;
+  zaalKnoppen.forEach(function(b){ b.classList.remove("cursor"); });
+
+  var sterren = 1;
+  if (stukken >= 9) sterren = 2;
+  if (stukken >= RONDE) sterren = 3;
+  var oud = data.records[data.niveau];
+  data.records[data.niveau] = {
+    sterren: Math.max(oud ? oud.sterren : 0, sterren),
+    stukken: Math.max(oud ? oud.stukken : 0, stukken)
+  };
+  bewaar();
+  tekenRecords();
+
+  // in de hal: een bord met drie sterren
+  var bord = $("bord"), h = "";
+  for (var s=0;s<3;s++) h += '<span class="' + (s < sterren ? "" : "uit") + '" style="animation-delay:' + (0.2 + s * 0.2) + 's">★</span>';
+  bord.innerHTML = h; bord.hidden = false;
+  bord.setAttribute("aria-label", sterren + " sterren");
+
+  // terugblik: elk voorwerp van deze ronde met het nummer van zijn zaal
+  var tb = $("terugblik");
+  tb.innerHTML = uitslagen.map(function(u, i){
+    return '<div' + (u.stuk ? "" : ' class="zonder"') + ' style="animation-delay:' + (i * 0.05).toFixed(2) + 's">'
+      + tekening(u.v.id) + u.v.naam + '<span class="zn" style="background:' + TIJDVAKKEN[u.v.t].kleur + '">' + (u.v.t + 1) + "</span></div>";
+  }).join("");
+  tb.hidden = false;
+
+  var st = "";
+  for (var k=1;k<=3;k++) st += k <= sterren ? "★" : "<i>★</i>";
+  var t = '<h3>Klaar! <span class="sterren">' + st + "</span></h3>";
+  t += "<p><b>" + stukken + "</b> nieuwe museumstukken op een sokkel.</p>";
+  if (sterren === 1) t += "<p>Twee sterren haal je met 9 museumstukken, drie sterren met alle " + RONDE + ".</p>";
+  else if (sterren === 2) t += "<p>Twee sterren! Zet alle " + RONDE + " voorwerpen in één keer goed voor drie sterren.</p>";
+  else t += "<p>Alles goed, drie sterren. Wat een mooi museum!</p>";
+  t += '<button class="hoofd" id="nogeens">Nog een keer</button>';
+  if (sterren >= 2 && NIVEAUS[data.niveau+1]) t += '<button id="verder">Verder: ' + NIVEAUS[data.niveau+1].titel + " →</button>";
+  var u = $("uitslag"); u.innerHTML = t; u.hidden = false;
+  $("nogeens").onclick = startRonde;
+  if ($("verder")) $("verder").onclick = function(){ data.niveau++; bewaar(); tekenNiveaus(); startRonde(); };
+}
+
+function tekenNiveaus(){
+  var box = $("niveaus"); box.innerHTML = "";
+  NIVEAUS.forEach(function(n, i){
+    var b = document.createElement("button");
+    b.textContent = n.titel;
+    if (i === data.niveau) b.className = "aan";
+    b.onclick = function(){ data.niveau = i; bewaar(); tekenNiveaus(); startRonde(); };
+    box.appendChild(b);
+  });
+}
+function tekenRecords(){
+  $("records").innerHTML = NIVEAUS.map(function(n, i){
+    var r = data.records[i], st = "";
+    for (var k=1;k<=3;k++) st += (r && r.sterren >= k) ? "★" : "<i>★</i>";
+    return '<div class="record"><b>' + n.titel + '</b><span class="sterren">' + st + "</span><br>"
+      + (r ? "beste: " + r.stukken + " " + STUK : "nog niet gespeeld") + "</div>";
+  }).join("");
+}
+
+/* ---------- echt toetsenbord ---------- */
+function kolommen(){
+  var g = getComputedStyle($("zalen")).gridTemplateColumns;
+  return g ? g.split(" ").length : 2;
+}
+function tekenCursor(){
+  zaalKnoppen.forEach(function(b, i){ b.classList.toggle("cursor", i === cursor); });
+}
+document.addEventListener("keydown", function(e){
+  if (!bezig || e.ctrlKey || e.metaKey || e.altKey) return;
+  var k = e.key;
+  if (/^[0-9]$/.test(k)){
+    e.preventDefault();
+    var t = k === "0" ? 9 : +k - 1;
+    if (isOpen(t)) kies(t);
+    return;
+  }
+  var n = NIVEAUS[data.niveau], stap = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-kolommen(), ArrowDown:kolommen()}[k];
+  if (stap){
+    e.preventDefault();
+    if (cursor < n.van || cursor > n.tot) cursor = n.van;
+    else cursor = Math.max(n.van, Math.min(n.tot, cursor + stap));
+    tekenCursor();
+    return;
+  }
+  if ((k === "Enter" || k === " ") && !(e.target && e.target.tagName === "BUTTON")){
+    e.preventDefault();
+    if (cursor < n.van || cursor > n.tot){ cursor = n.van; tekenCursor(); return; }
+    kies(cursor);
+  }
+});
+
+/* ---------- start ---------- */
+laad();
+maakZalen();
+$("balkstuk").innerHTML = STUK;
+$("tellerstuk").innerHTML = STUK;
+tekenNiveaus();
+tekenRecords();
+$("opnieuw").onclick = startRonde;
+startRonde();
+})();
+</script>
+</html>

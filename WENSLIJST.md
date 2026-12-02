@@ -85,7 +85,8 @@ Spelideeën voor Ik oefen. De skill `spelideeen` vult aan, de dagelijkse workflo
 - Beloning: een **kristal** (prisma met eigen kleur en glinstering) dat aan de kroonluchter van het paleis hangt, blijvend; nieuwste 24 + totaal.
 - Bronnen: https://www.slo.nl/publish/pages/2780/fundamentele-doelen-rekenen-wiskunde.pdf · https://www.fi.uu.nl/rekenweb/
 
-## [ ] tijdvakken — Het Museum (groep 7–8, geschiedenis)
+## [x] tijdvakken — Het Museum (groep 7–8, geschiedenis)
+- Gebouwd: https://dev.ik-oefen.nl/tijdvakken/
 - Leerdoel: de tien tijdvakken van de geschiedenis (jagers en boeren, Grieken en Romeinen, monniken en ridders, steden en staten, ontdekkers en hervormers, regenten en vorsten, pruiken en revoluties, burgers en stoommachines, wereldoorlogen, televisie en computer) en het plaatsen van voorwerpen daarin.
 - Spel: Een gang met tien zalen op een tijdlijn (elk met een eigen kleur en tekeningetje). Een voorwerp (eigen SVG: bijv. mammoetbeen, ridderhelm, stoomtrein, radio) rolt op een karretje de gang in; het kind sleept het naar de goede zaal of tikt de zaal aan; bij loslaten telt het meteen. Fout: de goede zaal licht groen op en het kind tikt hem aan.
 - Niveaus: Oud (tijdvak 1–3) → Middeleeuwen en ontdekkingen (4–5) → Gouden eeuw en later (6–8) → Moderne tijd (9–10) → Alle zalen (ook: welk voorwerp is ouder?).

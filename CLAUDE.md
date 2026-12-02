@@ -23,6 +23,7 @@ Kleine oefenspelletjes voor kinderen (basisschoolleeftijd), live op https://ik-o
 | `verdubbelen/` | De Vlinderkas — verdubbelen, halveren en even/oneven tot 20, en met tientallen tot 100 |
 | `schatkaart/` | De Schatkaart — plaatsbepalen: vakjes (D5), windrichtingen, tussenrichtingen, route, terugzoeken |
 | `grafieken/` | Het Weerstation — grafieken en tabellen: staafjes, lijn, aanvullen, verschil, gemiddelde |
+| `tijdvakken/` | Het Museum — de tien tijdvakken van de geschiedenis: voorwerpen naar de goede zaal brengen |
 | `fonts/` | Zelf gehoste Fredoka (`fredoka.css` + woff2 + `OFL-fredoka.txt`) |
 | `robots.txt`, `sitemap.xml` | Vindbaarheid (dev staat op een eigen domein met noindex) |
 | `WENSLIJST.md` | Spelideeën (alleen op de dev-branch), bijgehouden door de pijplijn |
@@ -188,6 +189,16 @@ Kleine oefenspelletjes voor kinderen (basisschoolleeftijd), live op https://ik-o
 - Fout bij slepen: de grafiek wiebelt, een groene stippelstaaf (of ring) toont de goede hoogte en het kind sleept erheen. Fout bij typen: de getallen komen boven de staven, dan bij Verschil twee groene strepen met een pijl en het verschil, bij Gemiddelde worden de staven even hoog (de hoge geven aan de lage) met een groene streep; de som ("24 − 16 = 8", "(7 + 4 + 7) : 3 = 6") staat groen onder de vraag en het kind typt het over. Goed bij typen laat hetzelfde zien.
 - Beloning: een **weersymbool** (zon, regenwolk, regenboog, sneeuwvlok, zon met wolk; eigen SVG) op de weerkaart (nieuwste 28 + totaal), op tijd (8/10/10/12/15 s) en in één keer goed. ★★ 9, ★★★ 12. Einde ronde: een bord met sterren op het grafiekpapier en elke vraag als kaartje.
 - Layout: het station is `clamp(280px, (100svh - 420px) * 440/360, 600px)` breed (met toetsenbord `100svh - 610px`); bij `(max-height:900px) and (min-width:700px)` station links en vraag, balk en toetsen rechts.
+
+## Het Museum (tijdvakken)
+
+- Bovenaan de hal, waar een karretje een voorwerp binnenrijdt (eigen SVG, viewBox `0 0 64 64`, de naam op het karretje); daaronder de gang met tien zalen als knoppen (`TIJDVAKKEN`: nummer, naam, jaartallen, kleur en een vaag icoontje dat nooit een van de voorwerpen is). Op een telefoon 2 × 5, vanaf 900px breed (of vanaf 680px bij een lage hoogte) 5 × 2.
+- 40 voorwerpen (`VOORWERPEN`), 4 per tijdvak, gekozen zodat ze maar bij één tijdvak passen (vier helmen en vier schepen, die het kind uit elkaar moet houden). Geen uitleg; alleen naam, nummer en jaartallen.
+- Sleep het voorwerp naar een zaal of tik de zaal aan; bij loslaten telt het meteen (loslaten buiten een zaal telt niet). Toetsen: 1–9 en 0 (zaal 10), of pijltjes + Enter.
+- Niveaus: Zaal 1–3 → Zaal 3–6 (vooral 4–5) → Zaal 5–8 (vooral 6–8) → Zaal 7–10 (vooral 9–10) → Alle zalen (uit elke zaal één, plus twee). Alleen de zalen van het niveau zijn open, de rest is vaag; de herhaling komt eerlijk uit de zalen ernaast en de eerste vraag komt uit het nieuwe deel. Nooit twee keer dezelfde zaal achter elkaar. "Welk voorwerp is ouder?" uit het idee is weggelaten: een tweede soort handeling door elkaar verwart.
+- Fout: de zaal wiebelt rood, de goede zaal licht groen op en het kind tikt hem aan (andere zalen wiebelen alleen). Goed: het voorwerp vliegt naar zijn zaal.
+- Beloning: een **museumstuk** op de sokkel in de zaal van zijn tijdvak (de nieuwste 3 + het totaal van die zaal, blijvend), op tijd (10 s, Alle zalen 12 s) en in één keer goed. ★★ 9, ★★★ 12. Einde ronde: een bord met sterren in de hal en elk voorwerp als kaartje met het nummer van zijn zaal.
+- Layout: alles onder elkaar; de hal en de zalen groeien op hoge schermen mee via `--extra = clamp(0px, 100svh - 880px, 240px)`.
 
 ## Lessen uit de spellen (ontwerp)
 
