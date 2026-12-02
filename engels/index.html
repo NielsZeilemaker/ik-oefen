@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Het Vliegveld — Engelse woorden oefenen</title>
+<meta name="description" content="Oefen Engelse woorden op Het Vliegveld: kleuren, getallen, dieren, eten, school, kleding, lichaam en familie. Pak de koffer met het goede plaatje of typ het woord, en verzamel stempels in je paspoort. Gratis, zonder cookies, tracking of reclame.">
+<link rel="canonical" href="https://ik-oefen.nl/engels/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Ik oefen">
+<meta property="og:title" content="Het Vliegveld — Engelse woorden oefenen">
+<meta property="og:description" content="Oefen Engelse woorden op Het Vliegveld: kleuren, getallen, dieren, eten, school, kleding, lichaam en familie. Pak de koffer met het goede plaatje of typ het woord, en verzamel stempels in je paspoort. Gratis, zonder cookies, tracking of reclame.">
+<meta property="og:url" content="https://ik-oefen.nl/engels/">
+<link rel="stylesheet" href="../fonts/fredoka.css">
+<style>
+  :root{
+    --lucht:#E6EEF6;
+    --kaart:#FDFEFF;
+    --kaart2:#E4ECF4;
+    --tekst:#1E2A3A;
+    --zacht:rgba(30,42,58,.62);
+    --lijn:rgba(30,42,58,.15);
+    --nacht:#22334F;
+    --bordgeel:#FFC629;
+    --band:#3D4653;
+    --goed:#2F9E5B;
+    --rood:#D2423A;
+    --geel:#F2B632;
+    /* hoge schermen: koffers, bord en toetsen groeien mee */
+    --extra:clamp(0px, 100svh - 880px, 240px);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:linear-gradient(#D7E3EF, var(--lucht) 30%, #EEF1F4);
+    background-attachment:fixed;
+    color:var(--tekst);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:16px;line-height:1.5;padding:20px 16px 48px;min-height:100vh;
+  }
+  .wrap{max-width:960px;margin:0 auto}
+  header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+  .kop{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:start}
+  .kop .terug{margin-top:calc(clamp(28px,6vw,40px) * .75 - 20px)}   /* midden op de regel van de titel */
+  @media (max-height:901px) and (min-width:600px){
+    .koptekst{display:flex;flex-wrap:wrap;align-items:center;column-gap:18px}
+    .koptekst .ondertitel{flex:1 1 260px;max-width:440px;margin:0}
+  }
+  .terug{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--tekst);border:1px solid var(--lijn);background:var(--kaart);text-decoration:none;transition:background .15s,border-color .15s}
+  .terug:hover{background:var(--kaart2);border-color:var(--tekst)}
+  h1{font-family:Fredoka,ui-rounded,system-ui,sans-serif;font-weight:600;font-size:clamp(28px,6vw,40px);margin:0}
+  .ondertitel{margin:2px 0 0;font-size:14px;color:var(--zacht)}
+
+  .kaart{background:var(--kaart);border:1px solid var(--lijn);border-radius:16px;padding:16px 16px 18px;box-shadow:0 2px 0 rgba(30,42,58,.06)}
+  /* één rij: niveauknoppen links, stempels en voortgang rechts */
+  .leskop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px;margin-bottom:8px}
+  .leskop .rechts{display:flex;align-items:center;gap:14px;margin-left:auto;font-size:13px;color:var(--zacht);white-space:nowrap}
+  .teller{display:inline-flex;align-items:center;gap:4px;font-family:Fredoka,ui-rounded,sans-serif;font-size:18px;font-weight:600;color:var(--tekst)}
+  .teller svg{width:22px;height:22px}
+  .teller.bump{animation:pop .45s}
+  .teller .reeks{font-size:15px;color:#D9581E;margin-left:4px}
+  .niveaus{display:contents}
+  .niveaus button{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--lijn);background:var(--kaart2);color:var(--tekst);border-radius:20px;padding:4px 12px}
+  .niveaus button.aan{background:var(--tekst);color:#fff;border-color:var(--tekst)}
+
+  /* het paspoort: twee bladzijden met de nieuwste 20 stempels */
+  .paspoort{--st:28px;position:relative;display:flex;gap:4px;max-width:calc(440px + var(--extra) * .4);margin:0 auto 8px;padding:5px;border-radius:10px;
+    background:linear-gradient(135deg,#2B4266,var(--nacht));box-shadow:0 3px 0 rgba(0,0,0,.12)}
+  @media (min-width:600px){ .paspoort{--st:calc(34px + var(--extra) * .05)} }
+  .blad{flex:1;display:grid;grid-template-columns:repeat(5,var(--st));grid-auto-rows:var(--st);grid-template-rows:var(--st) var(--st);justify-content:space-around;align-content:center;gap:2px;
+    padding:4px;border-radius:6px;background:
+      repeating-linear-gradient(0deg, transparent 0 9px, rgba(34,51,79,.045) 9px 10px),
+      linear-gradient(#FCF8EC,#F4EDDA)}
+  .blad:first-child{border-radius:6px 2px 2px 6px;box-shadow:inset -6px 0 8px -6px rgba(0,0,0,.25)}
+  .blad:last-child{border-radius:2px 6px 6px 2px;box-shadow:inset 6px 0 8px -6px rgba(0,0,0,.25)}
+  .blad svg{width:var(--st);height:var(--st);display:block}
+  .blad svg.nieuw{animation:stempel .55s cubic-bezier(.3,1.4,.5,1) both}
+  .paspoort .totaal{position:absolute;right:-4px;bottom:-8px;min-width:24px;padding:0 6px;border-radius:12px;background:var(--bordgeel);color:var(--nacht);
+    font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;font-size:13px;line-height:20px;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+  .paspoort .totaal:empty{display:none}
+
+  /* de bagagehal: het bord hangt boven de band, de koffers rollen erover */
+  .speelveld{display:block}
+  .hal{position:relative;overflow:hidden;padding:0 8px 10px;border-radius:12px;
+    --kb:calc(clamp(84px, 24vw, 128px) + var(--extra) * .2);
+    background:
+      linear-gradient(transparent 62%, #C9D2DC 62%, #B9C3CE),
+      repeating-linear-gradient(90deg, transparent 0 58px, rgba(34,51,79,.06) 58px 62px),
+      linear-gradient(#F4F7FA, #E3EAF1 62%);
+    box-shadow:inset 0 0 0 1px var(--lijn)}
+  .bord{position:relative;display:flex;align-items:center;justify-content:center;width:fit-content;min-width:min(260px, 100%);max-width:100%;
+    min-height:calc(58px + var(--extra) * .1);margin:30px auto 10px;padding:4px 18px;border-radius:10px;
+    background:var(--nacht);border:3px solid #405675;box-shadow:0 4px 0 rgba(0,0,0,.15);
+    font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;font-size:calc(32px + var(--extra) * .06);line-height:1.15;color:#fff;letter-spacing:.5px}
+  .bord::before,.bord::after{content:"";position:absolute;top:-33px;width:3px;height:30px;background:#8A97A8}
+  .bord::before{left:24%} .bord::after{right:24%}
+  .bord.mis{animation:wiebel .25s 2}
+  .bord .ster{font-size:1.25em;color:var(--bordgeel);margin:0 3px;animation:popin .5s ease-out both}
+  .bord .ster.uit{color:#4A5D7C}
+  /* vakjes voor het typen */
+  .vakjes{display:flex;gap:5px}
+  .vakje{position:relative;display:grid;place-items:center;width:.82em;height:1.2em;border-bottom:3px solid rgba(255,255,255,.55)}
+  .vakje.nu{border-bottom-color:var(--bordgeel)}
+  .vakje .spook{position:absolute;inset:0;display:grid;place-items:center;color:#7FD39C;opacity:.75}
+  .vakje b{position:relative;font-weight:600}
+  .vakjes.goed b{color:#8FE3A8}
+  .vakjes.kort{animation:schud .3s}
+
+  .lof{position:absolute;right:12px;top:1px;margin:0;line-height:1.5;font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;font-size:18px;color:var(--goed);min-height:1.5em}
+
+  .koffers{display:flex;justify-content:center;align-items:flex-end;gap:10px;min-height:calc(var(--kb) * .86 + 16px);padding-top:16px;position:relative;z-index:2}
+  .koffers[hidden]{display:none}
+  .koffers.in{animation:rolin .7s cubic-bezier(.2,.8,.3,1) both}
+  .koffers.uit{animation:roluit .45s ease-in both}
+  .koffer{--kk:#7C8CA3;--kd:#5A6A82;position:relative;width:var(--kb);height:calc(var(--kb) * .86);padding:0;border:0;border-radius:12px;cursor:pointer;
+    background:
+      linear-gradient(90deg, transparent 17%, rgba(0,0,0,.14) 17% 23%, transparent 23% 77%, rgba(0,0,0,.14) 77% 83%, transparent 83%),
+      linear-gradient(var(--kk), var(--kd));
+    box-shadow:inset 0 -4px 0 rgba(0,0,0,.15), 0 3px 0 rgba(0,0,0,.2);
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .25s cubic-bezier(.3,1.4,.5,1),opacity .25s,box-shadow .2s;font:inherit;color:var(--tekst)}
+  .koffer::before{content:"";position:absolute;left:32%;right:32%;top:-13px;height:15px;border:4px solid var(--kd);border-bottom:0;border-radius:9px 9px 0 0}
+  .koffer .vak{position:absolute;left:12%;right:12%;top:11%;bottom:13%;display:grid;place-items:center;border-radius:8px;background:#FFFEFA;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);overflow:hidden}
+  .koffer .vak .emo{font-size:calc(var(--kb) * .44);line-height:1}
+  .koffer .vak .cijfer{font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;font-size:calc(var(--kb) * .5);line-height:1;color:var(--nacht)}
+  .koffer .vak svg{width:92%;height:92%}
+  .koffer:active:not(:disabled){transform:translateY(2px)}
+  .koffer:disabled{cursor:default}
+  .koffer.mis{animation:wiebel .25s 2;opacity:.4}
+  .koffer.weg{opacity:.4}
+  .koffer.juist{box-shadow:0 0 0 4px var(--goed), 0 3px 0 rgba(0,0,0,.2);animation:knipgroen 1.1s ease-in-out infinite}
+  .koffer.gepakt{transform:translateY(-12px) scale(1.06);box-shadow:0 0 0 4px var(--goed), 0 10px 8px rgba(0,0,0,.2);opacity:1}
+  .koffer.cursor{outline:3px dashed #5B8DEF;outline-offset:4px}
+  .koffers.een .koffer{--kb:calc(clamp(110px, 32vw, 150px) + var(--extra) * .2);cursor:default}
+  .band{position:relative;height:18px;margin:0 -8px;border-radius:4px;
+    background:repeating-linear-gradient(90deg, var(--band) 0 16px, #333B46 16px 18px);background-size:36px 100%;
+    box-shadow:inset 0 3px 0 rgba(255,255,255,.12), 0 -1px 0 #252B33}
+  .band.rolt{animation:bandloop .35s linear infinite}
+
+  /* tijdbalk: op tijd en in één keer goed = een stempel */
+  #balk{display:flex;align-items:center;gap:10px;width:100%;max-width:340px;margin:8px auto 4px;height:28px}
+  #balk svg{width:26px;height:26px;flex:none;transition:filter .3s,opacity .3s}
+  #balk .spoor{flex:1;height:12px;border-radius:6px;background:var(--kaart2);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}
+  #balk .spoor i{display:block;height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,#2B4266,#FFC629)}
+  #balk.weg svg{filter:grayscale(1);opacity:.4}
+  #balk.klaar{display:none}
+  #balk.verdiend svg{animation:pop .5s}
+
+  /* schermtoetsenbord voor het typen: 20 kolommen, een letter is 2 breed */
+  #toetsen{--toets:calc(clamp(40px, (100svh - 560px) * .25, 52px) + var(--extra) * .03);display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px 4px;max-width:560px;margin:8px auto 0;padding:2px}
+  #toetsen[hidden]{display:none}
+  #toetsen button{grid-column:span 2;height:var(--toets);padding:0;border:0;border-radius:8px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+    font-family:Fredoka,ui-rounded,sans-serif;font-weight:500;font-size:calc(var(--toets) * .44);color:var(--tekst);background:#F3F6FA;box-shadow:0 3px 0 #C2CCD8}
+  #toetsen button:active{transform:translateY(2px);box-shadow:0 1px 0 #C2CCD8}
+  #toetsen .eerste2{grid-column:2 / span 2}
+  #toetsen .breed{grid-column:span 3;font-size:calc(var(--toets) * .38)}
+  #toetsen .ok{background:var(--nacht);color:#fff;box-shadow:0 3px 0 #10192A}
+
+  /* lage, brede schermen bij het typen: de hal links, de toetsen rechts */
+  @media (max-height:900px) and (min-width:700px){
+    .speelveld.typen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;align-items:center}
+    .speelveld.typen #toetsen{margin:0}
+  }
+
+  /* einde ronde: elk woord als kaartje */
+  #terugblik{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:8px 0 10px}
+  #terugblik[hidden]{display:none}
+  @media (min-width:600px){ #terugblik{grid-template-columns:repeat(3,1fr)} }
+  @media (min-width:800px){ #terugblik{grid-template-columns:repeat(4,1fr)} }
+  #terugblik div{display:flex;align-items:center;gap:6px;font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;
+    background:var(--kaart2);border:1px solid var(--lijn);border-radius:8px;padding:2px 6px;min-height:34px;animation:erin .3s ease-out both}
+  #terugblik div.zonder{opacity:.6}
+  #terugblik .pl{display:grid;place-items:center;width:28px;height:28px;flex:none;font-size:22px;line-height:1}
+  #terugblik .pl svg{width:28px;height:28px}
+  #terugblik .pl .cijfer{font-size:20px;color:var(--nacht)}
+  #terugblik .st{margin-left:auto;width:24px;height:24px;flex:none}
+
+  @media (prefers-reduced-motion:reduce){
+    .koffers.in,.koffers.uit,.band.rolt,.koffer.mis,.koffer.juist,.bord.mis,.vakjes.kort,.bord .ster,.blad svg.nieuw,#terugblik div,#balk.verdiend svg,.teller.bump{animation:none}
+  }
+  @keyframes rolin{0%{transform:translateX(calc(-100% - 60px))}100%{transform:none}}
+  @keyframes roluit{0%{transform:none}100%{transform:translateX(calc(100% + 60px))}}
+  @keyframes bandloop{0%{background-position:0 0}100%{background-position:36px 0}}
+  @keyframes wiebel{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  @keyframes schud{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+  @keyframes knipgroen{50%{box-shadow:0 0 0 8px rgba(47,158,91,.45), 0 3px 0 rgba(0,0,0,.2)}}
+  @keyframes stempel{0%{transform:scale(2.4);opacity:0}60%{transform:scale(.9);opacity:1}100%{transform:none;opacity:1}}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.4) rotate(-10deg)}100%{transform:scale(1)}}
+  @keyframes popin{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.15)}100%{transform:none;opacity:1}}
+  @keyframes erin{0%{transform:translateY(16px);opacity:0}100%{transform:none;opacity:1}}
+
+  .knoppen[hidden]{display:none}
+  .knoppen{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+  .knoppen button{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--tekst);background:var(--tekst);color:#fff;border-radius:8px;padding:7px 14px}
+  :focus-visible{outline:3px solid #5B8DEF;outline-offset:2px}
+
+  #uitslag{margin-top:16px;border-top:1px solid var(--lijn);padding-top:14px}
+  #uitslag h3{font-family:Fredoka,ui-rounded,sans-serif;font-weight:500;font-size:20px;margin:0 0 8px}
+  #uitslag p{margin:0 0 10px;font-size:15px}
+  #uitslag .sterren{color:var(--geel);font-size:26px;letter-spacing:3px}
+  #uitslag .sterren i{font-style:normal;color:var(--lijn)}
+  #uitslag button{font:inherit;font-size:15px;cursor:pointer;border-radius:8px;padding:7px 14px;margin:4px 8px 0 0;border:1px solid var(--tekst);background:var(--kaart);color:var(--tekst)}
+  #uitslag button.hoofd{background:var(--tekst);color:#fff}
+
+  h2.recordkop{font-family:Fredoka,ui-rounded,sans-serif;font-weight:500;font-size:20px;margin:30px 0 8px}
+  #records{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .record{background:var(--kaart);border:1px solid var(--lijn);border-radius:12px;padding:10px 12px;font-size:14px}
+  .record b{display:block;font-family:Fredoka,ui-rounded,sans-serif;font-size:17px;font-weight:600}
+  .record .sterren{color:var(--geel);font-size:18px;letter-spacing:2px}
+  .record .sterren i{font-style:normal;color:var(--lijn)}
+  .record svg{width:18px;height:18px;vertical-align:-4px}
+
+  footer{margin-top:28px;font-size:13px;color:var(--zacht)}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="kop">
+      <a class="terug" href="../" aria-label="Terug naar Ik oefen" title="Terug naar Ik oefen"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="koptekst">
+        <h1>Het Vliegveld</h1>
+        <p class="ondertitel">Pak de koffer die bij het Engelse woord hoort, of typ het woord.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="kaart">
+    <div class="leskop">
+      <div class="niveaus" id="niveaus"></div>
+      <div class="rechts">
+        <span class="teller" id="teller" title="stempels deze ronde"><span id="tellerstempel"></span><b id="stempels">0</b><span class="reeks" id="reeks"></span></span>
+        <span id="voortgang">vraag 1 van 12</span>
+      </div>
+    </div>
+
+    <div class="paspoort" id="paspoort" aria-label="jouw paspoort">
+      <div class="blad" id="blad1"></div><div class="blad" id="blad2"></div>
+      <span class="totaal" id="totaal" title="alle stempels"></span>
+    </div>
+
+    <div class="speelveld" id="speelveld">
+      <div>
+        <div class="hal" id="hal">
+          <div class="bord" id="bord" aria-live="polite"></div>
+          <p class="lof" id="lof" aria-live="polite"></p>
+          <div class="koffers" id="koffers"></div>
+          <div class="band" id="band"></div>
+        </div>
+        <div id="balk"><span id="balkstempel"></span><div class="spoor" title="Op tijd en in één keer goed = een stempel"><i id="vulling"></i></div></div>
+      </div>
+      <div id="toetsen" hidden></div>
+    </div>
+    <div id="terugblik" hidden></div>
+
+    <div class="knoppen" id="knoppen"><button id="opnieuw">Begin opnieuw</button></div>
+    <div id="uitslag" hidden></div>
+  </div>
+
+  <h2 class="recordkop">Jouw records</h2>
+  <div id="records"></div>
+
+  <footer>Voortgang wordt op dit apparaat bewaard. Op het bord staat een Engels woord: tik de koffer met het goede plaatje. Met het toetsenbord kan het ook: 1, 2 of 3, of de pijltjes en Enter. Bij Typen zie je alleen het plaatje en typ je het Engelse woord, met Enter of OK. Op tijd en in één keer goed? Dan krijg je een stempel in je paspoort.</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+var BEWAAR = "vliegveld-v1";
+var RONDE = 12;
+
+/* ---------- de woorden ----------
+   Per soort: "woord plaatje". Een * na het woord: niet bij Typen (het plaatje kan ook iets anders heten). */
+var SOORTEN = {
+  kleuren: {kleur:"#D64550", lijst:["red #E03A3A","blue #2F6FD6","green #2FA84F","yellow #F7D02C","orange #F28C28","purple #8A4FC8","pink #F49AC1","brown #8B5A2B","black #222428","white #FFFFFF"]},
+  getallen:{kleur:"#1F8A9E", lijst:["one 1","two 2","three 3","four 4","five 5","six 6","seven 7","eight 8","nine 9","ten 10","eleven 11","twelve 12"]},
+  dieren:  {kleur:"#2E8B57", lijst:["dog 🐕","cat 🐈","horse 🐎","cow 🐄","pig 🐖","sheep 🐑","duck 🦆","mouse 🐁","rabbit 🐇","fish 🐟","frog 🐸","bear 🐻","lion 🦁","elephant 🐘","monkey 🐒","snake 🐍","giraffe 🦒","owl 🦉","bee 🐝","tiger 🐅","spider 🕷️","chicken* 🐔","bird* 🐦","turtle* 🐢"]},
+  eten:    {kleur:"#E07B24", lijst:["apple 🍎","banana 🍌","bread 🍞","cheese 🧀","egg 🥚","milk 🥛","carrot 🥕","pear 🍐","pizza 🍕","tomato 🍅","potato 🥔","lemon 🍋","sandwich 🥪","mushroom 🍄","cake* 🎂","strawberry* 🍓","grapes* 🍇","cherry* 🍒","cookie* 🍪","corn* 🌽"]},
+  school:  {kleur:"#3557A8", lijst:["book 📕","pencil ✏️","scissors ✂️","ruler 📏","clock 🕒","chair 🪑","door 🚪","window 🪟","bus 🚌","bell 🔔","pen* 🖊️","bag* 🎒","computer* 💻","teacher* 🧑‍🏫","crayon* 🖍️"]},
+  kleding: {kleur:"#8E44AD", lijst:["shirt 👕","dress 👗","shoe 👞","socks 🧦","hat 🎩","cap 🧢","coat 🧥","scarf 🧣","gloves 🧤","jeans 👖","boot 👢","shorts 🩳","glasses* 👓"]},
+  lichaam: {kleur:"#C2357A", lijst:["eye 👁️","ear 👂","nose 👃","mouth 👄","hand ✋","foot 🦶","leg 🦵","arm 💪","tooth 🦷","tongue 👅","finger* 👆","face* 🙂"]},
+  familie: {kleur:"#B7791F", lijst:["mother @mother","father @father","sister @sister","brother @brother","grandma @grandma","grandpa @grandpa","baby @baby","family* @family"]}
+};
+var SOORTNAMEN = ["kleuren","getallen","dieren","eten","school","kleding","lichaam","familie"];
+var NIVEAUS = [
+  {titel:"Kleuren", soorten:["kleuren","getallen"], tijd:8000},
+  {titel:"Dieren", soorten:["dieren","eten"], tijd:8000},
+  {titel:"School", soorten:["school","kleding"], tijd:8000},
+  {titel:"Familie", soorten:["lichaam","familie"], tijd:10000},
+  {titel:"Typen", soorten:null}
+];
+var KOFFERKLEUREN = [["#7C8CA3","#5A6A82"],["#C79B6D","#A27849"],["#8FA88A","#6C8667"],["#B98AA0","#94687E"],["#7FA6B8","#5D8396"],["#B5A37A","#918055"]];
+
+var WOORDEN = [];
+SOORTNAMEN.forEach(function(s){
+  SOORTEN[s].lijst.forEach(function(r){
+    var i = r.indexOf(" "), w = r.slice(0, i), p = r.slice(i+1), typ = true;
+    if (w.charAt(w.length-1) === "*"){ w = w.slice(0, -1); typ = false; }
+    WOORDEN.push({w:w, p:p, s:s, typ:typ && w.length <= 8});
+  });
+});
+
+var data = {records:{}, niveau:0, paspoort:[], totaal:0};
+function laad(){
+  try{ var s = localStorage.getItem(BEWAAR); if (s) data = JSON.parse(s); }catch(e){}
+  if (!data || typeof data !== "object") data = {};
+  if (!data.records || typeof data.records !== "object") data.records = {};
+  if (!Array.isArray(data.paspoort)) data.paspoort = [];
+  if (typeof data.totaal !== "number") data.totaal = data.paspoort.length;
+  if (typeof data.niveau !== "number" || !NIVEAUS[data.niveau]) data.niveau = 0;
+}
+function bewaar(){ try{ localStorage.setItem(BEWAAR, JSON.stringify(data)); }catch(e){} }
+
+function tussen(a, b){ return a + Math.floor(Math.random()*(b-a+1)); }
+function schud(a){ for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function $(id){ return document.getElementById(id); }
+
+/* ---------- plaatjes ---------- */
+// een verfvlek in een kleur (eigen tekening)
+function verfvlek(c){
+  var rondjes = [[32,33,18],[47,20,5.5],[52,38,4.5],[44,52,6],[20,50,5],[14,30,6],[22,15,4.5],[34,12,3],[56,26,2.5],[10,44,2.5],[30,56,3]];
+  var rand = "", vul = "";
+  rondjes.forEach(function(r){
+    rand += '<circle cx="' + r[0] + '" cy="' + r[1] + '" r="' + (r[2] + 1.6) + '"/>';
+    vul += '<circle cx="' + r[0] + '" cy="' + r[1] + '" r="' + r[2] + '"/>';
+  });
+  return '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="rgba(30,42,58,.28)">' + rand + '</g><g fill="' + c + '">' + vul + "</g>"
+    + '<ellipse cx="25" cy="25" rx="5" ry="3" fill="rgba(255,255,255,.35)" transform="rotate(-35 25 25)"/></svg>';
+}
+// een familiefoto: opa, oma, vader en moeder achter, broer, zus en baby voor; één persoon in kleur
+var FAMILIE = [
+  {id:"grandpa", x:8.5, hy:16, r:5,   b:12,  haar:"opa",   kl:"#6E7F96"},
+  {id:"grandma", x:22,  hy:17.5,r:4.8,b:11.5,haar:"oma",   kl:"#B4638A"},
+  {id:"father",  x:42,  hy:12, r:5.2, b:13,  haar:"vader", kl:"#3D6FB0"},
+  {id:"mother",  x:55.5,hy:14.5,r:5,  b:12,  haar:"moeder",kl:"#D2554B"},
+  {id:"brother", x:18,  hy:37, r:4.6, b:10,  haar:"broer", kl:"#3E9467"},
+  {id:"sister",  x:32,  hy:39.5,r:4.4,b:9.5, haar:"zus",   kl:"#E2932E"},
+  {id:"baby",    x:46,  hy:50, r:4,   b:9,   haar:"baby",  kl:"#F2C6D8"}
+];
+function familie(wie){
+  var G = 64, h = '<svg viewBox="0 0 64 64" aria-hidden="true">';
+  FAMILIE.forEach(function(f){
+    var aan = wie === "family" || wie === f.id;
+    var huid = aan ? "#F1C7A3" : "#E6EBF0", kleren = aan ? f.kl : "#CDD5DE";
+    var haar = aan ? (f.haar === "opa" || f.haar === "oma" ? "#C7CBD1" : f.haar === "zus" || f.haar === "moeder" ? "#8A5A2E" : "#5A3D24") : "#CDD5DE";
+    var top = f.hy + f.r + 0.6, x = f.x, r = f.r, b = f.b;
+    if (aan && wie !== "family") h += '<ellipse cx="' + x + '" cy="' + ((f.hy - r + G) / 2) + '" rx="' + (b * .5 + 3.5) + '" ry="' + ((G - f.hy + r) / 2 + 3) + '" fill="#FFE58A"/>';
+    // lijf (met een witte rand, zodat je de mensen uit elkaar houdt)
+    if (f.id === "baby") h += '<ellipse cx="' + x + '" cy="59" rx="' + (b/2) + '" ry="5.5" fill="' + kleren + '" stroke="#fff" stroke-width=".8"/>';
+    else {
+      h += '<path d="M' + (x - b/2) + " " + G + "V" + (top + 3) + "Q" + (x - b/2) + " " + top + " " + x + " " + top + "Q" + (x + b/2) + " " + top + " " + (x + b/2) + " " + (top + 3) + "V" + G + 'Z" fill="' + kleren + '" stroke="#fff" stroke-width=".8"/>';
+      h += '<path d="M' + x + " " + (top + (G - top) * .55) + "V" + G + '" stroke="' + (aan ? "rgba(0,0,0,.25)" : "#BCC5CF") + '" stroke-width=".8"/>';
+    }
+    // haar achter het hoofd
+    if (f.haar === "moeder") h += '<path d="M' + (x - r - .6) + " " + (f.hy + r + 3) + "V" + f.hy + "A" + (r + .6) + " " + (r + .6) + " 0 0 1 " + (x + r + .6) + " " + f.hy + "V" + (f.hy + r + 3) + 'Z" fill="' + haar + '"/>';
+    if (f.haar === "zus") h += '<circle cx="' + (x - r - .8) + '" cy="' + (f.hy + .5) + '" r="1.5" fill="' + haar + '"/><circle cx="' + (x + r + .8) + '" cy="' + (f.hy + .5) + '" r="1.5" fill="' + haar + '"/>';
+    if (f.haar === "oma") h += '<circle cx="' + x + '" cy="' + (f.hy - r - .6) + '" r="1.9" fill="' + haar + '"/>';
+    // hoofd
+    h += '<circle cx="' + x + '" cy="' + f.hy + '" r="' + r + '" fill="' + huid + '" stroke="#fff" stroke-width=".8"/>';
+    // haar bovenop
+    if (f.haar === "opa") h += '<path d="M' + (x - r) + " " + (f.hy + .5) + "Q" + (x - r) + " " + (f.hy - r * .6) + " " + (x - r * .4) + " " + (f.hy - r * .75) + "M" + (x + r) + " " + (f.hy + .5) + "Q" + (x + r) + " " + (f.hy - r * .6) + " " + (x + r * .4) + " " + (f.hy - r * .75) + '" fill="none" stroke="' + haar + '" stroke-width="1.3"/>';
+    else if (f.haar !== "baby") h += '<path d="M' + (x - r) + " " + f.hy + "A" + r + " " + r + " 0 0 1 " + (x + r) + " " + f.hy + "Q" + x + " " + (f.hy - r * .45) + " " + (x - r) + " " + f.hy + 'Z" fill="' + haar + '"/>';
+    else h += '<path d="M' + (x - .8) + " " + (f.hy - r + .2) + "q.8 -1.4 1.6 0" + '" fill="none" stroke="' + (aan ? "#C9A27A" : "#D3DAE2") + '" stroke-width=".7"/>';
+    if (f.haar === "vader") h += '<path d="M' + (x - r * .8) + " " + (f.hy + r * .3) + "Q" + x + " " + (f.hy + r * 1.5) + " " + (x + r * .8) + " " + (f.hy + r * .3) + "Q" + x + " " + (f.hy + r * .8) + " " + (x - r * .8) + " " + (f.hy + r * .3) + 'Z" fill="' + haar + '"/>';
+    if ((f.haar === "opa" || f.haar === "oma") && aan) h += '<path d="M' + (x - 2.6) + " " + (f.hy - .2) + "h2M" + (x + .6) + " " + (f.hy - .2) + 'h2" stroke="#556" stroke-width=".7"/>';
+    if (f.haar === "opa") h += '<path d="M' + (x - b/2 - 1.6) + " " + G + "V" + (top + 9) + "q0 -2 1.6 -2" + '" fill="none" stroke="' + (aan ? "#7A5230" : "#C3CBD5") + '" stroke-width="1"/>';
+    if (aan) h += '<circle cx="' + (x - r * .35) + '" cy="' + (f.hy + .3) + '" r=".45" fill="#333"/><circle cx="' + (x + r * .35) + '" cy="' + (f.hy + .3) + '" r=".45" fill="#333"/>';
+  });
+  return h + "</svg>";
+}
+function plaatje(w){
+  if (w.s === "kleuren") return verfvlek(w.p);
+  if (w.s === "getallen") return '<span class="cijfer">' + w.p + "</span>";
+  if (w.s === "familie") return familie(w.p.slice(1));
+  return '<span class="emo">' + w.p + "</span>";
+}
+
+/* ---------- een paspoortstempel per soort (eigen tekening) ---------- */
+var ICONEN = {
+  kleuren: '<path d="M20 10C25 16.5 27 19.5 27 23.2A7 7 0 0 1 13 23.2C13 19.5 15 16.5 20 10Z"/>',
+  getallen:'<text x="20" y="24" text-anchor="middle" font-family="Fredoka,ui-rounded,sans-serif" font-weight="600" font-size="10.5">123</text>',
+  dieren:  '<ellipse cx="20" cy="25" rx="5.2" ry="4.2"/><circle cx="13.6" cy="19.6" r="2.1"/><circle cx="17.6" cy="15.4" r="2.1"/><circle cx="22.4" cy="15.4" r="2.1"/><circle cx="26.4" cy="19.6" r="2.1"/>',
+  eten:    '<path d="M20 16C16 13 11.5 15.5 12 20.5C12.5 25.5 16 29 20 27.6C24 29 27.5 25.5 28 20.5C28.5 15.5 24 13 20 16Z"/><path d="M20 16C20 13.5 21 12 22.5 11" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M21 13.5C22 11 25 10.5 26 11.5C25 13.5 22.5 14 21 13.5Z"/>',
+  school:  '<path d="M11 14.5L19.3 16.3V28.2L11 26.4Z"/><path d="M29 14.5L20.7 16.3V28.2L29 26.4Z"/>',
+  kleding: '<path d="M15.5 12L11 15.5L13 19.5L15 18.6V28H25V18.6L27 19.5L29 15.5L24.5 12C23.5 14.4 16.5 14.4 15.5 12Z"/>',
+  lichaam: '<path d="M20 28C12.5 22.5 11.3 18.6 13 15.6C14.8 12.6 18.8 13 20 16.2C21.2 13 25.2 12.6 27 15.6C28.7 18.6 27.5 22.5 20 28Z"/>',
+  familie: '<path d="M11 20.5L20 12.5L29 20.5H26.6V28H13.4V20.5Z"/>'
+};
+function stempel(s, draai, klasse){
+  var c = SOORTEN[s] ? SOORTEN[s].kleur : "#22334F", stip = "";
+  for (var i=0;i<12;i++){
+    var a = i * Math.PI / 6;
+    stip += '<circle cx="' + (20 + 15.3 * Math.cos(a)).toFixed(2) + '" cy="' + (20 + 15.3 * Math.sin(a)).toFixed(2) + '" r=".75"/>';
+  }
+  return '<svg viewBox="0 0 40 40" aria-hidden="true"' + (klasse ? ' class="' + klasse + '"' : "") + '><g transform="rotate(' + (draai || 0) + ' 20 20)" opacity=".86" color="' + c + '" fill="' + c + '">'
+    + '<circle cx="20" cy="20" r="17.6" fill="none" stroke="' + c + '" stroke-width="2.2"/><circle cx="20" cy="20" r="13.2" fill="none" stroke="' + c + '" stroke-width=".9"/>'
+    + stip + (ICONEN[s] || "") + "</g></svg>";
+}
+
+/* ---------- het paspoort ---------- */
+function tekenPaspoort(nieuw){
+  var p = data.paspoort.slice(-20), b1 = "", b2 = "";
+  p.forEach(function(st, i){
+    var h = stempel(st[0], st[1], nieuw && i === p.length - 1 ? "nieuw" : "");
+    if (i < 10) b1 += h; else b2 += h;
+  });
+  $("blad1").innerHTML = b1; $("blad2").innerHTML = b2;
+  $("totaal").textContent = data.totaal > 0 ? data.totaal : "";
+  $("paspoort").setAttribute("aria-label", "jouw paspoort: " + data.totaal + " stempels");
+}
+
+/* ---------- een ronde maken ---------- */
+function kiesUit(soort, n, gezien){
+  var uit = schud(WOORDEN.filter(function(w){ return w.s === soort && !gezien[w.w]; })).slice(0, n);
+  uit.forEach(function(w){ gezien[w.w] = 1; });
+  return uit;
+}
+function maakRonde(){
+  var niv = NIVEAUS[data.niveau], lijst = [], gezien = {};
+  if (!niv.soorten){
+    // typen: uit alle soorten, eerlijk verdeeld, korte woorden vaker vooraan
+    var per = SOORTNAMEN.map(function(s){ return schud(WOORDEN.filter(function(w){ return w.s === s && w.typ; })); });
+    var volg = schud(SOORTNAMEN.map(function(s, i){ return i; }));
+    for (var r=0; lijst.length < RONDE; r++) volg.forEach(function(i){ if (lijst.length < RONDE && per[i][r]) lijst.push(per[i][r]); });
+    schud(lijst);
+    // de eerste: een kort woord
+    for (var k=0;k<lijst.length;k++) if (lijst[k].w.length <= 4){ var t0 = lijst[0]; lijst[0] = lijst[k]; lijst[k] = t0; break; }
+    return lijst;
+  }
+  var eerder = [];
+  for (var e=0;e<data.niveau;e++) eerder = eerder.concat(NIVEAUS[e].soorten);
+  var herhaal = eerder.length ? 3 : 0, nieuw = RONDE - herhaal;
+  // de soorten van het niveau half om half
+  lijst = kiesUit(niv.soorten[0], Math.ceil(nieuw / 2), gezien).concat(kiesUit(niv.soorten[1], Math.floor(nieuw / 2), gezien));
+  for (var h=0;h<herhaal;h++) lijst = lijst.concat(kiesUit(eerder[tussen(0, eerder.length-1)], 1, gezien));
+  // volgorde: de eerste uit het nieuwe deel, liefst nooit drie keer dezelfde soort achter elkaar
+  var beste = lijst, besteFout = 99;
+  for (var poging=0; poging<200; poging++){
+    var p = schud(lijst.slice()), fouten = 0;
+    if (niv.soorten.indexOf(p[0].s) < 0) fouten += 5;
+    for (var i=2;i<p.length;i++) if (p[i].s === p[i-1].s && p[i].s === p[i-2].s) fouten++;
+    if (fouten < besteFout){ beste = p; besteFout = fouten; }
+    if (fouten === 0) break;
+  }
+  return beste;
+}
+// twee andere woorden van dezelfde soort voor de andere koffers
+function afleiders(w){
+  return schud(WOORDEN.filter(function(x){ return x.s === w.s && x.w !== w.w && x.p !== w.p; })).slice(0, 2);
+}
+
+/* ---------- toestand ---------- */
+var vragen = [], nr = 0, vraag = null, bezig = false, fout = false, correctie = false;
+var stempels = 0, reeks = 0, balkTimer = null, volgTimer = null, start = 0, uitslagen = [];
+var koffers = [], cursor = -1, getypt = "", typen = false, tijd = 8000;
+
+function startBalk(){
+  var b = $("balk"), v = $("vulling");
+  b.classList.remove("weg", "klaar", "verdiend");
+  v.style.transition = "none"; v.style.width = "100%";
+  void v.offsetWidth;
+  v.style.transition = "width " + tijd + "ms linear"; v.style.width = "0%";
+  clearTimeout(balkTimer);
+  balkTimer = setTimeout(function(){ $("balk").classList.add("weg"); }, tijd);
+}
+function stopBalk(){
+  clearTimeout(balkTimer);
+  var v = $("vulling"); v.style.width = getComputedStyle(v).width; v.style.transition = "none";
+}
+function tekenTeller(bump){
+  $("stempels").textContent = stempels;
+  $("reeks").textContent = reeks >= 3 ? "🔥" + reeks : "";
+  if (bump){ var t = $("teller"); t.classList.remove("bump"); void t.offsetWidth; t.classList.add("bump"); }
+}
+function rolIn(){
+  var k = $("koffers"), b = $("band");
+  k.classList.remove("in", "uit"); void k.offsetWidth; k.classList.add("in");
+  b.classList.add("rolt");
+  setTimeout(function(){ b.classList.remove("rolt"); }, 700);
+}
+
+/* ---------- één vraag ---------- */
+function toonVraag(){
+  vraag = vragen[nr];
+  bezig = true; fout = false; correctie = false; getypt = ""; cursor = -1;
+  start = Date.now();
+  $("lof").textContent = "";
+  $("voortgang").textContent = "vraag " + (nr+1) + " van " + RONDE;
+  $("bord").classList.remove("mis");
+  var kleuren = schud(KOFFERKLEUREN.slice()), kb = $("koffers");
+  kb.hidden = false;
+  if (typen){
+    tijd = 8000 + 1500 * vraag.w.length;
+    koffers = [vraag];
+    kb.className = "koffers een";
+    kb.innerHTML = '<div class="koffer" role="img" aria-label="plaatje" style="--kk:' + kleuren[0][0] + ";--kd:" + kleuren[0][1] + '"><span class="vak">' + plaatje(vraag) + "</span></div>";
+    tekenVakjes();
+  } else {
+    tijd = NIVEAUS[data.niveau].tijd;
+    koffers = schud([vraag].concat(afleiders(vraag)));
+    kb.className = "koffers";
+    kb.innerHTML = koffers.map(function(w, i){
+      return '<button class="koffer" aria-label="koffer ' + (i+1) + '" style="--kk:' + kleuren[i][0] + ";--kd:" + kleuren[i][1] + '"><span class="vak">' + plaatje(w) + "</span></button>";
+    }).join("");
+    Array.prototype.forEach.call(kb.querySelectorAll(".koffer"), function(b, i){ b.onclick = function(){ kies(i); }; });
+    $("bord").textContent = vraag.w;
+    $("bord").setAttribute("lang", "en");
+  }
+  rolIn();
+  startBalk();
+}
+function kofferKnoppen(){ return Array.prototype.slice.call($("koffers").querySelectorAll(".koffer")); }
+
+function kies(i){
+  if (!bezig || typen) return;
+  var kn = kofferKnoppen(), b = kn[i];
+  if (!b || b.disabled) return;
+  if (koffers[i] === vraag){ goed(b); return; }
+  b.classList.remove("mis"); void b.offsetWidth; b.classList.add("mis");
+  b.disabled = true;
+  if (correctie) return;
+  // fout: de koffer wiebelt, de goede koffer licht groen op en het kind tikt hem aan
+  fout = true; correctie = true; reeks = 0; tekenTeller(false);
+  stopBalk(); $("balk").classList.add("weg");
+  kn[koffers.indexOf(vraag)].classList.add("juist");
+}
+
+/* ---------- typen ---------- */
+function tekenVakjes(){
+  var w = vraag.w, h = '<span class="vakjes" id="vakjes" lang="en">';
+  for (var i=0;i<w.length;i++){
+    h += '<span class="vakje' + (i === getypt.length ? " nu" : "") + '">'
+      + (correctie ? '<span class="spook">' + w.charAt(i) + "</span>" : "")
+      + "<b>" + (getypt.charAt(i) || "") + "</b></span>";
+  }
+  $("bord").innerHTML = h + "</span>";
+  $("bord").setAttribute("aria-label", getypt ? getypt : "typ het woord");
+}
+function typ(letter){
+  if (!bezig || !typen) return;
+  if (getypt.length >= vraag.w.length) return;
+  getypt += letter;
+  tekenVakjes();
+  // bij het overtypen telt het vanzelf
+  if (correctie && getypt === vraag.w) goed(null);
+}
+function wis(){
+  if (!bezig || !typen || !getypt) return;
+  getypt = getypt.slice(0, -1);
+  tekenVakjes();
+}
+function controleer(){
+  if (!bezig || !typen) return;
+  if (getypt === vraag.w){ goed(null); return; }
+  var v = $("vakjes");
+  if (getypt.length < vraag.w.length || correctie){
+    // nog niet af (of overtypen nog niet goed): even schudden, geen fout
+    v.classList.remove("kort"); void v.offsetWidth; v.classList.add("kort");
+    return;
+  }
+  // fout: het bord wiebelt, het goede woord staat groen in de vakjes en het kind typt het over
+  fout = true; correctie = true; reeks = 0; tekenTeller(false);
+  stopBalk(); $("balk").classList.add("weg");
+  var b = $("bord"); b.classList.remove("mis"); void b.offsetWidth; b.classList.add("mis");
+  getypt = "";
+  tekenVakjes();
+}
+
+/* ---------- goed: de koffer gaat van de band, een stempel in het paspoort ---------- */
+function goed(knop){
+  bezig = false; correctie = false;
+  stopBalk();
+  var verdiend = !fout && Date.now() - start <= tijd;
+  uitslagen.push({w:vraag, stempel:verdiend});
+  kofferKnoppen().forEach(function(b){
+    b.classList.remove("juist", "cursor");
+    if (b !== knop && !typen) b.classList.add("weg");
+    if (b.tagName === "BUTTON") b.disabled = true;
+  });
+  var gepakt = knop || $("koffers").querySelector(".koffer");
+  if (gepakt) gepakt.classList.add("gepakt");
+  if (typen){ $("vakjes").classList.add("goed"); }
+  if (verdiend){
+    stempels++; reeks++;
+    data.paspoort.push([vraag.s, tussen(-25, 25)]);
+    if (data.paspoort.length > 40) data.paspoort = data.paspoort.slice(-40);
+    data.totaal++;
+    bewaar();
+    tekenPaspoort(true);
+    var bk = $("balk"); bk.classList.remove("verdiend"); void bk.offsetWidth; bk.classList.add("verdiend");
+  } else reeks = 0;
+  tekenTeller(verdiend);
+  $("lof").textContent = verdiend ? ["Goed zo!", "Super!", "Top!", "Knap!"][tussen(0,3)] : "Goed zo!";
+  clearTimeout(volgTimer);
+  volgTimer = setTimeout(function(){
+    var k = $("koffers");
+    k.classList.remove("in"); void k.offsetWidth; k.classList.add("uit");
+    $("band").classList.add("rolt");
+    volgTimer = setTimeout(function(){ $("band").classList.remove("rolt"); volgende(); }, 430);
+  }, typen ? 1300 : 1000);
+}
+function volgende(){
+  nr++;
+  if (nr >= RONDE) klaar(); else toonVraag();
+}
+
+/* ---------- schermtoetsenbord ---------- */
+function maakToetsen(){
+  var rijen = ["qwertyuiop", "asdfghjkl", "zxcvbnm"], h = "";
+  rijen.forEach(function(r, ri){
+    r.split("").forEach(function(l, i){ h += '<button data-l="' + l + '"' + (ri === 1 && i === 0 ? ' class="eerste2"' : "") + ">" + l + "</button>"; });
+  });
+  h += '<button class="breed" data-l="wis" aria-label="wissen">⌫</button><button class="breed ok" data-l="ok">OK</button>';
+  $("toetsen").innerHTML = h;
+  Array.prototype.forEach.call($("toetsen").querySelectorAll("button"), function(b){
+    b.onclick = function(){
+      var l = b.getAttribute("data-l");
+      if (l === "wis") wis(); else if (l === "ok") controleer(); else typ(l);
+    };
+  });
+}
+
+/* ---------- ronde ---------- */
+function startRonde(){
+  clearTimeout(volgTimer);
+  typen = !NIVEAUS[data.niveau].soorten;
+  vragen = maakRonde(); nr = 0; stempels = 0; reeks = 0; uitslagen = [];
+  $("uitslag").hidden = true;
+  $("terugblik").hidden = true;
+  $("knoppen").hidden = false;
+  $("toetsen").hidden = !typen;
+  $("speelveld").classList.toggle("typen", typen);
+  $("bord").removeAttribute("aria-label");
+  $("band").classList.remove("rolt");
+  tekenTeller(false);
+  toonVraag();
+}
+function klaar(){
+  bezig = false; vraag = null;
+  stopBalk(); $("balk").classList.add("klaar");
+  $("knoppen").hidden = true;
+  $("toetsen").hidden = true;
+  $("speelveld").classList.remove("typen");
+  $("lof").textContent = "";
+  $("koffers").hidden = true;
+
+  var sterren = 1;
+  if (stempels >= 9) sterren = 2;
+  if (stempels >= RONDE) sterren = 3;
+  var oud = data.records[data.niveau];
+  data.records[data.niveau] = {
+    sterren: Math.max(oud ? oud.sterren : 0, sterren),
+    stempels: Math.max(oud ? oud.stempels : 0, stempels)
+  };
+  bewaar();
+  tekenRecords();
+
+  // het bord in de hal: drie sterren
+  var h = "";
+  for (var s=0;s<3;s++) h += '<span class="ster' + (s < sterren ? "" : " uit") + '" style="animation-delay:' + (0.2 + s * 0.2) + 's">★</span>';
+  var bord = $("bord");
+  bord.innerHTML = h; bord.removeAttribute("lang");
+  bord.setAttribute("aria-label", sterren + " sterren");
+
+  // terugblik: elk woord van deze ronde met zijn plaatje, en de stempel als die verdiend is
+  var tb = $("terugblik");
+  tb.innerHTML = uitslagen.map(function(u, i){
+    return '<div' + (u.stempel ? "" : ' class="zonder"') + ' style="animation-delay:' + (i * 0.05).toFixed(2) + 's">'
+      + '<span class="pl">' + plaatje(u.w) + '</span><span lang="en">' + u.w.w + "</span>" + (u.stempel ? stempel(u.w.s, 0, "st") : "") + "</div>";
+  }).join("");
+  tb.hidden = false;
+
+  var st = "";
+  for (var k=1;k<=3;k++) st += k <= sterren ? "★" : "<i>★</i>";
+  var t = '<h3>Klaar! <span class="sterren">' + st + "</span></h3>";
+  t += "<p><b>" + stempels + "</b> nieuwe stempels in je paspoort.</p>";
+  if (sterren === 1) t += "<p>Twee sterren haal je met 9 stempels, drie sterren met alle " + RONDE + ".</p>";
+  else if (sterren === 2) t += "<p>Twee sterren! Haal alle " + RONDE + " stempels voor drie sterren.</p>";
+  else t += "<p>Alles goed, drie sterren. Goede reis!</p>";
+  t += '<button class="hoofd" id="nogeens">Nog een keer</button>';
+  if (sterren >= 2 && NIVEAUS[data.niveau+1]) t += '<button id="verder">Verder: ' + NIVEAUS[data.niveau+1].titel + " →</button>";
+  var u = $("uitslag"); u.innerHTML = t; u.hidden = false;
+  $("nogeens").onclick = startRonde;
+  if ($("verder")) $("verder").onclick = function(){ data.niveau++; bewaar(); tekenNiveaus(); startRonde(); };
+}
+
+function tekenNiveaus(){
+  var box = $("niveaus"); box.innerHTML = "";
+  NIVEAUS.forEach(function(n, i){
+    var b = document.createElement("button");
+    b.textContent = n.titel;
+    if (i === data.niveau) b.className = "aan";
+    b.onclick = function(){ data.niveau = i; bewaar(); tekenNiveaus(); startRonde(); };
+    box.appendChild(b);
+  });
+}
+function tekenRecords(){
+  $("records").innerHTML = NIVEAUS.map(function(n, i){
+    var r = data.records[i], st = "";
+    for (var k=1;k<=3;k++) st += (r && r.sterren >= k) ? "★" : "<i>★</i>";
+    return '<div class="record"><b>' + n.titel + '</b><span class="sterren">' + st + "</span><br>"
+      + (r ? "beste: " + r.stempels + " " + stempel(n.soorten ? n.soorten[0] : "kleding", -12) : "nog niet gespeeld") + "</div>";
+  }).join("");
+}
+
+/* ---------- echt toetsenbord ---------- */
+function tekenCursor(){
+  kofferKnoppen().forEach(function(b, i){ b.classList.toggle("cursor", i === cursor); });
+}
+document.addEventListener("keydown", function(e){
+  if (!bezig || e.ctrlKey || e.metaKey || e.altKey) return;
+  var k = e.key;
+  if (typen){
+    if (/^[a-zA-Z]$/.test(k)){ e.preventDefault(); typ(k.toLowerCase()); }
+    else if (k === "Backspace"){ e.preventDefault(); wis(); }
+    else if (k === "Enter"){ e.preventDefault(); controleer(); }
+    return;
+  }
+  if (/^[1-3]$/.test(k)){ e.preventDefault(); kies(+k - 1); return; }
+  if (k === "ArrowLeft" || k === "ArrowRight"){
+    e.preventDefault();
+    cursor = cursor < 0 ? (k === "ArrowLeft" ? 2 : 0) : Math.max(0, Math.min(2, cursor + (k === "ArrowLeft" ? -1 : 1)));
+    tekenCursor();
+    return;
+  }
+  if ((k === "Enter" || k === " ") && !(e.target && e.target.tagName === "BUTTON")){
+    e.preventDefault();
+    if (cursor < 0){ cursor = 0; tekenCursor(); return; }
+    kies(cursor);
+  }
+});
+
+/* ---------- start ---------- */
+laad();
+maakToetsen();
+$("balkstempel").innerHTML = stempel("dieren", -12);
+$("tellerstempel").innerHTML = stempel("kleuren", -12);
+tekenNiveaus();
+tekenRecords();
+tekenPaspoort(false);
+$("opnieuw").onclick = startRonde;
+startRonde();
+})();
+</script>
+</html>

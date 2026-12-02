@@ -108,9 +108,10 @@ Spelideeën voor Ik oefen. De skill `spelideeen` vult aan, de dagelijkse workflo
 - Beloning: een **meubelstuk** (stoel, lamp, bank, plant, eigen SVG) dat in een kamer van het nieuwe huis komt, blijvend; nieuwste 16 + totaal.
 - Bronnen: https://lowan.nl/wp-content/uploads/2025/03/Rekenen-A4-Print-leerlijnen-groep-7-8-LOWAN.pdf · https://www.slo.nl/publish/pages/6443/tussendoelen-domein-verhoudingen-alle-leerjaren-en-1s.pdf
 
-## [ ] engels — Het Vliegveld (groep 7–8, Engels)
+## [x] engels — Het Vliegveld (groep 7–8, Engels)
 - Leerdoel: Engelse basiswoorden (kleuren, dieren, eten, kleding, school, familie, lichaam; ±120 woorden) lezen en schrijven: welk plaatje hoort bij het Engelse woord, en omgekeerd.
 - Spel: Een bagagehal met een lopende band. Er rolt een koffer met een plaatje (eigen SVG) langs; op het bordje staat een Engels woord, "sheep". Het kind tikt de koffer met het goede plaatje uit drie. Bij "Typen" staat alleen het plaatje en typt het kind het woord (toetsenbord of schermtoetsen, OK). Fout: de goede koffer licht groen op en het kind tikt hem aan, of het goede woord staat groen en wordt overgetypt. Geen vertaaluitleg, geen geluid.
 - Niveaus: Kleuren en getallen → Dieren en eten → School en kleding → Lichaam en familie → Typen (plaatje → woord, alle thema's).
 - Beloning: een **paspoortstempel** (eigen ronde stempel per thema, in een paspoort dat zich vult), blijvend; nieuwste 20 + totaal.
 - Bronnen: https://www.slo.nl/ (kerndoelen Engels) · https://www.earlybirdie.nl/
+- Gebouwd: https://dev.ik-oefen.nl/engels/

@@ -24,6 +24,7 @@ Kleine oefenspelletjes voor kinderen (basisschoolleeftijd), live op https://ik-o
 | `schatkaart/` | De Schatkaart — plaatsbepalen: vakjes (D5), windrichtingen, tussenrichtingen, route, terugzoeken |
 | `grafieken/` | Het Weerstation — grafieken en tabellen: staafjes, lijn, aanvullen, verschil, gemiddelde |
 | `tijdvakken/` | Het Museum — de tien tijdvakken van de geschiedenis: voorwerpen naar de goede zaal brengen |
+| `engels/` | Het Vliegveld — Engelse woorden: pak de koffer met het goede plaatje, of typ het woord |
 | `fonts/` | Zelf gehoste Fredoka (`fredoka.css` + woff2 + `OFL-fredoka.txt`) |
 | `robots.txt`, `sitemap.xml` | Vindbaarheid (dev staat op een eigen domein met noindex) |
 | `WENSLIJST.md` | Spelideeën (alleen op de dev-branch), bijgehouden door de pijplijn |
@@ -199,6 +200,16 @@ Kleine oefenspelletjes voor kinderen (basisschoolleeftijd), live op https://ik-o
 - Fout: de zaal wiebelt rood, de goede zaal licht groen op en het kind tikt hem aan (andere zalen wiebelen alleen). Goed: het voorwerp vliegt naar zijn zaal.
 - Beloning: een **museumstuk** op de sokkel in de zaal van zijn tijdvak (de nieuwste 3 + het totaal van die zaal, blijvend), op tijd (10 s, Alle zalen 12 s) en in één keer goed. ★★ 9, ★★★ 12. Einde ronde: een bord met sterren in de hal en elk voorwerp als kaartje met het nummer van zijn zaal.
 - Layout: alles onder elkaar; de hal en de zalen groeien op hoge schermen mee via `--extra = clamp(0px, 100svh - 880px, 240px)`.
+
+## Het Vliegveld (Engels)
+
+- Een bagagehal: boven hangt een donker bord met het Engelse woord, daaronder rollen drie koffers over de band (HTML-knoppen met een wit vak voor het plaatje, gedempte kofferkleuren zodat ze niet met de kleurwoorden botsen). Tik de koffer met het goede plaatje; toetsen 1–3, of ← → en Enter.
+- Woorden in `SOORTEN` als `"sheep 🐑"`, 114 woorden in 8 soorten. Plaatjes: emoji (één betekenis), eigen verfvlek voor kleuren (`verfvlek()`, geen grijs: grey/gray), het cijfer voor getallen (one–twelve), en voor familie een eigen familiefoto (`familie()`: opa, oma, vader, moeder achter, broer, zus, baby voor; één persoon in kleur met geel licht, de rest grijs). Een `*` na het woord: niet bij Typen (het plaatje kan ook anders heten: chicken/hen, cookie/biscuit). De andere twee koffers komen uit dezelfde soort.
+- Niveaus: Kleuren (kleuren en getallen) → Dieren (dieren en eten) → School (school en kleding) → Familie (lichaam en familie) → Typen. De soorten van het niveau half om half; vanaf niveau 2 9 + 3 herhaling, de eerste vraag uit het niveau. Geen vertaling of uitleg, geen geluid.
+- Typen: één grote koffer met het plaatje, op het bord een vakje per letter (de lengte mag hier, het helpt bij het spellen); schermtoetsenbord qwerty met ⌫ en OK, of het echte toetsenbord. OK met te weinig letters schudt alleen (geen fout). Fout: het bord wiebelt, het goede woord staat lichtgroen in de vakjes en het kind typt het eroverheen (telt vanzelf). Alleen woorden tot 8 letters.
+- Fout bij kiezen: de koffer wiebelt en wordt vaag, de goede koffer licht groen op en het kind tikt hem aan. Goed: de koffer gaat omhoog, dan rolt de band verder.
+- Beloning: een **paspoortstempel** (ronde stempel met icoon, kleur per soort, scheef gezet) in het paspoort boven de hal: twee bladzijden van 5×2, de nieuwste 20 + totaal. Op tijd (8 s, Familie 10 s, Typen 8 s + 1,5 s per letter) en in één keer goed. ★★ 9, ★★★ 12. Einde ronde: sterren op het bord en elk woord als kaartje met plaatje (en stempel als verdiend).
+- Layout: alles onder elkaar, koffers `clamp(84px, 24vw, 128px)` + `--extra = clamp(0px, 100svh - 880px, 240px)`; bij Typen en `(max-height:900px) and (min-width:700px)` hal links en toetsen rechts.
 
 ## Lessen uit de spellen (ontwerp)
 
