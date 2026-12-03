@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>De Drukkerij — werkwoordspelling oefenen: vindt, werkte, verbrand</title>
+<meta name="description" content="Oefen werkwoordspelling in De Drukkerij: d, t of dt, -de of -te, het voltooid deelwoord en de verbrande taart. Zet het goede letterblokje in de zin en druk je eigen krantjes. Gratis, zonder cookies, tracking of reclame.">
+<link rel="canonical" href="https://ik-oefen.nl/werkwoorden/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Ik oefen">
+<meta property="og:title" content="De Drukkerij — werkwoordspelling oefenen">
+<meta property="og:description" content="Oefen werkwoordspelling in De Drukkerij: d, t of dt, -de of -te, het voltooid deelwoord en de verbrande taart. Zet het goede letterblokje in de zin en druk je eigen krantjes. Gratis, zonder cookies, tracking of reclame.">
+<meta property="og:url" content="https://ik-oefen.nl/werkwoorden/">
+<link rel="stylesheet" href="../fonts/fredoka.css">
+<style>
+  :root{
+    --muur:#EFE9DC;
+    --kaart:#FFFDF8;
+    --kaart2:#F0E9DA;
+    --tekst:#2A2730;
+    --zacht:rgba(42,39,48,.62);
+    --lijn:rgba(42,39,48,.15);
+    --ijzer:#3E434C;
+    --ijzer2:#5E6570;
+    --lood:#9AA1AB;
+    --lood2:#7B828D;
+    --hout:#B98A55;
+    --hout2:#8E6234;
+    --vel:#FFFCF2;
+    --inkt:#15151A;
+    --drukrood:#C23B32;
+    --goed:#2F9E5B;
+    --rood:#D2423A;
+    --geel:#F2B632;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:linear-gradient(#E6DECD, var(--muur) 35%, #F6F2EA);
+    background-attachment:fixed;
+    color:var(--tekst);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:16px;line-height:1.5;padding:20px 16px 48px;min-height:100vh;
+  }
+  .wrap{max-width:860px;margin:0 auto}
+  header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+  .kop{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:start}
+  .kop .terug{margin-top:calc(clamp(28px,6vw,40px) * .75 - 20px)}   /* midden op de regel van de titel */
+  @media (max-height:901px) and (min-width:600px){
+    .koptekst{display:flex;flex-wrap:wrap;align-items:center;column-gap:18px}
+    .koptekst .ondertitel{flex:1 1 260px;max-width:440px;margin:0}
+  }
+  .terug{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--tekst);border:1px solid var(--lijn);background:var(--kaart);text-decoration:none;transition:background .15s,border-color .15s}
+  .terug:hover{background:var(--kaart2);border-color:var(--tekst)}
+  h1{font-family:Fredoka,ui-rounded,system-ui,sans-serif;font-weight:600;font-size:clamp(28px,6vw,40px);margin:0}
+  .ondertitel{margin:2px 0 0;font-size:14px;color:var(--zacht)}
+
+  .kaart{background:var(--kaart);border:1px solid var(--lijn);border-radius:16px;padding:16px 16px 18px;box-shadow:0 2px 0 rgba(42,39,48,.06)}
+  /* één rij: niveauknoppen links, krantjes en voortgang rechts */
+  .leskop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px;margin-bottom:8px}
+  .leskop .rechts{display:flex;align-items:center;gap:14px;margin-left:auto;font-size:13px;color:var(--zacht);white-space:nowrap}
+  .teller{display:inline-flex;align-items:center;gap:4px;font-family:Fredoka,ui-rounded,sans-serif;font-size:18px;font-weight:600;color:var(--tekst)}
+  .teller svg{width:17px;height:21px}
+  .teller.bump{animation:pop .45s}
+  .teller .reeks{font-size:15px;color:#D9581E;margin-left:4px}
+  .niveaus{display:contents}
+  .niveaus button{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--lijn);background:var(--kaart2);color:var(--tekst);border-radius:20px;padding:4px 12px}
+  .niveaus button.aan{background:var(--tekst);color:#fff;border-color:var(--tekst)}
+
+  /* de stapel bij de uitgang: elk krantje is een zin die op tijd en in één keer goed was */
+  .stapel{position:relative;display:flex;flex-wrap:wrap;align-content:flex-end;min-height:48px;max-height:84px;overflow:hidden;
+    padding:8px 50px 6px 10px;border-radius:12px;
+    background:linear-gradient(transparent 82%, rgba(142,98,52,.35) 82%),linear-gradient(#E9E1D0,#DED3BD);
+    box-shadow:inset 0 0 0 1px var(--lijn)}
+  .stapel svg.kr{display:block;width:26px;height:31px;flex:none;margin-right:-5px;filter:drop-shadow(0 1px 0 rgba(0,0,0,.12))}
+  .stapel svg.nieuw{animation:landt .6s cubic-bezier(.3,1.3,.5,1) both}
+  .stapel .deur{position:absolute;right:8px;bottom:6px;width:32px;height:44px}
+  .stapel .totaal{position:absolute;right:5px;top:4px;min-width:24px;padding:0 6px;border-radius:12px;background:var(--drukrood);color:#fff;
+    font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;font-size:13px;line-height:20px;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.15);z-index:2}
+  .stapel .totaal:empty{display:none}
+
+  /* de drukpers: kap met hendel, twee zuilen, een drukplaat die op het vel zakt */
+  .pers{position:relative;overflow:hidden;margin-top:10px;padding:48px 24px 14px;border-radius:12px;
+    background:linear-gradient(#E4DCCB,#D8CDB6);box-shadow:inset 0 0 0 1px var(--lijn)}
+  .pers .zuil{position:absolute;top:0;bottom:0;width:16px;background:linear-gradient(90deg,var(--ijzer),var(--ijzer2) 45%,var(--ijzer));z-index:3}
+  .pers .zuil.l{left:4px} .pers .zuil.r{right:4px}
+  .pers .kap{position:absolute;left:0;right:0;top:0;height:26px;z-index:3;
+    background:linear-gradient(var(--ijzer2),var(--ijzer));box-shadow:0 3px 0 rgba(0,0,0,.18)}
+  .pers .moer{position:absolute;left:50%;top:3px;width:22px;height:20px;margin-left:-11px;border-radius:4px;background:#2B2F36;z-index:4}
+  .pers .hendel{position:absolute;left:50%;top:9px;width:120px;height:8px;margin-left:-60px;border-radius:4px;z-index:5;
+    background:linear-gradient(#C9CED6,#8E959F)}
+  .pers .hendel::before,.pers .hendel::after{content:"";position:absolute;top:-5px;width:18px;height:18px;border-radius:50%;background:var(--drukrood);box-shadow:inset -3px -3px 0 rgba(0,0,0,.18)}
+  .pers .hendel::before{left:-10px} .pers .hendel::after{right:-10px}
+  .pers.druk .hendel{animation:draai .5s ease-in-out}
+  .velvak{position:relative}
+  .plaat{position:absolute;inset:-4px -6px;z-index:2;border-radius:4px;pointer-events:none;
+    background:linear-gradient(#4A5059,#2E3239 85%,#1E2126);box-shadow:inset 0 -3px 0 #6F7782;
+    transform:translateY(calc(-100% - 6px));transition:transform .26s cubic-bezier(.5,0,.8,.4)}
+  .pers.druk .plaat{transform:translateY(0);transition:transform .2s cubic-bezier(.4,0,1,1)}
+
+  .vel{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;
+    font-family:Fredoka,ui-rounded,sans-serif;font-weight:500;font-size:clamp(24px,6.6vw,34px);line-height:1.35;color:#454A55;
+    min-height:calc(2.7em + 28px);padding:14px 16px;border-radius:3px;text-align:center;
+    background:repeating-linear-gradient(0deg, transparent 0 23px, rgba(42,39,48,.03) 23px 24px),var(--vel);
+    box-shadow:0 2px 0 rgba(0,0,0,.08),0 6px 14px -8px rgba(0,0,0,.4)}
+  .vel .zin{display:block}
+  .vel .w{white-space:nowrap}
+  .vel .gat{display:inline-flex;align-items:center;justify-content:center;min-width:1.5em;height:1.15em;margin:0 2px;padding:0 4px;vertical-align:-.12em;
+    border:3px dashed var(--hout);border-radius:8px;background:#FBF3E3;color:var(--drukrood);transition:background .15s,border-color .15s}
+  .vel .gat.doel{background:#FFE9A8;border-color:var(--geel)}
+  .vel .gat.vol{border-style:solid;border-color:var(--goed);background:#E3F3E3;animation:pop2 .35s}
+  .vel.mis .gat{animation:wiebel .25s 2;border-color:var(--rood)}
+  .vel.gedrukt{color:var(--inkt);text-shadow:0 0 .6px rgba(0,0,0,.55)}
+  .vel.gedrukt .gat{border-color:transparent;background:transparent;color:var(--drukrood);margin:0;padding:0;min-width:0}
+  .vel.in{animation:velin .4s cubic-bezier(.2,.8,.3,1) both}
+  .vel.uit{animation:veluit .38s ease-in both}
+
+  /* einde ronde: het vel is een krant met alle zinnen */
+  .vel.krant{display:block;font-size:15px;line-height:1.45;color:var(--inkt);text-align:left;padding:10px 14px 12px}
+  .krant .titel{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:3px double var(--inkt);padding-bottom:4px;margin-bottom:6px;
+    font-weight:600;font-size:clamp(20px,5.4vw,28px);line-height:1.15}
+  .krant .titel .eindster{font-size:1.2em;letter-spacing:3px;color:var(--geel);text-shadow:0 2px 0 rgba(0,0,0,.12)}
+  .krant .titel .eindster i{font-style:normal;color:rgba(0,0,0,.13);text-shadow:none}
+  .krant ol{list-style:none;margin:0;padding:0;columns:1;column-gap:22px;column-rule:1px solid var(--lijn)}
+  @media (min-width:700px){ .krant ol{columns:2} }
+  .krant li{display:flex;align-items:center;gap:6px;break-inside:avoid;padding:1px 0;animation:erin .3s ease-out both}
+  .krant li span{flex:1}
+  .krant li b{color:var(--drukrood);font-weight:600}
+  .krant li svg{width:15px;height:18px;flex:none}
+  .krant li.zonder svg{opacity:0}
+
+  /* de zetbak met de letterblokjes */
+  .zetbak{--b:clamp(66px,19vw,92px);display:flex;justify-content:center;gap:clamp(8px,2.4vw,16px);min-height:calc(var(--b) * .9 + 26px);margin-top:12px;padding:10px 10px 14px;border-radius:12px;
+    background:repeating-linear-gradient(90deg, transparent 0 46px, rgba(0,0,0,.05) 46px 48px),linear-gradient(var(--hout),#A97A47);
+    box-shadow:inset 0 0 0 3px var(--hout2), inset 0 6px 8px -4px rgba(0,0,0,.35)}
+  .zetbak[hidden]{display:none}
+  .blok{position:relative;width:var(--b);height:calc(var(--b) * .9);padding:0;border:0;border-radius:8px;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;
+    font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;font-size:calc(var(--b) * .38);line-height:1;color:#23252B;
+    background:linear-gradient(160deg,#C5CAD2,var(--lood) 45%,var(--lood2));
+    box-shadow:inset 0 0 0 5px rgba(255,255,255,.25), inset 0 -6px 0 rgba(0,0,0,.12), 0 5px 0 #555C66;transition:opacity .2s,transform .15s}
+  .blok::after{content:"";position:absolute;left:14%;right:14%;bottom:11px;height:2px;border-radius:1px;background:rgba(0,0,0,.18)}  /* de inkeping van een loden letter */
+  .blok .nr{position:absolute;left:7px;top:4px;font-size:12px;font-weight:500;color:rgba(35,37,43,.55)}
+  .blok:active:not(:disabled){transform:translateY(2px)}
+  .blok:disabled{cursor:default}
+  .blok.mis{animation:wiebel .25s 2}
+  .blok.uit{opacity:.3}
+  .blok.weg,.blok.opgepakt{opacity:0}
+  .blok.juist{box-shadow:inset 0 0 0 5px rgba(255,255,255,.25), 0 5px 0 #555C66, 0 0 0 4px var(--goed);background:linear-gradient(160deg,#D8F0DA,#A7D3AC 50%,#86BE8D);animation:knipgroen 1.1s ease-in-out infinite}
+  .blok.zweeft{position:fixed;z-index:50;margin:0;pointer-events:none;cursor:grabbing;box-shadow:0 12px 14px rgba(0,0,0,.25);transform-origin:center}
+  @media (min-width:600px){
+    .kaart{--extra:clamp(0px, 100svh - 860px, 300px)}
+    .vel{font-size:calc(34px + var(--extra) * .06)}
+    .zetbak{--b:calc(92px + var(--extra) * .12)}
+  }
+
+  #hint{text-align:center;min-height:1.6em;font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;font-size:18px;margin:8px 0 0;color:var(--goed)}
+
+  /* tijdbalk: op tijd en in één keer goed = een krantje */
+  #balk{display:flex;align-items:center;gap:10px;max-width:340px;margin:2px auto 0;height:32px}
+  #balk svg{width:21px;height:25px;flex:none;transition:filter .3s,opacity .3s}
+  #balk .spoor{flex:1;height:12px;border-radius:6px;background:var(--kaart2);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}
+  #balk .spoor i{display:block;height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,var(--drukrood),#E9A24A)}
+  #balk.weg svg{filter:grayscale(1);opacity:.4}
+  #balk.klaar{display:none}
+  #balk.verdiend svg{animation:pop .5s}
+
+  @media (prefers-reduced-motion:reduce){
+    .stapel svg.nieuw,.pers.druk .hendel,.vel.in,.vel.uit,.vel.mis .gat,.vel .gat.vol,.blok.mis,.blok.juist,.krant li,#balk.verdiend svg,.teller.bump{animation:none}
+    .plaat,.pers.druk .plaat{transition:none}
+  }
+  @keyframes wiebel{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.4) rotate(-10deg)}100%{transform:scale(1)}}
+  @keyframes pop2{0%{transform:scale(1)}40%{transform:scale(1.15)}100%{transform:scale(1)}}
+  @keyframes erin{0%{transform:translateY(12px);opacity:0}100%{transform:none;opacity:1}}
+  @keyframes landt{0%{transform:translateY(-40px) rotate(-20deg);opacity:0}100%{opacity:1}}
+  @keyframes velin{0%{transform:translateX(-115%)}100%{transform:none}}
+  @keyframes veluit{0%{transform:none}100%{transform:translateX(115%) rotate(4deg)}}
+  @keyframes draai{50%{transform:scaleX(-.35)}}
+  @keyframes knipgroen{50%{box-shadow:inset 0 0 0 5px rgba(255,255,255,.25), 0 5px 0 #555C66, 0 0 0 9px rgba(47,158,91,.4)}}
+
+  .knoppen[hidden]{display:none}
+  .knoppen{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+  .knoppen button{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--tekst);background:var(--tekst);color:#fff;border-radius:8px;padding:7px 14px}
+  :focus-visible{outline:3px solid #5B8DEF;outline-offset:2px}
+
+  #uitslag{margin-top:16px;border-top:1px solid var(--lijn);padding-top:14px}
+  #uitslag h3{font-family:Fredoka,ui-rounded,sans-serif;font-weight:500;font-size:20px;margin:0 0 8px}
+  #uitslag p{margin:0 0 10px;font-size:15px}
+  #uitslag .sterren{color:var(--geel);font-size:26px;letter-spacing:3px}
+  #uitslag .sterren i{font-style:normal;color:var(--lijn)}
+  #uitslag button{font:inherit;font-size:15px;cursor:pointer;border-radius:8px;padding:7px 14px;margin:4px 8px 0 0;border:1px solid var(--tekst);background:var(--kaart);color:var(--tekst)}
+  #uitslag button.hoofd{background:var(--tekst);color:#fff}
+
+  h2.recordkop{font-family:Fredoka,ui-rounded,sans-serif;font-weight:500;font-size:20px;margin:30px 0 8px}
+  #records{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .record{background:var(--kaart);border:1px solid var(--lijn);border-radius:12px;padding:10px 12px;font-size:14px}
+  .record b{display:block;font-family:Fredoka,ui-rounded,sans-serif;font-size:17px;font-weight:600}
+  .record .sterren{color:var(--geel);font-size:18px;letter-spacing:2px}
+  .record .sterren i{font-style:normal;color:var(--lijn)}
+  .record svg{width:15px;height:18px;vertical-align:-4px}
+
+  footer{margin-top:28px;font-size:13px;color:var(--zacht)}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="kop">
+      <a class="terug" href="../" aria-label="Terug naar Ik oefen" title="Terug naar Ik oefen"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="koptekst">
+        <h1>De Drukkerij</h1>
+        <p class="ondertitel">Zet het goede letterblokje in de zin en druk hem. Elke zin die in één keer goed is, wordt een krantje.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="kaart">
+    <div class="leskop">
+      <div class="niveaus" id="niveaus"></div>
+      <div class="rechts">
+        <span class="teller" id="teller" title="krantjes deze ronde"><span id="tellerkrant"></span><b id="krantjes">0</b><span class="reeks" id="reeks"></span></span>
+        <span id="voortgang">zin 1 van 12</span>
+      </div>
+    </div>
+
+    <div class="stapel" id="stapel" aria-label="jouw krantjes">
+      <span class="totaal" id="totaal"></span>
+      <svg class="deur" viewBox="0 0 32 44" aria-hidden="true"><rect x="2" y="2" width="28" height="42" rx="2" fill="#6E8B5E"/><rect x="5" y="5" width="22" height="39" rx="1" fill="#7FA06C"/><circle cx="23" cy="26" r="1.8" fill="#E8C65A"/><rect x="8" y="9" width="16" height="10" rx="1" fill="#2F9E5B"/><path d="M11 14h8m-3-3 3 3-3 3" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+
+    <div class="pers" id="pers">
+      <div class="kap"></div><div class="moer"></div><div class="hendel"></div>
+      <div class="zuil l"></div><div class="zuil r"></div>
+      <div class="velvak">
+        <div class="vel" id="vel" aria-live="polite"></div>
+        <div class="plaat" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="zetbak" id="zetbak" role="group" aria-label="letterblokjes"></div>
+
+    <p id="hint"></p>
+    <div id="balk"><span id="balkkrant"></span><div class="spoor" title="Op tijd en in één keer goed = een krantje"><i id="vulling"></i></div></div>
+
+    <div class="knoppen" id="knoppen"><button id="opnieuw">Begin opnieuw</button></div>
+    <div id="uitslag" hidden></div>
+  </div>
+
+  <h2 class="recordkop">Jouw records</h2>
+  <div id="records"></div>
+
+  <footer>Voortgang wordt op dit apparaat bewaard. Lees de zin en sleep of tik het letterblokje dat in het gat hoort. Met een toetsenbord kan het ook: 1, 2, 3 of 4. Op tijd en in één keer goed? Dan komt er een krantje op de stapel bij de uitgang.</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+var BEWAAR = "drukkerij-v1";
+var RONDE = 12;
+
+// Zinnen: het deel tussen haken is het gat. Korte zinnen met alledaagse werkwoorden.
+var SOORTEN = {
+  // persoonsvorm tegenwoordige tijd: stam + t, ook bij inversie (vind jij / vindt hij)
+  nu: {keuze:["d","t","dt"], zinnen:[
+    "Hij vin[dt] het boek mooi.", "Mijn zus wor[dt] morgen tien.", "Jij rij[dt] te hard.", "Opa hou[dt] van oude liedjes.",
+    "Het vuur bran[dt] fel.", "Wat vin[dt] hij van mijn tekening?", "Jij antwoor[dt] heel snel.", "Papa verbran[dt] de pannenkoek.",
+    "Wor[dt] het al donker?", "Oma bin[dt] een strik in mijn haar.", "Mijn broer wor[dt] later piloot.", "Hou[dt] je zus van paarden?",
+    "Ik vin[d] dit spel leuk.", "Vin[d] jij dit spel leuk?", "Wor[d] jij later dokter?", "Ik rij[d] op mijn nieuwe fiets.",
+    "Ik wor[d] morgen negen.", "Rij[d] je mee naar het strand?", "Ik antwoor[d] meteen.", "Ik bin[d] de ballon vast.",
+    "Vin[d] je het koud?", "Ik verbran[d] mijn tong aan de soep.", "Ik hou[d] de deur open.",
+    "Het ijs smel[t] in de zon.", "De hond bij[t] niet.", "Ik zi[t] naast Sem.", "Hij praa[t] te veel.",
+    "Ee[t] jij graag vis?", "Ik wach[t] op de bus.", "Lot laa[t] de hond uit.", "Lot ze[t] thee voor oma.",
+    "Mijn hart klop[t] snel.", "Wee[t] jij het antwoord?"]},
+  // verleden tijd: 't kofschip, enkelvoud en meervoud
+  toen: {keuze:["de","te","den","ten"], zinnen:[
+    "Hij werk[te] de hele dag.", "Ik maak[te] een taart.", "Lisa fiets[te] naar school.", "Opa kook[te] soep.",
+    "Ik pak[te] mijn tas.", "De baby lach[te] naar mij.", "Ik wacht[te] op de trein.", "De bus stop[te] bij school.",
+    "Ik praat[te] met de juf.", "De hond blaf[te] naar de buurman.", "Ik hoop[te] op sneeuw.",
+    "Ik woon[de] in Utrecht.", "Sara speel[de] buiten.", "Hij bel[de] zijn vriend.", "Opa antwoord[de] niet.",
+    "Het meisje huil[de] even.", "Ik leer[de] voor de toets.", "Ik droom[de] van een draak.", "Ik teken[de] een paard.",
+    "Het vuur brand[de] lang.", "Mijn vader zwaai[de] naar ons.",
+    "Wij werk[ten] in de tuin.", "De kinderen lach[ten] hard.", "Wij wacht[ten] op de bus.", "De gasten pak[ten] hun koffers.",
+    "Wij fiets[ten] naar het bos.", "Mijn ouders kook[ten] samen.", "De vogels pik[ten] in het brood.", "Wij praat[ten] de hele avond.",
+    "Wij speel[den] verstoppertje.", "De meisjes zwaai[den] naar ons.", "Wij woon[den] in een flat.", "Jullie bel[den] te laat.",
+    "De jongens antwoord[den] goed.", "De kinderen leer[den] een liedje.", "Wij schilder[den] de schuur.", "De buren hoor[den] ons."]},
+  // voltooid deelwoord: -d of -t, ook zonder ge- (be-, ver-, her-)
+  gedaan: {keuze:["d","t","dt"], zinnen:[
+    "Ik heb hard gewerk[t].", "Wij hebben soep gemaak[t].", "Heb jij je tas gepak[t]?", "Ik heb lang gewach[t].",
+    "Mama heeft pasta gekook[t].", "De baby heeft gelach[t].", "Ik ben naar school gefiets[t].", "Ik heb het cadeau verstop[t].",
+    "Wij hebben de juf bedank[t].", "Heb je met haar gepraa[t]?", "Ik heb thee geze[t].", "Hij heeft de bal gestop[t].",
+    "Ik heb buiten gespeel[d].", "Wij hebben in Gouda gewoon[d].", "Heb jij opa gebel[d]?", "Hij heeft niet geantwoor[d].",
+    "De taart is verbran[d].", "Ik heb het je vertel[d].", "Heb jij al betaal[d]?", "Wij hebben het liedje herhaal[d].",
+    "Ik heb een paard geteken[d].", "Wat is er gebeur[d]?", "Ik heb haar meteen herken[d].", "Het hek is geschilder[d]."]},
+  // bijvoeglijk gebruikt voltooid deelwoord: de verbrande taart, de gepoetste schoenen
+  bijv: {keuze:["de","te","dde","tte"], zinnen:[
+    "Wie wil de verbran[de] taart?", "De geleen[de] fiets is rood.", "Ik hang de geteken[de] kaart op.", "Het geschilder[de] hek is groen.",
+    "De geopen[de] doos is leeg.", "Ik eet een gevul[de] koek.", "Het gespaar[de] geld zit in de pot.", "De verbran[de] koekjes zijn zwart.",
+    "De gepoets[te] schoenen glimmen.", "Het gekook[te] ei is nog warm.", "De gepak[te] koffer staat klaar.", "De geplak[te] tekening valt eraf.",
+    "De geplan[te] boom groeit snel.", "Waar is de verstop[te] sleutel?", "De gerook[te] vis is lekker.", "De gemaak[te] som klopt.",
+    "Ik drink de geze[tte] thee.", "De geple[tte] tomaat ligt op de grond.", "Het gere[dde] katje is blij."]}
+};
+var NIVEAUS = [
+  {titel:"Nu",          soort:"nu",     tijd:10000, kleur:"#2F7FC1"},
+  {titel:"Toen",        soort:"toen",   tijd:10000, kleur:"#C9553D"},
+  {titel:"Gedaan",      soort:"gedaan", tijd:10000, kleur:"#3A9D5D"},
+  {titel:"Bijvoeglijk", soort:"bijv",   tijd:12000, kleur:"#8752B0"},
+  {titel:"Alles",       soort:null,     tijd:12000, kleur:"#D9971A"}
+];
+var VOLGORDE = ["nu","toen","gedaan","bijv"];
+
+var data = {records:{}, niveau:0, stapel:[]};
+function laad(){
+  try{ var s = localStorage.getItem(BEWAAR); if (s) data = JSON.parse(s); }catch(e){}
+  if (!data || typeof data !== "object") data = {};
+  if (!data.records || typeof data.records !== "object") data.records = {};
+  if (!Array.isArray(data.stapel)) data.stapel = [];
+  if (typeof data.totaal !== "number") data.totaal = data.stapel.length;
+  if (typeof data.niveau !== "number" || !NIVEAUS[data.niveau]) data.niveau = 0;
+}
+function bewaar(){ try{ localStorage.setItem(BEWAAR, JSON.stringify(data)); }catch(e){} }
+
+function tussen(a, b){ return a + Math.floor(Math.random()*(b-a+1)); }
+function schud(a){ for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function $(id){ return document.getElementById(id); }
+function alle(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+
+// "Hij vin[dt] het boek mooi." → voor "Hij ", stuk "vin", antwoord "dt", na "", achter " het boek mooi."
+function leesZin(regel, soort){
+  var m = /^(.*?)(\S*)\[(\w+)\](\S*)(.*)$/.exec(regel);
+  return {voor:m[1], stuk:m[2], antwoord:m[3], na:m[4], achter:m[5], zin:m[1]+m[2]+m[3]+m[4]+m[5], soort:soort};
+}
+var ZINNEN = {};
+VOLGORDE.forEach(function(s){ ZINNEN[s] = SOORTEN[s].zinnen.map(function(r){ return leesZin(r, s); }); });
+
+// Een krantje (eigen tekening) met de naam van het niveau in de kop
+function krantje(niv, extra){
+  var n = NIVEAUS[niv] || NIVEAUS[0], t = n.titel.toUpperCase();
+  var pas = t.length > 5 ? ' textLength="19" lengthAdjust="spacingAndGlyphs"' : "";
+  return '<svg class="' + (extra || "") + '" viewBox="0 0 30 36" aria-hidden="true">'
+    + '<path d="M3 2H27V34H3Z" fill="#FCFAF3" stroke="#B5AD9C" stroke-width=".8"/>'
+    + '<rect x="5" y="4.5" width="20" height="7.5" rx="1" fill="' + n.kleur + '"/>'
+    + '<text x="15" y="10.4" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="5.6" fill="#fff"' + pas + ">" + t + "</text>"
+    + '<rect x="5.5" y="14.5" width="9" height="7.5" fill="' + n.kleur + '" opacity=".35"/>'
+    + '<path d="M16.5 15.2h8M16.5 17.9h8M16.5 20.6h8M5.5 25h19M5.5 27.6h19M5.5 30.2h13" stroke="#9A958A" stroke-width="1.1"/>'
+    + "</svg>";
+}
+
+/* ---------- een ronde maken ---------- */
+// n zinnen uit één soort, zo eerlijk mogelijk verdeeld over de antwoorden
+function kiesUit(soort, n){
+  var k = SOORTEN[soort].keuze, uit = [];
+  var groepen = schud(k.map(function(a){ return schud(ZINNEN[soort].filter(function(z){ return z.antwoord === a; })); }))
+    .filter(function(g){ return g.length; });
+  for (var i=0; uit.length<n && i<200; i++){
+    var g = groepen[i % groepen.length];
+    if (g.length) uit.push(g.pop());
+  }
+  return uit;
+}
+function maakRonde(){
+  var n = NIVEAUS[data.niveau], lijst = [];
+  if (n.soort === null){
+    VOLGORDE.forEach(function(s){ lijst = lijst.concat(kiesUit(s, RONDE/4)); });
+  } else {
+    var vorige = VOLGORDE.slice(0, VOLGORDE.indexOf(n.soort));
+    var herhaal = vorige.length ? 3 : 0;
+    lijst = kiesUit(n.soort, RONDE - herhaal);
+    for (var i=0;i<herhaal;i++) lijst = lijst.concat(kiesUit(vorige[tussen(0, vorige.length-1)], 1));
+  }
+  var gezien = {}, schoon = [];
+  lijst.forEach(function(z){ if (!gezien[z.zin]){ gezien[z.zin] = 1; schoon.push(z); } });
+  while (schoon.length < RONDE){
+    var s = n.soort || VOLGORDE[tussen(0,3)], z = ZINNEN[s][tussen(0, ZINNEN[s].length-1)];
+    if (!gezien[z.zin]){ gezien[z.zin] = 1; schoon.push(z); }
+  }
+  schud(schoon);
+  // de eerste zin gaat over het nieuwe van dit niveau
+  if (n.soort){
+    for (var j=0;j<schoon.length;j++) if (schoon[j].soort === n.soort){ var t = schoon[0]; schoon[0] = schoon[j]; schoon[j] = t; break; }
+  }
+  return schoon;
+}
+
+/* ---------- toestand ---------- */
+var zinnen = [], nr = 0, zin = null, bezig = false, fout = false, rondeNr = 0;
+var krantjes = 0, reeks = 0, balkTimer = null, start = 0, uitslagen = [], sleep = null;
+
+function wacht(){ return NIVEAUS[data.niveau].tijd; }
+function later(f, ms){ var r = rondeNr; setTimeout(function(){ if (r === rondeNr) f(); }, ms); }
+
+function startBalk(){
+  var b = $("balk"), v = $("vulling");
+  b.classList.remove("weg", "klaar", "verdiend");
+  v.style.transition = "none"; v.style.width = "100%";
+  void v.offsetWidth;
+  v.style.transition = "width " + wacht() + "ms linear"; v.style.width = "0%";
+  clearTimeout(balkTimer);
+  balkTimer = setTimeout(function(){ $("balk").classList.add("weg"); }, wacht());
+}
+function stopBalk(){
+  clearTimeout(balkTimer);
+  var v = $("vulling"); v.style.width = getComputedStyle(v).width; v.style.transition = "none";
+}
+function tekenTeller(bump){
+  $("krantjes").textContent = krantjes;
+  $("reeks").textContent = reeks >= 3 ? "🔥" + reeks : "";
+  if (bump){ var t = $("teller"); t.classList.remove("bump"); void t.offsetWidth; t.classList.add("bump"); }
+}
+function tekenStapel(nieuw){
+  var st = $("stapel");
+  alle("#stapel svg.kr").forEach(function(s){ s.parentNode.removeChild(s); });
+  // twee rijen van krantjes die elkaar half overlappen (21px per krantje)
+  var per = Math.max(6, Math.floor((st.clientWidth - 64) / 21));
+  var rijen = window.innerHeight < 700 ? 1 : 2;
+  var toon = data.stapel.slice(-rijen * per);
+  var html = toon.map(function(niv, i){ return krantje(niv, "kr"); }).join("");
+  st.insertAdjacentHTML("afterbegin", html);
+  alle("#stapel svg.kr").forEach(function(s, i){
+    var k = data.stapel.length - toon.length + i;
+    s.style.transform = "rotate(" + (((k * 37) % 9) - 4) + "deg)";
+  });
+  if (nieuw){ var l = alle("#stapel svg.kr"); if (l.length) l[l.length-1].classList.add("nieuw"); }
+  $("totaal").textContent = data.totaal > toon.length ? data.totaal : "";
+}
+
+function tekenZin(vol){
+  var gat = '<span class="gat' + (vol ? " vol" : "") + '" id="gat">' + (vol ? zin.antwoord : "") + "</span>";
+  var v = $("vel");
+  v.className = "vel";
+  v.innerHTML = '<span class="zin">' + zin.voor + '<span class="w">' + zin.stuk + gat + zin.na + "</span>" + zin.achter + "</span>";
+  v.setAttribute("aria-label", vol ? zin.zin : zin.voor + zin.stuk + " ... " + zin.na + zin.achter);
+}
+
+/* ---------- één zin ---------- */
+function toonZin(){
+  zin = zinnen[nr];
+  bezig = true; fout = false; start = Date.now();
+  $("hint").textContent = "";
+  $("voortgang").textContent = "zin " + (nr+1) + " van " + RONDE;
+  tekenZin(false);
+  var v = $("vel"); void v.offsetWidth; v.classList.add("in");
+  var k = SOORTEN[zin.soort].keuze;
+  $("zetbak").innerHTML = k.map(function(a, i){
+    return '<button class="blok" data-a="' + a + '" aria-label="' + a + '"><span class="nr">' + (i+1) + "</span>" + a + "</button>";
+  }).join("");
+  alle("#zetbak .blok").forEach(maakSleepbaar);
+  startBalk();
+}
+
+function kies(b){
+  if (!bezig || !b || b.disabled) return;
+  var a = b.getAttribute("data-a");
+  if (a === zin.antwoord){ goed(b); return; }
+  b.classList.remove("mis"); void b.offsetWidth; b.classList.add("mis");
+  if (fout) return;   // na een fout wiebelen de andere blokjes alleen
+  // fout: het gat wiebelt, het goede blokje licht groen op en het kind zet dat erin
+  fout = true; reeks = 0; tekenTeller(false);
+  stopBalk(); $("balk").classList.add("weg");
+  b.classList.add("uit"); b.disabled = true;
+  var v = $("vel"); v.classList.remove("in", "mis"); void v.offsetWidth; v.classList.add("mis");
+  alle("#zetbak .blok").forEach(function(x){ if (x.getAttribute("data-a") === zin.antwoord) x.classList.add("juist"); });
+}
+function goed(b){
+  bezig = false;
+  stopBalk();
+  var verdiend = !fout && Date.now() - start <= wacht();
+  uitslagen.push({zin:zin, krant:verdiend});
+  tekenZin(true);
+  alle("#zetbak .blok").forEach(function(x){ x.disabled = true; x.classList.remove("juist"); if (x !== b) x.classList.add("uit"); });
+  b.classList.add("weg");
+  // de pers drukt de zin
+  later(function(){ $("pers").classList.add("druk"); }, 280);
+  later(function(){ $("vel").classList.add("gedrukt"); }, 500);
+  later(function(){ $("pers").classList.remove("druk"); }, 640);
+  if (verdiend){
+    krantjes++; reeks++;
+    data.stapel.push(data.niveau);
+    data.totaal = (data.totaal || 0) + 1;
+    if (data.stapel.length > 300) data.stapel = data.stapel.slice(-300);
+    bewaar();
+    later(function(){
+      tekenStapel(true);
+      var bk = $("balk"); bk.classList.remove("verdiend"); void bk.offsetWidth; bk.classList.add("verdiend");
+      tekenTeller(true);
+    }, 900);
+  } else { reeks = 0; tekenTeller(false); }
+  $("hint").textContent = verdiend ? ["Goed zo!", "Super!", "Top!", "Knap!", "Gedrukt!"][tussen(0,4)] : "Goed zo!";
+  later(function(){ $("vel").classList.add("uit"); }, 1600);
+  later(volgende, 2000);
+}
+function volgende(){
+  nr++;
+  if (nr >= RONDE) klaar(); else toonZin();
+}
+
+/* ---------- slepen of tikken ---------- */
+function boven(x, y){
+  var g = $("gat"); if (!g) return false;
+  var r = g.getBoundingClientRect(), m = 30;
+  return x > r.left - m && x < r.right + m && y > r.top - m && y < r.bottom + m;
+}
+function stopSlepen(){
+  if (!sleep) return;
+  if (sleep.kloon && sleep.kloon.parentNode) sleep.kloon.parentNode.removeChild(sleep.kloon);
+  sleep.b.classList.remove("opgepakt");
+  if ($("gat")) $("gat").classList.remove("doel");
+  sleep = null;
+}
+function maakSleepbaar(b){
+  b.addEventListener("pointerdown", function(e){
+    if (!bezig || b.disabled || sleep || (e.pointerType === "mouse" && e.button !== 0)) return;
+    e.preventDefault();
+    sleep = {b:b, id:e.pointerId, x:e.clientX, y:e.clientY, kloon:null};
+    try{ b.setPointerCapture(e.pointerId); }catch(er){}
+  });
+  b.addEventListener("pointermove", function(e){
+    if (!sleep || sleep.b !== b || e.pointerId !== sleep.id) return;
+    var dx = e.clientX - sleep.x, dy = e.clientY - sleep.y;
+    if (!sleep.kloon && dx*dx + dy*dy > 64){
+      var r = b.getBoundingClientRect(), k = b.cloneNode(true);
+      k.classList.add("zweeft"); k.classList.remove("mis");
+      k.style.left = r.left + "px"; k.style.top = r.top + "px"; k.style.width = r.width + "px"; k.style.height = r.height + "px";
+      document.body.appendChild(k);
+      sleep.kloon = k; b.classList.add("opgepakt");
+    }
+    if (sleep.kloon){
+      sleep.kloon.style.transform = "translate(" + dx + "px," + dy + "px) scale(1.06)";
+      if ($("gat")) $("gat").classList.toggle("doel", boven(e.clientX, e.clientY));
+    }
+  });
+  b.addEventListener("pointerup", function(e){
+    if (!sleep || sleep.b !== b || e.pointerId !== sleep.id) return;
+    var gesleept = !!sleep.kloon, erin = gesleept && boven(e.clientX, e.clientY);
+    stopSlepen();
+    if (!gesleept || erin) kies(b);
+  });
+  b.addEventListener("pointercancel", stopSlepen);
+  b.addEventListener("click", function(e){ if (e.detail === 0) kies(b); });   // Enter/spatie op een blokje
+}
+
+/* ---------- ronde ---------- */
+function startRonde(){
+  rondeNr++;
+  stopSlepen();
+  zinnen = maakRonde(); nr = 0; krantjes = 0; reeks = 0; uitslagen = [];
+  $("pers").classList.remove("druk");
+  $("balkkrant").innerHTML = krantje(data.niveau);
+  $("uitslag").hidden = true;
+  $("zetbak").hidden = false;
+  $("knoppen").hidden = false;
+  tekenTeller(false);
+  toonZin();
+}
+function klaar(){
+  bezig = false; zin = null;
+  stopBalk(); $("balk").classList.add("klaar");
+  $("zetbak").hidden = true;
+  $("knoppen").hidden = true;
+  $("hint").textContent = "";
+  $("voortgang").textContent = "klaar";
+
+  var sterren = 1;
+  if (krantjes >= 9) sterren = 2;
+  if (krantjes >= RONDE) sterren = 3;
+  var oud = data.records[data.niveau];
+  data.records[data.niveau] = {
+    sterren: Math.max(oud ? oud.sterren : 0, sterren),
+    krantjes: Math.max(oud ? oud.krantjes : 0, krantjes)
+  };
+  bewaar();
+  tekenRecords();
+
+  var st = "";
+  for (var k=1;k<=3;k++) st += k <= sterren ? "★" : "<i>★</i>";
+  // terugblik: het vel wordt een krant met elke zin van deze ronde
+  var v = $("vel");
+  v.className = "vel krant";
+  v.removeAttribute("aria-label");
+  v.innerHTML = '<div class="titel"><span>De Drukkerij · ' + NIVEAUS[data.niveau].titel + '</span><span class="eindster" aria-label="' + sterren + ' sterren">' + st + "</span></div>"
+    + "<ol>" + uitslagen.map(function(u, i){
+      var z = u.zin;
+      return '<li class="' + (u.krant ? "" : "zonder") + '" style="animation-delay:' + (i * 0.06).toFixed(2) + 's"><span>'
+        + z.voor + z.stuk + "<b>" + z.antwoord + "</b>" + z.na + z.achter + "</span>" + krantje(data.niveau) + "</li>";
+    }).join("") + "</ol>";
+  void v.offsetWidth; v.classList.add("in");
+
+  var t = '<h3>Klaar! <span class="sterren">' + st + "</span></h3>";
+  t += "<p><b>" + krantjes + "</b> nieuwe krantjes op de stapel.</p>";
+  if (sterren === 1) t += "<p>Twee sterren haal je met 9 krantjes, drie sterren met alle " + RONDE + ".</p>";
+  else if (sterren === 2) t += "<p>Twee sterren! Druk alle " + RONDE + " krantjes voor drie sterren.</p>";
+  else t += "<p>Alle zinnen goed, drie sterren. Wat een drukker!</p>";
+  t += '<button class="hoofd" id="nogeens">Nog een keer</button>';
+  if (sterren >= 2 && NIVEAUS[data.niveau+1]) t += '<button id="verder">Verder: ' + NIVEAUS[data.niveau+1].titel + " →</button>";
+  var u = $("uitslag"); u.innerHTML = t; u.hidden = false;
+  $("nogeens").onclick = startRonde;
+  if ($("verder")) $("verder").onclick = function(){ data.niveau++; bewaar(); tekenNiveaus(); startRonde(); };
+}
+
+function tekenNiveaus(){
+  var box = $("niveaus"); box.innerHTML = "";
+  NIVEAUS.forEach(function(n, i){
+    var b = document.createElement("button");
+    b.textContent = n.titel;
+    if (i === data.niveau) b.className = "aan";
+    b.onclick = function(){ data.niveau = i; bewaar(); tekenNiveaus(); startRonde(); };
+    box.appendChild(b);
+  });
+}
+function tekenRecords(){
+  $("records").innerHTML = NIVEAUS.map(function(n, i){
+    var r = data.records[i], st = "";
+    for (var k=1;k<=3;k++) st += (r && r.sterren >= k) ? "★" : "<i>★</i>";
+    return '<div class="record"><b>' + n.titel + '</b><span class="sterren">' + st + "</span><br>"
+      + (r ? "beste: " + r.krantjes + " " + krantje(i) : "nog niet gespeeld") + "</div>";
+  }).join("");
+}
+
+/* ---------- toetsenbord: 1 t/m 4 kiest een blokje ---------- */
+document.addEventListener("keydown", function(e){
+  if (!bezig || e.ctrlKey || e.metaKey || e.altKey) return;
+  var n = parseInt(e.key, 10);
+  if (n >= 1 && n <= 4){
+    var b = alle("#zetbak .blok")[n-1];
+    if (b){ e.preventDefault(); kies(b); }
+  }
+});
+
+/* ---------- start ---------- */
+laad();
+$("tellerkrant").innerHTML = krantje(0);
+tekenNiveaus();
+tekenRecords();
+tekenStapel(false);
+$("opnieuw").onclick = startRonde;
+window.addEventListener("resize", function(){ tekenStapel(false); });
+startRonde();
+})();
+</script>
+</html>

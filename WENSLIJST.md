@@ -25,12 +25,13 @@ Spelideeën voor Ik oefen. De skill `spelideeen` vult aan, de dagelijkse workflo
 - Bronnen: https://www.fisme.science.uu.nl/publicaties/literatuur/2011_vb_31_ballering_het_metriek_stelsel.pdf · https://panamaconferentie.sites.uu.nl/wp-content/uploads/sites/22/2026/06/4.7-meetonderwijs.pdf
 - Gebouwd: /dev/maten/
 
-## [ ] werkwoorden — De Drukkerij (groep 7–8, taal)
+## [x] werkwoorden — De Drukkerij (groep 7–8, taal)
 - Leerdoel: werkwoordspelling: persoonsvorm tegenwoordige tijd (ik vind, hij vindt, vind jij), verleden tijd ('t kofschip: werkte/woonde), voltooid deelwoord (gewerkt/gewoond, verbrand), en bijvoeglijk gebruikt voltooid deelwoord (de verbrande taart).
 - Spel: Een zetbak met loden letterblokjes en een drukpers. Op het vel staat een korte zin met een gat: "Hij vin_ het boek mooi." Onder de pers liggen de mogelijke blokjes (d / t / dt, of de / te / den / ten); het kind sleept of tikt het goede blokje in het gat, en de pers drukt de zin. Toetsen 1–4 kiezen een blokje. Fout: het gat wiebelt, het goede blokje licht groen op en het kind zet dat erin. Geen regeltekst in beeld; zinnen kort en met alledaagse werkwoorden.
 - Niveaus: Nu (persoonsvorm tegenwoordige tijd, ook inversie "word jij") → Toen (verleden tijd: -de/-te/-den/-ten) → Gedaan (voltooid deelwoord: -d/-t, ook ge- weglaten bij be/ver/her) → Bijvoeglijk (de verbrande/gepoetste ...) → Alles.
 - Beloning: een **krantje** dat op de stapel bij de uitgang komt (titel met de naam van het niveau), blijvend.
 - Bronnen: https://maken.wikiwijs.nl/27782/Leerlijn_werkwoordspelling · https://info.snappet.org/wp-content/uploads/2024/05/Opzoekboekje-Werkwoordspelling-groep-7_8.pdf
+- Gebouwd: https://dev.ik-oefen.nl/werkwoorden/
 
 ## [x] zinsdelen — De Haven (groep 7–8, taal)
 - Leerdoel: redekundig ontleden: zinnen in zinsdelen knippen, en persoonsvorm, onderwerp, gezegde en lijdend voorwerp aanwijzen.

@@ -25,6 +25,7 @@ Kleine oefenspelletjes voor kinderen (basisschoolleeftijd), live op https://ik-o
 | `grafieken/` | Het Weerstation — grafieken en tabellen: staafjes, lijn, aanvullen, verschil, gemiddelde |
 | `tijdvakken/` | Het Museum — de tien tijdvakken van de geschiedenis: voorwerpen naar de goede zaal brengen |
 | `engels/` | Het Vliegveld — Engelse woorden: pak de koffer met het goede plaatje, of typ het woord |
+| `werkwoorden/` | De Drukkerij — werkwoordspelling: d/t/dt, -de/-te, voltooid deelwoord, bijvoeglijk (de verbrande taart) |
 | `fonts/` | Zelf gehoste Fredoka (`fredoka.css` + woff2 + `OFL-fredoka.txt`) |
 | `robots.txt`, `sitemap.xml` | Vindbaarheid (dev staat op een eigen domein met noindex) |
 | `WENSLIJST.md` | Spelideeën (alleen op de dev-branch), bijgehouden door de pijplijn |
@@ -210,6 +211,16 @@ Kleine oefenspelletjes voor kinderen (basisschoolleeftijd), live op https://ik-o
 - Fout bij kiezen: de koffer wiebelt en wordt vaag, de goede koffer licht groen op en het kind tikt hem aan. Goed: de koffer gaat omhoog, dan rolt de band verder.
 - Beloning: een **paspoortstempel** (ronde stempel met icoon, kleur per soort, scheef gezet) in het paspoort boven de hal: twee bladzijden van 5×2, de nieuwste 20 + totaal. Op tijd (8 s, Familie 10 s, Typen 8 s + 1,5 s per letter) en in één keer goed. ★★ 9, ★★★ 12. Einde ronde: sterren op het bord en elk woord als kaartje met plaatje (en stempel als verdiend).
 - Layout: alles onder elkaar, koffers `clamp(84px, 24vw, 128px)` + `--extra = clamp(0px, 100svh - 880px, 240px)`; bij Typen en `(max-height:900px) and (min-width:700px)` hal links en toetsen rechts.
+
+## De Drukkerij (werkwoordspelling)
+
+- Een drukpers (HTML/CSS): kap met hendel, twee zuilen, en een vel met de zin; daaronder een houten zetbak met loden letterblokjes (knoppen, vaste volgorde, nummertje 1–4). Bovenaan de stapel krantjes bij de uitgang.
+- Zinnen in `SOORTEN` als `"Hij vin[dt] het boek mooi."`: het deel tussen haken is het gat, direct na de stam zonder de laatste d/t (`vin[dt]`, `praa[t]`, `praat[te]`, `geplan[te]`). Korte zinnen, alledaagse werkwoorden, geen v/z-stammen (leefde, verhuisde: de stam staat niet in de zin) en geen "zij" in de verleden tijd (enkelvoud of meervoud?).
+- Niveaus: Nu (d / t / dt, ook inversie: vind jij, wordt het, houdt je zus) → Toen (de / te / den / ten) → Gedaan (d / t / dt, ook zonder ge-) → Bijvoeglijk (de / te / dde / tte: verbrande, gepoetste, gezette, geredde) → Alles (3 per soort). Vanaf niveau 2: 9 van het niveau + 3 herhaling, de eerste altijd van het niveau; per soort eerlijk verdeeld over de antwoorden.
+- Sleep een blokje naar het gat (pointer events met capture, een zwevende kopie, het gat licht geel op; loslaten tot 30px naast het gat telt) of tik het aan; toetsen 1–4. Fout: het gat wiebelt rood, het blokje wordt vaag, het goede blokje licht groen op en het kind zet dat erin (andere blokjes wiebelen alleen). Geen regeltekst of uitleg.
+- Goed: de letters komen in het gat, de drukplaat zakt op het vel (de hendel draait) en de zin staat er daarna in zwarte inkt met het antwoord rood; dan schuift het vel weg en komt het volgende binnen.
+- Beloning: een **krantje** (eigen SVG, kop in de kleur van het niveau met de niveaunaam) op de stapel (nieuwste 1 of 2 rijen + totaal), op tijd (10 s, Bijvoeglijk en Alles 12 s) en in één keer goed. ★★ 9, ★★★ 12. Einde ronde: het vel wordt een krant met de sterren in de kop en elke zin van de ronde, het antwoord rood en een krantje erachter als verdiend; zetbak en balk verdwijnen.
+- Layout: alles onder elkaar (past op 1366×650); op hoge schermen vanaf 600px breed groeien zin en blokjes mee via `--extra = clamp(0px, 100svh - 860px, 300px)`. Het vel heeft een vaste minimale hoogte van twee regels.
 
 ## Lessen uit de spellen (ontwerp)
 
