@@ -60,16 +60,26 @@ async function ping() {
   if (!existsSync(todoFile)) return warn("nothing prepared");
   const t = JSON.parse(readFileSync(todoFile, "utf8"));
   if (!t.urlList.length) return console.log("IndexNow: nothing changed");
+  // Retry for ~10 minutes on 403 (a new key isn't verified yet: IndexNow checks the key file a few minutes after the
+  // first request), 429 and 5xx. The hashes are already live with this deploy, so URLs that still fail here aren't
+  // retried by the next deploy: the warning names them so they can be resent by hand.
+  const wait = (s) => new Promise((r) => setTimeout(r, s * 1000));
   for (let i = 0; i < t.urlList.length; i += 10000) {
     const urlList = t.urlList.slice(i, i + 10000);
-    try {
-      const r = await fetch("https://api.indexnow.org/indexnow", {
-        method: "POST", headers: { "content-type": "application/json; charset=utf-8" },
-        body: JSON.stringify({ host: t.host, key: t.key, keyLocation: t.keyLocation, urlList }),
-      });
-      if (r.status === 200 || r.status === 202) console.log(`IndexNow: sent ${urlList.length} URLs (HTTP ${r.status})`);
-      else warn(`HTTP ${r.status} for ${urlList.length} URLs: ${(await r.text()).slice(0, 200)}`);
-    } catch (e) { warn(String(e?.message || e)); }
+    let last = "";
+    for (const pause of [0, 30, 60, 120, 180, 240]) {
+      if (pause) { console.log(`IndexNow: ${last}; retrying in ${pause} s`); await wait(pause); }
+      try {
+        const r = await fetch("https://api.indexnow.org/indexnow", {
+          method: "POST", headers: { "content-type": "application/json; charset=utf-8" },
+          body: JSON.stringify({ host: t.host, key: t.key, keyLocation: t.keyLocation, urlList }),
+        });
+        if (r.status === 200 || r.status === 202) { console.log(`IndexNow: sent ${urlList.length} URLs (HTTP ${r.status})`); last = ""; break; }
+        last = `HTTP ${r.status}: ${(await r.text()).slice(0, 200)}`;
+        if (!(r.status === 403 || r.status === 429 || r.status >= 500)) break;   // 400/422: retrying won't help
+      } catch (e) { last = String(e?.message || e); }
+    }
+    if (last) warn(`not sent (${urlList.length} URLs, e.g. ${urlList.slice(0, 3).join(" ")}): ${last}`);
   }
 }
 
