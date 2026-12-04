@@ -26,6 +26,7 @@ Kleine oefenspelletjes voor kinderen (basisschoolleeftijd), live op https://ik-o
 | `tijdvakken/` | Het Museum — de tien tijdvakken van de geschiedenis: voorwerpen naar de goede zaal brengen |
 | `engels/` | Het Vliegveld — Engelse woorden: pak de koffer met het goede plaatje, of typ het woord |
 | `werkwoorden/` | De Drukkerij — werkwoordspelling: d/t/dt, -de/-te, voltooid deelwoord, bijvoeglijk (de verbrande taart) |
+| `spiegelen/` | Het Spiegelpaleis — spiegelen en symmetrie: figuur afmaken in een staande, liggende of schuine spiegel, spiegelas zoeken |
 | `fonts/` | Zelf gehoste Fredoka (`fredoka.css` + woff2 + `OFL-fredoka.txt`) |
 | `robots.txt`, `sitemap.xml` | Vindbaarheid (dev staat op een eigen domein met noindex) |
 | `WENSLIJST.md` | Spelideeën (alleen op de dev-branch), bijgehouden door de pijplijn |
@@ -222,6 +223,15 @@ Kleine oefenspelletjes voor kinderen (basisschoolleeftijd), live op https://ik-o
 - Beloning: een **krantje** (eigen SVG, kop in de kleur van het niveau met de niveaunaam) op de stapel (nieuwste 1 of 2 rijen + totaal), op tijd (10 s, Bijvoeglijk en Alles 12 s) en in één keer goed. ★★ 9, ★★★ 12. Einde ronde: het vel wordt een krant met de sterren in de kop en elke zin van de ronde, het antwoord rood en een krantje erachter als verdiend; zetbak en balk verdwijnen.
 - Layout: alles onder elkaar (past op 1366×650); op hoge schermen vanaf 600px breed groeien zin en blokjes mee via `--extra = clamp(0px, 100svh - 860px, 300px)`. Het vel heeft een vaste minimale hoogte van twee regels.
 
+## Het Spiegelpaleis (spiegelen)
+
+- Eén SVG (viewBox `0 0 360 360`): een vloer van 8×8 hokjes (40, rand 20) met een spiegel als lijn (`spiegel(as, p)`: `V` staand in het midden, `H` liggend, `D1` schuin van linksboven, `D2` schuin van rechtsboven). De kant waar je mag tikken is iets lichter; hokjes op de schuine lijn doen niets. Daarboven de kroonluchter.
+- Spiegelen: aan één kant staat een figuur van gekleurde hokjes (aaneengesloten, niet alles tegen de lijn, en verschuiven geeft nooit hetzelfde als spiegelen). Tik de hokjes aan de andere kant aan; een goed hokje kleurt meteen mee, zijn ze er allemaal, dan flonkert de spiegel (geen OK-knop). Een verkeerd hokje is meteen fout: het knippert rood, de hokjes die nog missen krijgen een groene rand en het kind tikt ze aan. Toetsen: pijltjes zetten een gele cursor, Enter tikt aan.
+- Welke as?: een vorm uit `VORMEN` (hart, vlinder, letters, vis, huisje, hoek, trap, vlag …), gedraaid of omgeklapt; `assenVan()` rekent uit welke spiegelassen hij heeft en alleen vormen met precies één as of geen as doen mee. Drie gestippelde lijnen (staand, liggend en één schuine, met nummertjes) en vier knoppen eronder met dezelfde lijn als icoontje plus ⊘ (geen as); tik een knop of de lijn zelf, toetsen 1–4. Per ronde 3 staand, 3 liggend, 3 schuin, 3 geen, nooit twee keer hetzelfde achter elkaar, de eerste staand. Fout: de vorm wiebelt, de knop wordt vaag, de goede knop en lijn lichten groen op en het kind tikt die aan.
+- Niveaus: Spiegel rechts (staand, figuur links, 3–5 hokjes) → Spiegel onder (liggend, figuur boven, 3–5) → Grotere figuren (om en om staand/liggend, beide kanten, 6–9) → Welke as? → Schuine lijn (D1/D2, beide kanten, 3–6). Geen herhaling uit andere niveaus (tikken en kiezen door elkaar verwart). Eerste vraag klein.
+- Beloning: een **kristal** (prisma in de kleur van de figuur, glinstert en zwaait zachtjes) aan de kroonluchter (nieuwste 24 + totaal), op tijd (spiegelen 4 s + 1,5 s per hokje, schuin 5 s + 2 s per hokje, Welke as? 8 s) en in één keer goed. ★★ 9, ★★★ 12. Einde ronde: een spiegel met sterren in de zaal, de kristallen van de ronde erboven en elke vraag als klein plaatje met kristal eronder.
+- Layout: de zaal is `clamp(250px, 100svh - 470px, 560px)` breed (met knoppen `100svh - 540px`); bij `(max-height:901px) and (min-width:600px)` zaal links en knoppen, balk en terugblik rechts.
+
 ## Lessen uit de spellen (ontwerp)
 
 - **Weinig tekst, geen uitleg.** Een kind in groep 3 leest nog niet vlot: geen uitlegzinnen of hulptekst in beeld, alleen korte labels ("Betaal") en lof ("Goed zo!"). Liever een hulpmiddel weglaten dan het uitleggen; hulp alleen als erom gevraagd wordt.
@@ -233,6 +243,7 @@ Kleine oefenspelletjes voor kinderen (basisschoolleeftijd), live op https://ik-o
 
 ## Lessen uit de spellen (techniek)
 
+- Een `linearGradient` met standaard `objectBoundingBox` werkt niet op een rechte staande of liggende lijn (bbox zonder breedte): de lijn wordt onzichtbaar. Gebruik een vaste kleur of `userSpaceOnUse`.
 - `hidden` verliest van een `display:flex/grid` in de CSS: zet er `.x[hidden]{display:none}` bij.
 - **Schalen met de schermhoogte, niet met het apparaat.** Het hoofdbeeld (klok, kaart) of de bediening (toetsen, geld) schaalt met `clamp(min, (100svh - X) * …, max)`, met X gemeten, zodat de bediening zonder scrollen in beeld blijft. Is het scherm te laag om alles onder elkaar te laten passen (en breed genoeg), dan komt het beeld links en de bediening rechts. Telefoon (smal) blijft onder elkaar. Grenzen per spel staan bij het spel.
 - **Kop in elk spel**: `.koptekst` om h1 + ondertitel; terugknop midden op de titelregel (`margin-top:calc(clamp(28px,6vw,40px) * .75 - 20px)`); ondertitel naast de titel bij `(max-height:901px) and (min-width:600px)`, anders eronder.

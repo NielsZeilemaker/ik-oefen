@@ -79,7 +79,8 @@ Spelideeën voor Ik oefen. De skill `spelideeen` vult aan, de dagelijkse workflo
 - Beloning: een **mozaïektegel** die een stuk van een mozaïekmuur kleurt (eigen palet per dag), blijvend; nieuwste 20 + totaal.
 - Bronnen: https://www.slo.nl/publish/pages/6443/tussendoelen-domein-verhoudingen-alle-leerjaren-en-1s.pdf · https://www.fi.uu.nl/rekenweb/
 
-## [ ] spiegelen — Het Spiegelpaleis (groep 5–6, rekenen-wiskunde)
+## [x] spiegelen — Het Spiegelpaleis (groep 5–6, rekenen-wiskunde)
+- Gebouwd: https://dev.ik-oefen.nl/spiegelen/
 - Leerdoel: symmetrie: de spiegeling van een figuur in een spiegellijn (verticaal, horizontaal, schuin), symmetrieassen herkennen en een figuur aanvullen.
 - Spel: Een zaal met een spiegel in het midden (een lijn op een raster van hokjes). Aan één kant staat een figuur van gekleurde hokjes; het kind tikt de hokjes aan de andere kant die in de spiegel moeten verschijnen (klopt het geheel, dan flonkert de spiegel; geen OK-knop). Bij "Welke as?" staat een vorm (vlinder, hart, letter) en tikt het kind de spiegelas aan uit drie lijnen. Fout: de goede hokjes of lijn lichten groen op en het kind tikt ze aan.
 - Niveaus: Spiegel rechts (verticale lijn, 3–5 hokjes) → Spiegel onder (horizontale lijn) → Grotere figuren → Welke as? (kies de symmetrieas, ook "geen as") → Schuine lijn (spiegellijn diagonaal).
