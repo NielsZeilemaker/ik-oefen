@@ -36,6 +36,8 @@ jobs:
             echo "DEV=-" >> "$GITHUB_ENV"
           fi
       - run: python3 main/hulpmiddelen/publiceer.py main "$DEV" _site _site_dev
+      # IndexNow (Bing, Yandex, ...): sleutelbestand + lijst met nieuwe/gewijzigde pagina's van ik-oefen.nl, na de deploy gemeld
+      - run: node main/hulpmiddelen/indexnow.mjs prepare _site https://ik-oefen.nl 00846b2e4fcc743d61bbe88809d4d229
       # Cloudflare Workers with static assets; secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID
       - run: cp main/wrangler.jsonc main/wrangler.dev.jsonc .
       - name: main → ik-oefen.nl
@@ -45,6 +47,7 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: "4"
           command: deploy
+      - run: node main/hulpmiddelen/indexnow.mjs ping _site
       - name: dev → dev.ik-oefen.nl
         uses: cloudflare/wrangler-action@v3
         with:
