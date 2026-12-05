@@ -2,7 +2,8 @@
 
 Spelideeën voor Ik oefen. De skill `spelideeen` vult aan, de dagelijkse workflow bouwt een willekeurig open idee (`[ ]`) met de skill `nieuw-spel` en zet het dan op `[x]`. `[!]` = bouwen lukte niet (reden eronder). Wil je een idee niet: haal het weg of zet het op `[-]`.
 
-## [ ] breuken — De Bakkerij (groep 6–7, rekenen)
+## [x] breuken — De Bakkerij (groep 6–7, rekenen)
+- Gebouwd: https://dev.ik-oefen.nl/breuken/
 - Leerdoel: breuken als deel van een geheel (halven t/m achtsten), gelijkwaardige breuken (1/2 = 2/4 = 4/8), breuken vergelijken, en een breuk van een aantal (1/3 van 12).
 - Spel: Op het bestelbriefje staat een breuk, bijv. 3/4. Op de toonbank staat een ronde taart, in gelijke stukken gesneden; het kind tikt stukken aan om er slagroom op te doen, tot precies 3/4 belegd is (geen OK-knop: klopt het, dan gaat de taart de oven in). Te veel: de taart wiebelt en het laatste stuk gaat terug. Bij "Gelijk" is de taart anders gesneden dan de breuk (1/2 op een taart in achtsten). Bij "Van een aantal" liggen er koekjes op een bakplaat en tik je 1/3 ervan aan.
 - Niveaus: Halven en kwarten (taart in 2 of 4) → Tot achtsten (3, 5, 6, 8 stukken) → Gelijk (breuk ≠ snijwijze, bijv. 2/3 op 6 stukken) → Wie meer? (twee taarten met een breuk, tik de grootste; ook 3/4 tegen 5/8) → Van een aantal (1/2, 1/3, 1/4, 3/4 van 8–24 koekjes).

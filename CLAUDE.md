@@ -27,6 +27,7 @@ Kleine oefenspelletjes voor kinderen (basisschoolleeftijd), live op https://ik-o
 | `engels/` | Het Vliegveld — Engelse woorden: pak de koffer met het goede plaatje, of typ het woord |
 | `werkwoorden/` | De Drukkerij — werkwoordspelling: d/t/dt, -de/-te, voltooid deelwoord, bijvoeglijk (de verbrande taart) |
 | `spiegelen/` | Het Spiegelpaleis — spiegelen en symmetrie: figuur afmaken in een staande, liggende of schuine spiegel, spiegelas zoeken |
+| `breuken/` | De Bakkerij — breuken: stukken taart beleggen (halven t/m achtsten, gelijkwaardig), wie meer?, een breuk van een aantal koekjes |
 | `fonts/` | Zelf gehoste Fredoka (`fredoka.css` + woff2 + `OFL-fredoka.txt`) |
 | `robots.txt`, `sitemap.xml` | Vindbaarheid (dev staat op een eigen domein met noindex) |
 | `WENSLIJST.md` | Spelideeën (alleen op de dev-branch), bijgehouden door de pijplijn |
@@ -231,6 +232,15 @@ Kleine oefenspelletjes voor kinderen (basisschoolleeftijd), live op https://ik-o
 - Niveaus: Spiegel rechts (staand, figuur links, 3–5 hokjes) → Spiegel onder (liggend, figuur boven, 3–5) → Grotere figuren (om en om staand/liggend, beide kanten, 6–9) → Welke as? → Schuine lijn (D1/D2, beide kanten, 3–6). Geen herhaling uit andere niveaus (tikken en kiezen door elkaar verwart). Eerste vraag klein.
 - Beloning: een **kristal** (prisma in de kleur van de figuur, glinstert en zwaait zachtjes) aan de kroonluchter (nieuwste 24 + totaal), op tijd (spiegelen 4 s + 1,5 s per hokje, schuin 5 s + 2 s per hokje, Welke as? 8 s) en in één keer goed. ★★ 9, ★★★ 12. Einde ronde: een spiegel met sterren in de zaal, de kristallen van de ronde erboven en elke vraag als klein plaatje met kristal eronder.
 - Layout: de zaal is `clamp(250px, 100svh - 470px, 560px)` breed (met knoppen `100svh - 540px`); bij `(max-height:901px) and (min-width:600px)` zaal links en knoppen, balk en terugblik rechts.
+
+## De Bakkerij (breuken)
+
+- Eén SVG (viewBox `0 0 400 300`): tegelmuur, toonbank onderaan, links het bestelbriefje met de breuk (bij Van een aantal ook "van 12"), rechts de taart van boven (`taartHtml(cx, cy, r, n, rot)`: n stukken, stuk 0 begint bij hoek `rot`, 0 = boven) of de bakplaat met koekjes (`bakplaatHtml(N)`, kolommen 6/5/4/3, hooguit 4 rijen). De nieuwe bestelling schuift van links binnen, de klare naar rechts weg.
+- Tik een stuk aan: slagroom met aardbeien erop (nog eens tikken haalt het eraf, geen fout). Toetsen: → (of ↑, spatie) het volgende stuk, ← (of ↓, ⌫) het laatste terug. Precies goed telt na 0,9 s rust (geen OK-knop). Te veel: de taart wiebelt, het laatste stuk gaat terug, groene stippelrandjes om de stukken die er nu op liggen, en het telt als fout. Nergens een lopende telling.
+- Niveaus: Half en kwart (taart in 2 of 4, de breuk = de snijwijze) → Tot achtsten (3, 5, 6 of 8 stukken) → Gelijk (`GELIJK`: de breuk past niet bij de snijwijze, 1/2 op 8 stukken, maar ook 4/8 op 4 stukken) → Wie meer? (twee briefjes met een taart eronder, tik de grootste; 4 met gelijke noemer, 4 met gelijke teller, 4 anders, verschil minstens 1/12, 6 keer links en 6 keer rechts; toetsen 1/2 of ← →) → Van een aantal (1/2, 1/3, 1/4, 3/4, 2/3 van 8–24 koekjes, roze glazuur). Tot achtsten en Gelijk: 9 + 3 herhaling van het niveau ervoor; Wie meer? en Van een aantal geen herhaling (kiezen en tikken door elkaar verwart). De eerste vraag is makkelijk.
+- Wie meer?: de taarten zijn eerst heel en ongesneden; na een keuze (goed of fout) worden ze gesneden en krijgen ze hun stukken slagroom, zodat je ziet waarom. Fout: de taart wiebelt en wordt vaag, een groene ring knippert om de goede en het kind tikt die aan.
+- Beloning: een **taart in de vitrine** (versiering per niveau: aardbeien, chocolade met kers, citroen, bosbessen, roze met koekje), op tijd (8/9/10/8/12 s; taart +0,7 s en koekjes +0,6 s per tik boven 4) en in één keer goed. De vitrine toont de nieuwste 12 (op twee planken van 6 onder 600px breed) + totaal. ★★ 9, ★★★ 12. Einde ronde: een krijtbord met sterren, de taarten van de ronde op de toonbank en elke bestelling als kaartje (`3/4 = 6/8`, `3/4 > 5/8`, `1/3 van 12 = 4`).
+- Layout: alles onder elkaar; de bakkerij is `clamp(280px, (100svh - 350px) * 4/3, 640px)` breed.
 
 ## Lessen uit de spellen (ontwerp)
 

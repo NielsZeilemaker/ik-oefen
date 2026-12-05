@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>De Bakkerij — breuken oefenen</title>
+<meta name="description" content="Oefen breuken met De Bakkerij: doe slagroom op precies drie kwart van de taart, zoek welke taart meer is en versier een derde van de koekjes. Elke taart die je in één keer goed hebt, komt in je vitrine. Gratis, zonder cookies, tracking of reclame.">
+<link rel="canonical" href="https://ik-oefen.nl/breuken/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Ik oefen">
+<meta property="og:title" content="De Bakkerij — breuken oefenen">
+<meta property="og:description" content="Oefen breuken met De Bakkerij: doe slagroom op precies drie kwart van de taart, zoek welke taart meer is en versier een derde van de koekjes. Elke taart die je in één keer goed hebt, komt in je vitrine. Gratis, zonder cookies, tracking of reclame.">
+<meta property="og:url" content="https://ik-oefen.nl/breuken/">
+<link rel="stylesheet" href="../fonts/fredoka.css">
+<style>
+  :root{
+    --papier:#FFF5EA;
+    --kaart:#FFFDF9;
+    --kaart2:#F7E9DA;
+    --tekst:#4A2C1E;
+    --zacht:rgba(74,44,30,.64);
+    --lijn:rgba(74,44,30,.15);
+    --deeg:#F2C46D;
+    --korst:#C98A3E;
+    --room:#FFFAF2;
+    --aardbei:#E5404F;
+    --koek:#D9984F;
+    --glazuur:#F58FB3;
+    --hout:#C98A53;
+    --goed:#2F9E5B;
+    --rood:#D9484F;
+    --geel:#F2B632;
+    --roze:#D2525F;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:linear-gradient(#FCE3D6, var(--papier) 38%, #F6EBDC);
+    background-attachment:fixed;
+    color:var(--tekst);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:16px;line-height:1.5;padding:20px 16px 48px;min-height:100vh;
+  }
+  .wrap{max-width:860px;margin:0 auto}
+  header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+  .kop{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:start}
+  .kop .terug{margin-top:calc(clamp(28px,6vw,40px) * .75 - 20px)}   /* midden op de regel van de titel */
+  @media (max-height:901px) and (min-width:600px){
+    .koptekst{display:flex;flex-wrap:wrap;align-items:center;column-gap:18px}
+    .koptekst .ondertitel{flex:1 1 260px;max-width:440px;margin:0}
+  }
+  .terug{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--tekst);border:1px solid var(--lijn);background:var(--kaart);text-decoration:none;transition:background .15s,border-color .15s}
+  .terug:hover{background:var(--kaart2);border-color:var(--tekst)}
+  h1{font-family:Fredoka,ui-rounded,system-ui,sans-serif;font-weight:600;font-size:clamp(28px,6vw,40px);margin:0}
+  .ondertitel{margin:2px 0 0;font-size:14px;color:var(--zacht)}
+
+  .kaart{background:var(--kaart);border:1px solid var(--lijn);border-radius:16px;padding:16px 16px 18px;box-shadow:0 2px 0 rgba(74,44,30,.06)}
+  /* één rij: niveauknoppen links, taarten en voortgang rechts */
+  .leskop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px;margin-bottom:6px}
+  .leskop .rechts{display:flex;align-items:center;gap:14px;margin-left:auto;font-size:13px;color:var(--zacht);white-space:nowrap}
+  .teller{display:inline-flex;align-items:center;gap:4px;font-family:Fredoka,ui-rounded,sans-serif;font-size:18px;font-weight:600;color:var(--tekst)}
+  .teller svg{width:22px;height:22px}
+  .teller.bump{animation:pop .45s}
+  .teller .reeks{font-size:15px;color:#D9581E;margin-left:4px}
+  .niveaus{display:contents}
+  .niveaus button{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--lijn);background:var(--kaart2);color:var(--tekst);border-radius:20px;padding:4px 12px}
+  .niveaus button.aan{background:var(--tekst);color:#fff;border-color:var(--tekst)}
+
+  /* de vitrine: elke taart die op tijd en in één keer goed was, staat hier blijvend. Vaste hoogte. */
+  .vitrine{position:relative;height:96px;margin-top:6px;border-radius:12px;overflow:hidden;padding:4px 54px 0 10px;
+    background:linear-gradient(115deg, rgba(255,255,255,.0) 30%, rgba(255,255,255,.55) 38%, rgba(255,255,255,0) 46%),
+      linear-gradient(#EAF4F6,#F7FBFB);
+    border:3px solid #B5743F;box-shadow:inset 0 0 0 2px rgba(255,255,255,.8)}
+  .vitrine .plank{display:flex;align-items:flex-end;gap:6px;height:44px;border-bottom:5px solid #D9B48A;padding-left:2px}
+  .vitrine .plank svg{width:34px;height:34px;flex:none;margin-bottom:-1px}
+  .vitrine .plank svg.nieuw{animation:inschuif .8s cubic-bezier(.2,.8,.3,1) both}
+  .vitrine .totaal{position:absolute;right:8px;bottom:8px;font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;font-size:15px;
+    background:rgba(255,253,249,.92);border-radius:10px;padding:0 8px;min-width:36px;text-align:center;z-index:2}
+  .vitrine .totaal:empty{display:none}
+  @media (min-width:600px){ .vitrine{height:58px} }
+  @keyframes inschuif{0%{transform:translateY(-30px) scale(.4);opacity:0}100%{transform:none;opacity:1}}
+
+  /* de bakkerij: één tekening, zo groot als in de hoogte past */
+  .speelveld{display:flex;flex-direction:column;align-items:center}
+  .bakkerij{display:block;width:clamp(280px, (100svh - 350px) * 4 / 3, 640px);max-width:100%;height:auto;margin:6px auto 0;border-radius:14px;
+    user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .bakkerij text{font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;text-anchor:middle;dominant-baseline:central}
+  .bakkerij .tikbaar{cursor:pointer}
+  #werk{transition:transform .45s cubic-bezier(.5,0,.8,.4)}
+  #werk.weg{transform:translateX(440px)}
+  #werk.binnen{animation:binnen .5s cubic-bezier(.2,.7,.3,1) both}
+  @keyframes binnen{0%{transform:translateX(-430px)}100%{transform:none}}
+  .schud{animation:wiebel .25s 2;transform-box:fill-box;transform-origin:50% 50%}
+  #briefje.nieuw{animation:flip .4s ease-out}
+  @keyframes flip{0%{transform:translateY(-14px);opacity:.2}100%{transform:none;opacity:1}}
+
+  /* een taart: stukken met slagroom en aardbeien */
+  .bord{fill:#F5EFE8;stroke:#DCCDBB;stroke-width:2}
+  .kantje{fill:none;stroke:#fff;stroke-width:5;stroke-dasharray:2 6;stroke-linecap:round}
+  .stuk .deeg{fill:var(--deeg)}
+  .stuk .room{fill:var(--room);opacity:0;transition:opacity .2s}
+  .stuk.vol .room{opacity:1}
+  .stuk .bes{transform:scale(0);transform-box:fill-box;transform-origin:50% 50%;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+  .stuk.vol .bes{transform:none}
+  .stuk .rand,.koek .rand{fill:none;stroke:var(--goed);stroke-width:4;stroke-dasharray:7 5;opacity:0}
+  .stuk.wijs .rand,.koek.wijs .rand{opacity:1}
+  .snee{stroke:#B47A36;stroke-width:2.2;stroke-linecap:round;transition:opacity .3s}
+  .taart.dicht .snee{opacity:0}
+  .korstrand{fill:none;stroke:var(--korst);stroke-width:6}
+  .taart.wenk .deeg{animation:wenk 1.4s ease-in-out infinite}
+  @keyframes wenk{50%{fill:#F8DA9A}}
+  .taart.klaar{animation:hup .5s ease-out;transform-box:fill-box;transform-origin:50% 50%}
+  @keyframes hup{40%{transform:scale(1.05)}}
+
+  /* koekjes op de bakplaat */
+  .koek .deeg{fill:var(--koek);stroke:#B5793A;stroke-width:2}
+  .koek .glazuur{opacity:0;transition:opacity .2s}
+  .koek.vol .glazuur{opacity:1}
+  .bakplaat.klaar{animation:hup .5s ease-out;transform-box:fill-box;transform-origin:50% 50%}
+
+  /* Wie meer?: twee kanten */
+  .kant.fout{opacity:.45;transition:opacity .3s}
+  .kant .ring{fill:none;stroke:var(--goed);stroke-width:5;opacity:0}
+  .kant.juist .ring,.kant.goed .ring{opacity:1}
+  .kant.juist .ring{animation:knipperring 1s ease-in-out infinite}
+  @keyframes knipperring{50%{opacity:.35}}
+
+  .ster{font-size:58px;fill:var(--geel);stroke:#B9861A;stroke-width:1.5}
+  .ster.uit{fill:#E2D9CF;stroke:#C7BBAE}
+  .ster,.mini{animation:stippop .5s ease-out both;transform-box:fill-box;transform-origin:50% 50%}
+  @keyframes stippop{0%{transform:scale(.2);opacity:0}100%{transform:none;opacity:1}}
+
+  #hint{text-align:center;min-height:1.8em;font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;font-size:20px;margin:4px 0 0}
+
+  /* tijdbalk: op tijd en in één keer goed = een taart */
+  #balk{display:flex;align-items:center;gap:10px;width:100%;max-width:340px;margin:2px auto 0;height:30px}
+  #balk svg{width:26px;height:26px;flex:none;transition:filter .3s,opacity .3s}
+  #balk .spoor{flex:1;height:12px;border-radius:6px;background:var(--kaart2);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}
+  #balk .spoor i{display:block;height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,#E5404F,#F2B632)}
+  #balk.weg svg{filter:grayscale(1);opacity:.4}
+  #balk.klaar{display:none}
+  #balk.verdiend svg{animation:pop .5s}
+
+  /* einde ronde: elke vraag als kaartje */
+  #terugblik[hidden]{display:none}
+  #terugblik{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;max-width:440px;margin-top:8px}
+  #terugblik div{font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;font-size:16px;background:var(--kaart2);border:1px solid var(--lijn);border-radius:8px;
+    padding:3px 8px;display:flex;align-items:center;gap:5px;white-space:nowrap;animation:erin .3s ease-out both}
+  #terugblik svg{width:24px;height:24px;flex:none}
+  #terugblik .zonder{padding-left:37px}
+  .breuk{display:inline-flex;flex-direction:column;align-items:center;line-height:1;font-size:13px;vertical-align:middle;margin:0 1px}
+  .breuk i{font-style:normal;padding:0 2px}
+  .breuk i:first-child{border-bottom:1.5px solid currentColor;padding-bottom:1px}
+  .breuk i:last-child{padding-top:1px}
+
+  @media (prefers-reduced-motion:reduce){
+    #werk.binnen,.schud,#briefje.nieuw,.taart.wenk .deeg,.taart.klaar,.bakplaat.klaar,.kant.juist .ring,.ster,.mini,
+    #terugblik div,#balk.verdiend svg,.teller.bump,.vitrine .plank svg.nieuw{animation:none}
+    #werk,.stuk .bes{transition:none}
+  }
+  @keyframes wiebel{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.4) rotate(-10deg)}100%{transform:scale(1)}}
+  @keyframes erin{0%{transform:translateY(16px);opacity:0}100%{transform:none;opacity:1}}
+
+  .knoppen[hidden]{display:none}
+  .knoppen{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+  .knoppen button{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--tekst);background:var(--tekst);color:#fff;border-radius:8px;padding:7px 14px}
+  :focus-visible{outline:3px solid #5B8DEF;outline-offset:2px}
+
+  #uitslag{margin-top:16px;border-top:1px solid var(--lijn);padding-top:14px}
+  #uitslag h3{font-family:Fredoka,ui-rounded,sans-serif;font-weight:500;font-size:20px;margin:0 0 8px}
+  #uitslag p{margin:0 0 10px;font-size:15px}
+  #uitslag .sterren{color:var(--geel);font-size:26px;letter-spacing:3px}
+  #uitslag .sterren i{font-style:normal;color:var(--lijn)}
+  #uitslag button{font:inherit;font-size:15px;cursor:pointer;border-radius:8px;padding:7px 14px;margin:4px 8px 0 0;border:1px solid var(--tekst);background:var(--kaart);color:var(--tekst)}
+  #uitslag button.hoofd{background:var(--tekst);color:#fff}
+
+  h2.recordkop{font-family:Fredoka,ui-rounded,sans-serif;font-weight:500;font-size:20px;margin:30px 0 8px}
+  #records{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .record{background:var(--kaart);border:1px solid var(--lijn);border-radius:12px;padding:10px 12px;font-size:14px}
+  .record b{display:block;font-family:Fredoka,ui-rounded,sans-serif;font-size:17px;font-weight:600}
+  .record .sterren{color:var(--geel);font-size:18px;letter-spacing:2px}
+  .record .sterren i{font-style:normal;color:var(--lijn)}
+  .record svg{width:20px;height:20px;vertical-align:-4px}
+
+  footer{margin-top:28px;font-size:13px;color:var(--zacht)}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="kop">
+      <a class="terug" href="../" aria-label="Terug naar Ik oefen" title="Terug naar Ik oefen"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="koptekst">
+        <h1>De Bakkerij</h1>
+        <p class="ondertitel">Lees het bestelbriefje en maak de taart. Elke taart die je in één keer goed hebt, komt in je vitrine.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="kaart">
+    <div class="leskop">
+      <div class="niveaus" id="niveaus"></div>
+      <div class="rechts">
+        <span class="teller" id="teller" title="taarten deze ronde"><span id="tellertaart"></span><b id="taarten">0</b><span class="reeks" id="reeks"></span></span>
+        <span id="voortgang">taart 1 van 12</span>
+      </div>
+    </div>
+
+    <div class="vitrine" id="vitrine" aria-label="jouw vitrine met taarten"></div>
+
+    <div class="speelveld">
+    <svg class="bakkerij" id="bakkerij" viewBox="0 0 400 300" role="img" aria-label="bakkerij">
+      <defs>
+        <pattern id="tegels" width="25" height="25" patternUnits="userSpaceOnUse">
+          <rect width="25" height="25" fill="#FCEBDA"/><path d="M0 .5H25M.5 0V25" stroke="#fff" stroke-width="1.6"/>
+        </pattern>
+      </defs>
+      <rect width="400" height="300" fill="url(#tegels)"/>
+      <rect y="268" width="400" height="32" fill="var(--hout)"/>
+      <rect y="264" width="400" height="7" fill="#B5743F"/>
+      <path d="M0 284H400" stroke="#B5743F" stroke-width="1.5" opacity=".5"/>
+      <!-- het bestelbriefje -->
+      <g id="briefje" transform="rotate(-4 59 96)">
+        <path d="M59 16 V26" stroke="#9A7B5A" stroke-width="2"/>
+        <rect x="14" y="26" width="90" height="140" rx="4" fill="#FFFDF6" stroke="#DCCBAF" stroke-width="1.5"/>
+        <path d="M24 158H94" stroke="#E9DCC6" stroke-width="1.5"/>
+        <circle cx="59" cy="18" r="6" fill="var(--roze)"/>
+        <text id="teller1" x="59" y="64" font-size="46" fill="var(--tekst)"></text>
+        <rect x="28" y="86" width="62" height="5" rx="2.5" fill="var(--tekst)"/>
+        <text id="noemer1" x="59" y="116" font-size="46" fill="var(--tekst)"></text>
+        <text id="van1" x="59" y="141" font-size="19" fill="var(--zacht)"></text>
+      </g>
+      <g id="werk"></g>
+    </svg>
+
+    <p id="hint"></p>
+    <div id="balk"><span id="balktaart"></span><div class="spoor" title="Op tijd en in één keer goed = een taart"><i id="vulling"></i></div></div>
+    <div id="terugblik" hidden></div>
+    </div>
+
+    <div class="knoppen" id="knoppen"><button id="opnieuw">Begin opnieuw</button></div>
+    <div id="uitslag" hidden></div>
+  </div>
+
+  <h2 class="recordkop">Jouw records</h2>
+  <div id="records"></div>
+
+  <footer>Voortgang wordt op dit apparaat bewaard. Op het bestelbriefje staat een breuk. Tik stukken van de taart aan om er slagroom op te doen, tot precies dat deel van de taart klaar is. Bij Wie meer? tik je de taart met de grootste breuk aan. Bij Van een aantal versier je dat deel van de koekjes. Op tijd en in één keer goed? Dan komt er een taart in je vitrine.</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+var BEWAAR = "bakkerij-v1";
+var RONDE = 12;
+var NIVEAUS = [
+  {titel:"Half en kwart", tijd:8000},
+  {titel:"Tot achtsten", tijd:9000},
+  {titel:"Gelijk", tijd:10000},
+  {titel:"Wie meer?", tijd:8000},
+  {titel:"Van een aantal", tijd:12000}
+];
+var NS = "http://www.w3.org/2000/svg";
+
+var data = {records:{}, niveau:0, vitrine:[], taarten:0};
+function laad(){
+  try{ var s = localStorage.getItem(BEWAAR); if (s) data = JSON.parse(s); }catch(e){}
+  if (!data || typeof data !== "object") data = {};
+  if (!data.records || typeof data.records !== "object") data.records = {};
+  if (!Array.isArray(data.vitrine)) data.vitrine = [];
+  if (typeof data.taarten !== "number") data.taarten = data.vitrine.length;
+  if (typeof data.niveau !== "number" || !NIVEAUS[data.niveau]) data.niveau = 0;
+}
+function bewaar(){ try{ localStorage.setItem(BEWAAR, JSON.stringify(data)); }catch(e){} }
+
+function tussen(a, b){ return a + Math.floor(Math.random()*(b-a+1)); }
+function $(id){ return document.getElementById(id); }
+function schud(a){ for (var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function kies(a){ return a[Math.floor(Math.random()*a.length)]; }
+function r1(x){ return Math.round(x * 10) / 10; }
+
+/* ---------- een taartje voor de vitrine: eigen versiering per niveau ---------- */
+var VERSIERING = [
+  {deeg:"#F7E2C0", laag:"#FFFFFF", rand:"#E9C79A"},   // aardbeien
+  {deeg:"#8B5A3C", laag:"#5C3A26", rand:"#4A2C1E"},   // chocolade met kers
+  {deeg:"#FBE7A1", laag:"#F6D24A", rand:"#D9A92A"},   // citroen
+  {deeg:"#EBD7F1", laag:"#9A6BC4", rand:"#6F4796"},   // bosbessen
+  {deeg:"#F9CFD9", laag:"#F58FB3", rand:"#C9577F"}    // roze met spikkels
+];
+function taartjeVorm(niv){
+  var v = VERSIERING[niv % VERSIERING.length], h = "";
+  h += '<ellipse cx="16" cy="29" rx="14" ry="2.6" fill="#D8CDBF"/>';
+  h += '<path d="M5 15h22v11.5c0 1.4-4.9 2.5-11 2.5S5 27.9 5 26.5z" fill="' + v.deeg + '" stroke="' + v.rand + '" stroke-width=".8"/>';
+  h += '<path d="M5 20.6c3.7 1.2 18.3 1.2 22 0" fill="none" stroke="' + v.laag + '" stroke-width="1.6"/>';
+  h += '<ellipse cx="16" cy="15" rx="11" ry="3" fill="' + v.laag + '" stroke="' + v.rand + '" stroke-width=".8"/>';
+  if (niv === 0){
+    h += '<path d="M5.4 15.6q1.6 3 3.2 0q1.6 3 3.2 0q1.6 3 3.2 0q1.6 3 3.2 0q1.6 3 3.2 0q1.6 3 3.2 0" fill="#fff" stroke="#E9C79A" stroke-width=".6"/>';
+    h += '<circle cx="11" cy="13.2" r="2.2" fill="#E5404F"/><circle cx="16" cy="12.4" r="2.2" fill="#E5404F"/><circle cx="21" cy="13.2" r="2.2" fill="#E5404F"/>';
+    h += '<path d="M15 10.4l1 1 1-1" stroke="#4E9A3E" stroke-width=".9" fill="none"/>';
+  } else if (niv === 1){
+    h += '<path d="M7 16.4v3.2M11 17.4v2.4M16 17.8v3.6M21 17.4v2.2M25 16.4v3" stroke="#5C3A26" stroke-width="1.8" stroke-linecap="round"/>';
+    h += '<path d="M9 14.6q7 1.6 14 0" fill="none" stroke="#fff" stroke-width=".9" opacity=".7"/>';
+    h += '<circle cx="16" cy="11.2" r="2.8" fill="#C81E36"/><path d="M16 8.6q1-3.4 3.6-4.6" stroke="#4E7A2E" stroke-width=".9" fill="none"/><circle cx="15.2" cy="10.4" r=".8" fill="#fff" opacity=".7"/>';
+  } else if (niv === 2){
+    h += '<path d="M10.5 14a5.5 5.5 0 0 1 11 0z" fill="#FFF3B0" stroke="#E0B21C" stroke-width="1"/>';
+    h += '<path d="M16 14v-5M16 14l-3.8-3.4M16 14l3.8-3.4" stroke="#E0B21C" stroke-width=".7"/>';
+    h += '<circle cx="8.5" cy="15.2" r="1.2" fill="#fff"/><circle cx="23.5" cy="15.2" r="1.2" fill="#fff"/>';
+  } else if (niv === 3){
+    h += '<circle cx="11" cy="14.2" r="1.8" fill="#3D3A86"/><circle cx="15" cy="13" r="1.8" fill="#3D3A86"/><circle cx="19" cy="14.6" r="1.8" fill="#3D3A86"/><circle cx="22" cy="13.2" r="1.6" fill="#3D3A86"/><circle cx="13.6" cy="16" r="1.6" fill="#3D3A86"/>';
+    h += '<path d="M16.6 10.6c1.8-2.4 4.2-2.4 5.4-1.6-1.2 1.8-3.4 2.4-5.4 1.6z" fill="#5AA04B"/>';
+  } else {
+    h += '<path d="M9 14l1.6-.4M13 15.8l1.2.8M18.4 13.2l1.4-.6M21.6 15.6l1.4.4M15.6 13.6l.8-1.2M11.6 12.6l1 .6" stroke-width="1.2" stroke-linecap="round" stroke="#fff"/>';
+    h += '<path d="M10 15.6l1.4.2M17 16.2l1-.8M20 12.6l.6 1.2" stroke-width="1.2" stroke-linecap="round" stroke="#3FA7D6"/>';
+    h += '<circle cx="16" cy="11" r="3.4" fill="#D9984F" stroke="#B5793A" stroke-width=".7"/><circle cx="15" cy="10.4" r=".7" fill="#5C3A26"/><circle cx="17.2" cy="11.6" r=".7" fill="#5C3A26"/>';
+  }
+  return h;
+}
+function taartjeSvg(niv, cls){
+  return '<svg viewBox="0 0 32 32" aria-hidden="true"' + (cls ? ' class="' + cls + '"' : "") + ">" + taartjeVorm(niv) + "</svg>";
+}
+
+/* ---------- de grote taart (van boven gezien) ---------- */
+function hoek(cx, cy, r, gr){ var a = (gr - 90) * Math.PI / 180; return [r1(cx + r * Math.cos(a)), r1(cy + r * Math.sin(a))]; }
+function wig(cx, cy, r, g0, g1){
+  var p0 = hoek(cx, cy, r, g0), p1 = hoek(cx, cy, r, g1);
+  return "M" + cx + " " + cy + "L" + p0[0] + " " + p0[1] + "A" + r + " " + r + " 0 " + (g1 - g0 > 180 ? 1 : 0) + " 1 " + p1[0] + " " + p1[1] + "Z";
+}
+function aardbei(x, y, s){
+  return '<g transform="translate(' + x + " " + y + ')"><g class="bes">'
+    + '<path d="M0 ' + r1(s) + "C" + r1(-s*1.15) + " " + r1(s*.25) + " " + r1(-s) + " " + r1(-s*.85) + " 0 " + r1(-s*.6)
+    + "C" + r1(s) + " " + r1(-s*.85) + " " + r1(s*1.15) + " " + r1(s*.25) + ' 0 ' + r1(s) + 'Z" fill="var(--aardbei)"/>'
+    + '<path d="M' + r1(-s*.55) + " " + r1(-s*.7) + "L0 " + r1(-s*.35) + "L" + r1(s*.55) + " " + r1(-s*.7) + "L0 " + r1(-s*1.05) + 'Z" fill="#4E9A3E"/>'
+    + '<circle cx="' + r1(-s*.3) + '" cy="' + r1(s*.05) + '" r="' + r1(s*.11) + '" fill="#FFE1A8"/><circle cx="' + r1(s*.3) + '" cy="' + r1(s*.15) + '" r="' + r1(s*.11) + '" fill="#FFE1A8"/>'
+    + "</g></g>";
+}
+// n stukken, de eerste begint bij hoek rot (graden, 0 = boven)
+function taartHtml(cx, cy, r, n, rot, extra){
+  var h = '<g class="taart' + (extra ? " " + extra : "") + '">';
+  h += '<circle class="bord" cx="' + cx + '" cy="' + cy + '" r="' + (r + 13) + '"/>';
+  h += '<circle class="kantje" cx="' + cx + '" cy="' + cy + '" r="' + (r + 8) + '"/>';
+  var span = 360 / n, m = n <= 4 ? 3 : n <= 6 ? 2 : 1;
+  var s = m === 1 ? Math.min(r * .1, r * Math.sin(Math.PI / n) * .42) : r * (m === 3 ? .1 : .088);
+  for (var i=0;i<n;i++){
+    var g0 = rot + i * span, g1 = g0 + span;
+    h += '<g class="stuk tikbaar" data-i="' + i + '">';
+    h += '<path class="deeg" d="' + wig(cx, cy, r, g0, g1) + '"/>';
+    h += '<path class="room" d="' + wig(cx, cy, r - 5, g0, g1) + '"/>';
+    for (var j=0;j<m;j++){
+      var p = hoek(cx, cy, r * (m === 1 ? .66 : .64), g0 + span * (j + 1) / (m + 1));
+      h += aardbei(p[0], p[1], s);
+    }
+    h += '<path class="rand" d="' + wig(cx, cy, r - 3, g0 + 1.2, g1 - 1.2) + '"/>';
+    h += "</g>";
+  }
+  h += '<circle class="korstrand" cx="' + cx + '" cy="' + cy + '" r="' + r + '" pointer-events="none"/>';
+  h += '<g pointer-events="none">';
+  for (var k=0;k<n;k++){ var q = hoek(cx, cy, r + 2, rot + k * span); h += '<path class="snee" d="M' + cx + " " + cy + "L" + q[0] + " " + q[1] + '"/>'; }
+  h += "</g></g>";
+  return h;
+}
+
+/* ---------- koekjes op de bakplaat ---------- */
+function kolommen(N){
+  var opties = [6, 5, 4, 3];
+  for (var i=0;i<opties.length;i++) if (N % opties[i] === 0 && N / opties[i] <= 4) return opties[i];
+  return 6;
+}
+function bakplaatHtml(N){
+  var x0 = 128, y0 = 22, w = 260, hgt = 240, c = kolommen(N), rijen = Math.ceil(N / c);
+  var cw = (w - 28) / c, ch = (hgt - 28) / rijen, r = Math.min(cw * .43, ch * .4, 30), h = "";
+  h += '<g class="bakplaat"><rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + hgt + '" rx="14" fill="#7E8A99"/>';
+  h += '<rect x="' + (x0 + 7) + '" y="' + (y0 + 7) + '" width="' + (w - 14) + '" height="' + (hgt - 14) + '" rx="9" fill="#A6B1BE"/>';
+  h += '<rect x="' + (x0 + 7) + '" y="' + (y0 + 7) + '" width="' + (w - 14) + '" height="' + (hgt - 14) + '" rx="9" fill="#F6EFE3" opacity=".55"/>';
+  for (var i=0;i<N;i++){
+    var kx = r1(x0 + 14 + cw * (i % c + .5)), ky = r1(y0 + 14 + ch * (Math.floor(i / c) + .5));
+    h += '<g class="koek tikbaar" data-i="' + i + '">';
+    h += '<circle cx="' + kx + '" cy="' + ky + '" r="' + r1(r + 6) + '" fill="transparent"/>';
+    h += '<circle class="deeg" cx="' + kx + '" cy="' + ky + '" r="' + r1(r) + '"/>';
+    h += '<circle cx="' + r1(kx - r*.35) + '" cy="' + r1(ky - r*.3) + '" r="' + r1(r*.12) + '" fill="#6B4026"/><circle cx="' + r1(kx + r*.4) + '" cy="' + r1(ky + r*.1) + '" r="' + r1(r*.12) + '" fill="#6B4026"/><circle cx="' + r1(kx - r*.05) + '" cy="' + r1(ky + r*.45) + '" r="' + r1(r*.12) + '" fill="#6B4026"/>';
+    h += '<g class="glazuur"><circle cx="' + kx + '" cy="' + ky + '" r="' + r1(r * .8) + '" fill="var(--glazuur)"/>';
+    h += '<path d="M' + r1(kx - r*.4) + " " + r1(ky - r*.25) + "l" + r1(r*.18) + " " + r1(-r*.1) + "M" + r1(kx + r*.15) + " " + r1(ky - r*.45) + "l" + r1(r*.12) + " " + r1(r*.16)
+      + "M" + r1(kx + r*.3) + " " + r1(ky + r*.2) + "l" + r1(r*.2) + " " + r1(r*.04) + "M" + r1(kx - r*.25) + " " + r1(ky + r*.35) + "l" + r1(r*.08) + " " + r1(-r*.18)
+      + '" stroke="#fff" stroke-width="' + r1(Math.max(1.6, r*.1)) + '" stroke-linecap="round"/>';
+    h += '<path d="M' + r1(kx - r*.05) + " " + r1(ky - r*.05) + "l" + r1(r*.16) + " " + r1(r*.08) + "M" + r1(kx - r*.5) + " " + r1(ky + r*.1) + "l" + r1(r*.1) + " " + r1(r*.15)
+      + '" stroke="#3FA7D6" stroke-width="' + r1(Math.max(1.6, r*.1)) + '" stroke-linecap="round"/></g>';
+    h += '<circle class="rand" cx="' + kx + '" cy="' + ky + '" r="' + r1(r + 4) + '"/>';
+    h += "</g>";
+  }
+  return h + "</g>";
+}
+
+/* ---------- breuken ---------- */
+function breukHtml(a, b){ return '<span class="breuk"><i>' + a + "</i><i>" + b + "</i></span>"; }
+function waarde(f){ return f[0] / f[1]; }
+
+/* ---------- een ronde maken ---------- */
+// soorten: taart (a/b op een taart in n stukken), meer (welke breuk is groter?), koek (a/b van N koekjes)
+var GELIJK = [
+  [1,2,4],[1,2,6],[1,2,8],[1,2,10],[1,2,12],[1,3,6],[2,3,6],[1,3,9],[2,3,9],[1,3,12],[2,3,12],
+  [1,4,8],[3,4,8],[1,4,12],[3,4,12],[2,5,10],[3,5,10],[1,6,12],[5,6,12],
+  [2,4,2],[4,8,4],[6,8,4],[2,8,4],[2,6,3],[4,6,3],[3,6,2],[4,8,2],[6,12,4],[8,12,3]
+];
+var AANTAL = {2:[8,10,12,16,18,20,24], 3:[9,12,15,18,24], 4:[8,12,16,20,24]};
+function sleutel(q){
+  if (q.soort === "meer") return "m" + [q.l.join("/"), q.r.join("/")].sort().join("-");
+  return q.soort + q.a + "/" + q.b + ":" + (q.n || q.N);
+}
+function doel(q){ return q.soort === "taart" ? q.a * q.n / q.b : q.a * q.N / q.b; }
+function antwoord(q){ return waarde(q.l) > waarde(q.r) ? 0 : 1; }
+
+function trekTaart(niv, eerste){
+  if (niv === 0){
+    var f = eerste ? kies([[1,2],[1,4]]) : kies([[1,2],[1,4],[2,4],[3,4],[3,4],[1,4]]);
+    return {soort:"taart", a:f[0], b:f[1], n:f[1], rot: f[1] === 2 ? kies([0, 90]) : kies([0, 45])};
+  }
+  if (niv === 1){
+    var n = kies([3, 5, 6, 8]), a = eerste ? tussen(1, 2) : tussen(1, n - 1);
+    return {soort:"taart", a:a, b:n, n:n, rot: kies([0, 0, 180 / n])};
+  }
+  var g = eerste ? kies([[1,2,4],[1,2,8],[1,3,6]]) : kies(GELIJK);
+  return {soort:"taart", a:g[0], b:g[1], n:g[2], rot: kies([0, 0, 180 / g[2]])};
+}
+function trekMeer(soort){
+  var l, r, NOEMERS = [2, 3, 4, 5, 6, 8];
+  for (var poging=0; poging<200; poging++){
+    if (soort === "noemer"){
+      var b = kies([3, 4, 5, 6, 8]), a1 = tussen(1, b - 1), a2 = tussen(1, b - 1);
+      l = [a1, b]; r = [a2, b];
+    } else if (soort === "teller"){
+      var a = kies([1, 1, 2, 3]), bs = NOEMERS.filter(function(x){ return x > a; });
+      l = [a, kies(bs)]; r = [a, kies(bs)];
+    } else {
+      var b1 = kies(NOEMERS), b2 = kies(NOEMERS);
+      l = [tussen(1, b1 - 1), b1]; r = [tussen(1, b2 - 1), b2];
+      if (b1 === b2 || l[0] === r[0]) continue;
+    }
+    if (Math.abs(waarde(l) - waarde(r)) < 1 / 12 - 1e-9) continue;
+    return {soort:"meer", l:l, r:r};
+  }
+  return {soort:"meer", l:[3,4], r:[5,8]};
+}
+function trekKoek(f, eerste){
+  var lijst = AANTAL[f[1]];
+  var N = eerste ? lijst[0] : kies(lijst);
+  return {soort:"koek", a:f[0], b:f[1], N:N};
+}
+var vorigeRonde = [];
+function maakRonde(){
+  var niv = data.niveau, vragen = [], plan = [], i;
+  if (niv === 3){
+    plan = schud(["noemer","noemer","noemer","teller","teller","teller","teller","anders","anders","anders","anders","anders"]);
+    var j = plan.indexOf("noemer"); plan[j] = plan[0]; plan[0] = "noemer";
+    var kanten = schud([0,0,0,0,0,0,1,1,1,1,1,1]);
+  }
+  if (niv === 4){
+    plan = schud([[1,2],[1,2],[1,3],[1,3],[1,3],[1,4],[1,4],[1,4],[3,4],[3,4],[2,3],[2,3]]);
+    var e = plan.findIndex(function(f){ return f[0] === 1 && f[1] === 2; }), t = plan[0]; plan[0] = plan[e]; plan[e] = t;
+  }
+  // vanaf Tot achtsten en Gelijk: 3 vragen herhaling van het niveau ervoor
+  var herhaal = {};
+  if (niv === 1 || niv === 2){
+    var plekken = schud([1,2,3,4,5,6,7,8,9,10,11]).slice(0, 3);
+    plekken.forEach(function(p){ herhaal[p] = true; });
+  }
+  for (i=0;i<RONDE;i++){
+    var q = null;
+    for (var poging=0; poging<80; poging++){
+      if (niv <= 2) q = trekTaart(herhaal[i] ? niv - 1 : niv, i === 0);
+      else if (niv === 3){
+        q = trekMeer(plan[i]);
+        if (antwoord(q) !== kanten[i]){ var w = q.l; q.l = q.r; q.r = w; }
+      }
+      else q = trekKoek(plan[i], i === 0);
+      var recent = vorigeRonde.concat(vragen).slice(niv === 0 ? -1 : -3);
+      if (recent.some(function(r){ return sleutel(r) === sleutel(q); })) continue;
+      if (poging < 40 && niv !== 0 && vragen.some(function(r){ return sleutel(r) === sleutel(q); })) continue;
+      var vorige = vragen[vragen.length - 1];
+      if (niv === 0 && vorige && poging < 40 && doel(vorige) === doel(q)) continue;
+      break;
+    }
+    vragen.push(q);
+  }
+  vorigeRonde = vragen;
+  return vragen;
+}
+
+/* ---------- toestand ---------- */
+var vragen = [], nr = 0, vraag = null, bezig = false, fout = false, slot = false;
+var taarten = 0, reeks = 0, balkTimer = null, rustTimer = null, volgTimer = null, start = 0, uitslagen = [];
+var volgorde = [];      // de stukken of koekjes die versierd zijn, in de volgorde van tikken
+var gewenkt = false;
+
+function wachtTijd(){
+  var t = NIVEAUS[data.niveau].tijd;
+  if (vraag && vraag.soort === "taart") t += Math.max(0, doel(vraag) - 4) * 700;
+  if (vraag && vraag.soort === "koek") t += Math.max(0, doel(vraag) - 4) * 600;
+  return t;
+}
+function startBalk(){
+  var b = $("balk"), v = $("vulling");
+  b.classList.remove("weg", "klaar", "verdiend");
+  v.style.transition = "none"; v.style.width = "100%";
+  void v.offsetWidth;
+  v.style.transition = "width " + wachtTijd() + "ms linear"; v.style.width = "0%";
+  clearTimeout(balkTimer);
+  balkTimer = setTimeout(function(){ $("balk").classList.add("weg"); }, wachtTijd());
+}
+function stopBalk(){
+  clearTimeout(balkTimer);
+  var v = $("vulling"); v.style.width = getComputedStyle(v).width; v.style.transition = "none";
+}
+function tekenTeller(bump){
+  $("taarten").textContent = taarten;
+  $("reeks").textContent = reeks >= 3 ? "🔥" + reeks : "";
+  if (bump){ var t = $("teller"); t.classList.remove("bump"); void t.offsetWidth; t.classList.add("bump"); }
+}
+function tekenVitrine(nieuw){
+  // de nieuwste 12; op een smal scherm op twee planken van 6
+  var v = $("vitrine"), breed = window.matchMedia("(min-width:600px)").matches;
+  var perPlank = breed ? 12 : 6, planken = breed ? 1 : 2;
+  var lijst = data.vitrine.slice(-12), h = "";
+  for (var p=0;p<planken;p++){
+    h += '<div class="plank">';
+    for (var i=p*perPlank;i<Math.min(lijst.length,(p+1)*perPlank);i++){
+      h += taartjeSvg(lijst[i], nieuw && i === lijst.length - 1 ? "nieuw" : "");
+    }
+    h += "</div>";
+  }
+  v.innerHTML = h + '<span class="totaal" title="taarten in de vitrine">' + (data.taarten || "") + "</span>";
+}
+
+/* ---------- schudden ---------- */
+function wiebel(el){
+  if (!el) return;
+  el.classList.remove("schud"); void el.getBoundingClientRect(); el.classList.add("schud");
+  setTimeout(function(){ el.classList.remove("schud"); }, 600);
+}
+
+/* ---------- één bestelling ---------- */
+function toonBriefje(q){
+  var b = $("briefje");
+  if (!q || q.soort === "meer"){ b.style.display = "none"; return; }
+  b.style.display = "";
+  $("teller1").textContent = q.a; $("noemer1").textContent = q.b;
+  $("van1").textContent = q.soort === "koek" ? "van " + q.N : "";
+  b.classList.remove("nieuw"); void b.getBoundingClientRect(); b.classList.add("nieuw");
+}
+function toonVraag(){
+  vraag = vragen[nr];
+  bezig = true; fout = false; slot = false; volgorde = [];
+  start = Date.now();
+  clearTimeout(rustTimer);
+  $("hint").textContent = "";
+  $("voortgang").textContent = "taart " + (nr+1) + " van " + RONDE;
+  var q = vraag, w = $("werk"), h = "", label;
+  toonBriefje(q);
+  if (q.soort === "taart"){
+    h = taartHtml(252, 145, 104, q.n, q.rot, gewenkt ? "" : "wenk");
+    label = "Bestelling: " + q.a + " " + (q.a === 1 ? "deel" : "delen") + " van " + q.b + ". De taart is in " + q.n + " stukken gesneden.";
+  } else if (q.soort === "koek"){
+    h = bakplaatHtml(q.N);
+    label = "Bestelling: " + q.a + " " + (q.a === 1 ? "deel" : "delen") + " van " + q.b + " van " + q.N + " koekjes.";
+  } else {
+    [q.l, q.r].forEach(function(f, k){
+      var cx = k === 0 ? 106 : 294;
+      h += '<g class="kant tikbaar" data-k="' + k + '">';
+      h += '<rect x="' + (cx - 96) + '" y="6" width="192" height="258" fill="transparent"/>';
+      h += '<circle class="ring" cx="' + cx + '" cy="186" r="90"/>';
+      h += '<g transform="rotate(' + (k === 0 ? -3 : 3) + " " + cx + ' 56)">'
+        + '<rect x="' + (cx - 30) + '" y="10" width="60" height="88" rx="4" fill="#FFFDF6" stroke="#DCCBAF" stroke-width="1.5"/>'
+        + '<text x="' + cx + '" y="36" font-size="32" fill="var(--tekst)">' + f[0] + "</text>"
+        + '<rect x="' + (cx - 18) + '" y="52" width="36" height="4" rx="2" fill="var(--tekst)"/>'
+        + '<text x="' + cx + '" y="74" font-size="32" fill="var(--tekst)">' + f[1] + "</text></g>";
+      h += taartHtml(cx, 186, 70, f[1], 0, "dicht");
+      h += "</g>";
+    });
+    label = "Welke taart is meer: " + q.l[0] + " van " + q.l[1] + " of " + q.r[0] + " van " + q.r[1] + "?";
+  }
+  w.innerHTML = h;
+  w.classList.remove("weg", "binnen"); void w.getBoundingClientRect(); w.classList.add("binnen");
+  $("bakkerij").setAttribute("aria-label", label);
+  startBalk();
+}
+
+/* ---------- taart en koekjes: tik aan om te versieren ---------- */
+function stukken(){ return Array.prototype.slice.call($("werk").querySelectorAll(".stuk, .koek")); }
+function tik(el){
+  if (!bezig || slot || !el || vraag.soort === "meer") return;
+  if (!gewenkt){ gewenkt = true; var t = $("werk").querySelector(".taart"); if (t) t.classList.remove("wenk"); }
+  clearTimeout(rustTimer);
+  if (el.classList.contains("vol")){
+    el.classList.remove("vol");
+    volgorde.splice(volgorde.indexOf(el), 1);
+  } else {
+    el.classList.add("vol");
+    volgorde.push(el);
+  }
+  telNa();
+}
+function legVolgende(){
+  var vrij = stukken().filter(function(el){ return !el.classList.contains("vol"); });
+  if (vrij.length) tik(vrij[0]);
+}
+function haalTerug(){
+  if (volgorde.length) tik(volgorde[volgorde.length - 1]);
+}
+function telNa(){
+  var k = doel(vraag);
+  if (volgorde.length > k){ teVeel(); return; }
+  if (volgorde.length === k){
+    rustTimer = setTimeout(function(){ if (bezig && !slot && volgorde.length === doel(vraag)) goed(); }, 900);   // pas na even rust
+  }
+}
+function teVeel(){
+  // te veel: de taart (of bakplaat) wiebelt en het laatste stuk gaat terug; telt als fout
+  slot = true;
+  setTimeout(function(){
+    if (!bezig) return;
+    fout = true; reeks = 0; tekenTeller(false);
+    stopBalk(); $("balk").classList.add("weg");
+    wiebel($("werk").querySelector(".taart, .bakplaat"));
+    setTimeout(function(){
+      if (!bezig) return;
+      var laatste = volgorde.pop();
+      laatste.classList.remove("vol");
+      // groene randjes om de stukken die er nu op liggen: zoveel moeten het er zijn
+      stukken().forEach(function(el){ el.classList.toggle("wijs", el.classList.contains("vol")); });
+      slot = false;
+      if (volgorde.length === doel(vraag)) rustTimer = setTimeout(function(){ if (bezig && !slot && volgorde.length === doel(vraag)) goed(); }, 1400);
+    }, 520);
+  }, 300);
+}
+
+/* ---------- Wie meer? ---------- */
+function onthul(){
+  // beide taarten worden gesneden en krijgen hun stukken slagroom
+  [vraag.l, vraag.r].forEach(function(f, k){
+    var kant = $("werk").querySelector('.kant[data-k="' + k + '"]');
+    if (!kant) return;
+    var taart = kant.querySelector(".taart");
+    if (!taart.classList.contains("dicht")) return;
+    taart.classList.remove("dicht");
+    var st = kant.querySelectorAll(".stuk");
+    for (var i=0;i<f[0];i++) (function(el, j){ setTimeout(function(){ el.classList.add("vol"); }, 200 + j * 90); })(st[i], i);
+  });
+}
+function kiesMeer(k){
+  if (!bezig || slot || vraag.soort !== "meer") return;
+  var kant = $("werk").querySelector('.kant[data-k="' + k + '"]');
+  if (!kant || kant.classList.contains("fout")) return;
+  var juist = antwoord(vraag);
+  onthul();
+  if (k === juist){
+    kant.classList.remove("juist"); kant.classList.add("goed");
+    goed(); return;
+  }
+  fout = true; reeks = 0; tekenTeller(false);
+  stopBalk(); $("balk").classList.add("weg");
+  kant.classList.add("fout"); wiebel(kant.querySelector(".taart"));
+  $("werk").querySelector('.kant[data-k="' + juist + '"]').classList.add("juist");
+}
+
+/* ---------- goed ---------- */
+function goed(){
+  bezig = false; slot = true;
+  clearTimeout(rustTimer);
+  stopBalk();
+  var verdiend = !fout && Date.now() - start <= wachtTijd();
+  uitslagen.push({q:vraag, taart:verdiend});
+  stukken().forEach(function(el){ el.classList.remove("wijs"); });
+  var ding = $("werk").querySelector(vraag.soort === "koek" ? ".bakplaat" : vraag.soort === "taart" ? ".taart" : ".kant.goed .taart");
+  if (ding){ ding.classList.remove("klaar"); void ding.getBoundingClientRect(); ding.classList.add("klaar"); }
+  if (verdiend){
+    taarten++; reeks++; data.taarten++;
+    data.vitrine.push(data.niveau);
+    if (data.vitrine.length > 100) data.vitrine = data.vitrine.slice(-100);
+    bewaar();
+    tekenVitrine(true);
+    var b = $("balk"); b.classList.remove("verdiend"); void b.offsetWidth; b.classList.add("verdiend");
+  } else reeks = 0;
+  tekenTeller(verdiend);
+  $("hint").textContent = verdiend ? ["Goed zo!", "Lekker!", "Top!", "Knap!", "Heerlijk!"][tussen(0,4)] : "Goed zo!";
+  clearTimeout(volgTimer);
+  volgTimer = setTimeout(function(){
+    $("werk").classList.remove("binnen"); $("werk").classList.add("weg");
+    volgTimer = setTimeout(volgende, 470);
+  }, vraag.soort === "meer" ? 1900 : 1300);
+}
+function volgende(){
+  nr++;
+  if (nr >= RONDE) klaar(); else toonVraag();
+}
+
+/* ---------- ronde ---------- */
+function startRonde(){
+  clearTimeout(volgTimer); clearTimeout(rustTimer);
+  vragen = maakRonde(); nr = 0; taarten = 0; reeks = 0; uitslagen = [];
+  $("uitslag").hidden = true;
+  $("terugblik").hidden = true;
+  $("knoppen").hidden = false;
+  tekenTeller(false);
+  toonVraag();
+}
+function kaartTekst(q){
+  if (q.soort === "meer"){
+    var groot = antwoord(q) === 0;
+    return breukHtml(q.l[0], q.l[1]) + (groot ? " &gt; " : " &lt; ") + breukHtml(q.r[0], q.r[1]);
+  }
+  if (q.soort === "koek") return breukHtml(q.a, q.b) + " van " + q.N + " = " + doel(q);
+  if (q.n !== q.b) return breukHtml(q.a, q.b) + " = " + breukHtml(doel(q), q.n);
+  return breukHtml(q.a, q.b) + " taart";
+}
+function klaar(){
+  bezig = false; vraag = null; slot = true;
+  clearTimeout(rustTimer);
+  stopBalk(); $("balk").classList.add("klaar");
+  $("knoppen").hidden = true;
+  $("hint").textContent = "";
+  toonBriefje(null);
+
+  var sterren = 1;
+  if (taarten >= 9) sterren = 2;
+  if (taarten >= RONDE) sterren = 3;
+  var oud = data.records[data.niveau];
+  data.records[data.niveau] = {
+    sterren: Math.max(oud ? oud.sterren : 0, sterren),
+    taarten: Math.max(oud ? oud.taarten : 0, taarten)
+  };
+  bewaar();
+  tekenRecords();
+
+  // in de bakkerij: een krijtbord met sterren, en de taarten van deze ronde op de toonbank
+  var h = '<g class="einde"><rect x="78" y="18" width="244" height="150" rx="10" fill="#B5743F"/><rect x="88" y="28" width="224" height="130" rx="6" fill="#3E5A4A"/>';
+  h += '<path d="M200 6V18" stroke="#9A7B5A" stroke-width="2"/><circle cx="200" cy="7" r="5" fill="var(--roze)"/>';
+  [130, 200, 270].forEach(function(x, i){
+    h += '<text class="ster' + (i < sterren ? "" : " uit") + '" x="' + x + '" y="' + (i === 1 ? 82 : 96) + '" style="animation-delay:' + (i * 0.2) + 's">★</text>';
+  });
+  h += '<text x="200" y="138" font-size="20" fill="#fff" opacity=".85">' + taarten + " van " + RONDE + "</text>";
+  var verdiend = uitslagen.filter(function(u){ return u.taart; }).length, maat = Math.min(44, Math.floor(380 / Math.max(1, verdiend)));
+  var bx = 200 - verdiend * maat / 2, n = 0;
+  uitslagen.forEach(function(u){
+    if (!u.taart) return;
+    h += '<g transform="translate(' + (bx + n * maat) + " " + (266 - maat) + ')"><g class="mini" style="animation-delay:' + (0.5 + n * 0.08).toFixed(2) + 's">'
+      + '<svg width="' + maat + '" height="' + maat + '" viewBox="0 0 32 32" x="0" y="0">' + taartjeVorm(data.niveau) + "</svg></g></g>";
+    n++;
+  });
+  h += "</g>";
+  var w = $("werk"); w.innerHTML = h;
+  w.classList.remove("weg", "binnen"); void w.getBoundingClientRect(); w.classList.add("binnen");
+  $("bakkerij").setAttribute("aria-label", sterren + " sterren, " + taarten + " taarten deze ronde");
+
+  // terugblik: elke bestelling van deze ronde als kaartje
+  var tb = $("terugblik");
+  tb.innerHTML = uitslagen.map(function(u, i){
+    return '<div' + (u.taart ? "" : ' class="zonder"') + ' style="animation-delay:' + (i * 0.05).toFixed(2) + 's">'
+      + (u.taart ? taartjeSvg(data.niveau) : "") + kaartTekst(u.q) + "</div>";
+  }).join("");
+  tb.hidden = false;
+
+  var st = "";
+  for (var k=1;k<=3;k++) st += k <= sterren ? "★" : "<i>★</i>";
+  var t = '<h3>Klaar! <span class="sterren">' + st + "</span></h3>";
+  t += "<p><b>" + taarten + "</b> nieuwe taarten in de vitrine.</p>";
+  if (sterren === 1) t += "<p>Twee sterren haal je met 9 taarten, drie sterren met alle " + RONDE + ".</p>";
+  else if (sterren === 2) t += "<p>Twee sterren! Bak alle " + RONDE + " taarten voor drie sterren.</p>";
+  else t += "<p>Alles goed, drie sterren. Wat een bakker!</p>";
+  t += '<button class="hoofd" id="nogeens">Nog een keer</button>';
+  if (sterren >= 2 && NIVEAUS[data.niveau+1]) t += '<button id="verder">Verder: ' + NIVEAUS[data.niveau+1].titel + " →</button>";
+  var u = $("uitslag"); u.innerHTML = t; u.hidden = false;
+  $("nogeens").onclick = startRonde;
+  if ($("verder")) $("verder").onclick = function(){ data.niveau++; bewaar(); tekenNiveaus(); startRonde(); };
+}
+
+function tekenNiveaus(){
+  var box = $("niveaus"); box.innerHTML = "";
+  NIVEAUS.forEach(function(n, i){
+    var b = document.createElement("button");
+    b.textContent = n.titel;
+    if (i === data.niveau) b.className = "aan";
+    b.onclick = function(){ data.niveau = i; bewaar(); tekenNiveaus(); startRonde(); };
+    box.appendChild(b);
+  });
+}
+function tekenRecords(){
+  $("records").innerHTML = NIVEAUS.map(function(n, i){
+    var r = data.records[i], st = "";
+    for (var k=1;k<=3;k++) st += (r && r.sterren >= k) ? "★" : "<i>★</i>";
+    return '<div class="record"><b>' + n.titel + '</b><span class="sterren">' + st + "</span><br>"
+      + (r ? "beste: " + r.taarten + " " + taartjeSvg(i) : "nog niet gespeeld") + "</div>";
+  }).join("");
+}
+
+/* ---------- tikken ---------- */
+$("bakkerij").addEventListener("click", function(e){
+  if (!bezig || !vraag) return;
+  var t = e.target;
+  if (vraag.soort === "meer"){
+    var kant = t.closest ? t.closest(".kant") : null;
+    if (kant) kiesMeer(+kant.getAttribute("data-k"));
+    return;
+  }
+  var el = t.closest ? t.closest(".stuk, .koek") : null;
+  if (el) tik(el);
+});
+
+/* ---------- echt toetsenbord ---------- */
+document.addEventListener("keydown", function(e){
+  if (!bezig || !vraag || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (vraag.soort === "meer"){
+    if (e.key === "1" || e.key === "ArrowLeft"){ e.preventDefault(); kiesMeer(0); }
+    else if (e.key === "2" || e.key === "ArrowRight"){ e.preventDefault(); kiesMeer(1); }
+    return;
+  }
+  if (e.key === "ArrowRight" || e.key === "ArrowUp" || e.key === "+" || (e.key === " " && !(e.target && e.target.tagName === "BUTTON"))){ e.preventDefault(); legVolgende(); }
+  else if (e.key === "ArrowLeft" || e.key === "ArrowDown" || e.key === "-" || e.key === "Backspace"){ e.preventDefault(); haalTerug(); }
+});
+
+/* ---------- start ---------- */
+laad();
+$("balktaart").innerHTML = taartjeSvg(0);
+$("tellertaart").innerHTML = taartjeSvg(0);
+tekenNiveaus();
+tekenRecords();
+tekenVitrine(false);
+$("opnieuw").onclick = startRonde;
+window.addEventListener("resize", function(){ tekenVitrine(false); });
+startRonde();
+})();
+</script>
+</html>
